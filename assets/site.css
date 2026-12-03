@@ -741,6 +741,12 @@ kbd {
 .letter li { margin-bottom: .5em; }
 .letter li::marker { color: var(--accent); opacity: .6; }
 
+/* 段落分隔线：原语料里的 *** 变成居中的短横线 */
+.letter .letter-sep {
+  border: 0; border-top: 1px solid var(--line);
+  width: 34%; margin: 3.2em auto 3em;
+}
+
 /* 表格 */
 .letter .tbl { margin: 2.2em -1.2rem 2.4em; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .letter .tbl::-webkit-scrollbar { height: 6px; }

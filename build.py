@@ -250,6 +250,47 @@ LETTERHEAD = re.compile(r'^(伯克希尔[·・]?哈撒韦(公司|股份有限公
 GREETING = re.compile(r'^(致|尊敬的|亲爱的|各位|To the|Dear)', re.I)
 
 
+AST_ONLY = re.compile(r'^[\s*＊]+$')
+BOLD_WHOLE = re.compile(r'\*\*(.+?)\*\*[：:]?$')
+
+
+def norm_emphasis(blocks):
+    """把 Markdown 的 **加粗** / *** 分隔线转成结构化块，清掉残留星号。
+
+    原语料里 38 封信共 494 处 ** 未清洗，直接渲染会在正文里露出星号，
+    整段加粗的（如「**报告盈利来源**」）其实是个小标题。
+    """
+    out = []
+    for b in blocks:
+        t, c = b.get('t'), b.get('c')
+        if t == 'table':
+            for row in c:
+                for cell in row:
+                    if isinstance(cell.get('t'), str) and '**' in cell['t']:
+                        cell['t'] = cell['t'].replace('**', '').strip()
+            out.append(b)
+            continue
+        if not isinstance(c, str):
+            out.append(b)
+            continue
+        s = c.strip()
+        if AST_ONLY.match(s):                     # *** / ***** → 分隔线
+            if not (out and out[-1].get('t') == 'hr'):
+                out.append({'t': 'hr', 'c': ''})
+            continue
+        m = BOLD_WHOLE.fullmatch(s)
+        if t == 'p' and m and len(m.group(1)) <= 34 and not re.search(r'[。；]', m.group(1)):
+            out.append({'t': 'h3', 'c': m.group(1).strip()})   # 整段加粗 → 小标题
+            continue
+        if '**' in s:
+            s = s.replace('**', '')
+            if not s.strip():
+                continue
+            b = {'t': t, 'c': s}
+        out.append(b)
+    return out
+
+
 def cleanup_blocks(zh, en):
     """去掉重复的公司抬头，抽出致语；返回 (blocks, greeting, letterhead)"""
     def scan(blocks):
@@ -268,7 +309,7 @@ def cleanup_blocks(zh, en):
 
     zh2, h1, g1 = scan(zh)
     en2, h2, g2 = scan(en)
-    return zh2, en2, h1 or h2, g1, g2
+    return (norm_emphasis(zh2), norm_emphasis(en2), h1 or h2, g1, g2)
 
 
 def plain(b):

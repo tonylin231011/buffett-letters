@@ -1,0 +1,8 @@
+* text=auto eol=lf
+
+# 仓库语言标记：站点逻辑在 app.js，样式不计入语言统计
+assets/site.css      linguist-detectable=false
+data/*.js            linguist-detectable=false
+assets/fonts/*       linguist-vendored
+_data/*.md           linguist-documentation
+docs/*.png           binary

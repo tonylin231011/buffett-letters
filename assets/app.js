@@ -1,4 +1,4 @@
-/* 巴菲特致股东信 · 档案馆 — 交互层 */
+/* 巴菲特致股东的信 · 档案馆 — 交互层 */
 (function () {
   'use strict';
 
@@ -666,7 +666,10 @@
     };
     if (['zh', 'en', 'bi', 'stack'].indexOf(state.lang) < 0) state.lang = 'zh';
 
-    document.title = rec.title + ' · 巴菲特致股东信';
+    document.title = rec.title + ' · 巴菲特致股东的信';
+      var md = document.querySelector('meta[name="description"]');
+      if (md) md.setAttribute('content', rec.title + '全文：中文全译、英文原文' +
+        (rec.guide ? '。' + rec.guide.slice(0, 90) : ''));
     renderHead(rec);
     render();
     bindTools();
@@ -891,6 +894,8 @@
           } else {
             out.push('<h2 id="b' + i + '">' + esc(b.c) + '</h2>');
           }
+        } else if (b.t === 'hr') {
+          out.push('<hr class="letter-sep" id="b' + i + '">');
         } else if (b.t === 'h3') {
           out.push('<h3 id="b' + i + '">' + esc(b.c) + '</h3>');
         } else if (b.t === 'li') {
