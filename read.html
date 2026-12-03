@@ -1,19 +1,15 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-paper="warm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>阅读 · 巴菲特致股东信</title>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
-<style>
-  .flash { animation: flash 2.4s ease; }
-  @keyframes flash {
-    0%, 55% { background: var(--accent-soft); }
-    100% { background: transparent; }
-  }
-  #article .letter p.flash { margin-inline: -0.6rem; padding-inline: 0.6rem; }
-</style>
 </head>
 <body data-page="read">
 
@@ -25,14 +21,15 @@
     <span class="readbar__title" id="rbtitle"></span>
     <div class="readbar__tools">
       <div class="seg">
-        <button data-lang="zh" class="is-on">中文</button>
+        <button data-lang="zh" class="is-on">沉浸</button>
+        <button data-lang="stack">对照</button>
+        <button data-lang="bi">双栏</button>
         <button data-lang="en">EN</button>
-        <button data-lang="bi">对照</button>
       </div>
       <button class="iconbtn" id="zout" title="缩小字号">A−</button>
       <button class="iconbtn" id="zin" title="放大字号">A+</button>
       <button class="iconbtn" id="face" title="宋体 / 黑体">字</button>
-      <button class="iconbtn" data-act="theme" title="切换明暗">☾</button>
+      <button class="iconbtn" data-act="theme" title="切换纸张">☾</button>
     </div>
   </div>
 </header>
@@ -51,15 +48,31 @@
          译文力求准确，尚未逐封精校。仅作学习研究用途。</p>
     </div>
     <div class="foot__col">
-      <h4>快捷键</h4>
-      <p>← / → 切换前后一封 · A− / A+ 调字号 · 题头年份可回档案馆</p>
+      <h4>标记与快捷键</h4>
+      <p>带虚线 <span class="gl" style="cursor:default">术语</span> 点一下有解释；段落右侧 ❞ 可生成金句卡片；
+         ← / → 切换前后一封 · A− / A+ 调字号</p>
     </div>
   </div>
 </footer>
 
+<!-- 金句卡片弹层 -->
+<div class="qcard" id="qcard">
+  <div class="qcard__in">
+    <div class="qcard__view" id="qview"></div>
+    <div class="qcard__bar">
+      <span class="qcard__l">Quote Card · 1080×1350</span>
+      <div class="qcard__acts">
+        <button data-act="close">关闭</button>
+        <button class="pri" id="qdown">保存图片</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>window.WB = { DATA: {}, INDEX: [], add: function (r) { WB.DATA[r.k] = r; } };</script>
 <script src="data/index.js"></script>
 <script src="data/perf.js"></script>
+<script src="assets/glossary.js"></script>
 <script src="assets/app.js"></script>
 <script>
 (function () {

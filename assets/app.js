@@ -10,6 +10,18 @@
   var KIND = { annual: '年报', half: '中期', interim: '预备信', special: '专题' };
   var KIND_FULL = { annual: '年度信', half: '中期报告', interim: '预备信', special: '专题信' };
 
+  /* 信函格式识别：文首日期、通讯地址、文末落款 */
+  var SIG_NAME  = /^(沃伦|Warren|查尔斯|Charles)/i;
+  var SIG_TITLE = /^(董事会主席|董事长|副董事长|主席|总裁|普通合伙人|Chairman|Vice Chairman|President)/i;
+  var SIG_DATE  = /^\d{4}\s*年\s*\d{1,2}\s*月(\s*\d{1,2}\s*日)?$/;
+  var SIG_INIT  = /^(WEB|WEBeh|WEB\/)/i;
+  var DATELINE  = /^\d{4}\s*年\s*\d{1,2}\s*月(\s*\d{1,2}\s*日)?$/;
+  var ADDRESS   = /(PLAZA|Kiewit|基维特|基威特|Nebraska|Omaha|奥马哈|内布拉斯加)/i;
+  var DOCTAG    = /^\d{4}\s*年\s*(信函|信件|致股东信|年报)$/;
+  var SEP       = /^[*＊\s·•—–]{5,}$/;
+  var GREET     = /^致.{2,40}[:：]$/;
+  var NOTE      = /^(注|附注|附言|又及|附)[：:]/;
+
   /* ------------------------------------------------ 存储 */
   var store = {
     get: function (k, d) {
@@ -48,23 +60,116 @@
     return n >= 10000 ? (n / 10000).toFixed(1) + ' 万' : String(n);
   }
 
-  /* ------------------------------------------------ 主题 */
-  function initTheme() {
-    var t = store.get('theme', null) ||
-      (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    applyTheme(t);
+  /* ------------------------------------------------ 纸张：暖白 / 羊皮 / 夜读 */
+  var PAPERS = ['warm', 'sepia', 'night'];
+
+  function initPaper() {
+    var p = store.get('paper', null);
+    if (!p || PAPERS.indexOf(p) < 0) {
+      p = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'night' : 'warm';
+    }
+    applyPaper(p);
+
+    document.querySelectorAll('[data-paper-btn]').forEach(function (b) {
+      b.addEventListener('click', function () { applyPaper(b.dataset.paperBtn, true); });
+    });
+    /* 单键循环，兼容窄屏 */
     document.querySelectorAll('[data-act="theme"]').forEach(function (b) {
       b.addEventListener('click', function () {
-        var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        applyTheme(next); store.set('theme', next);
+        var i = PAPERS.indexOf(document.documentElement.dataset.paper || 'warm');
+        applyPaper(PAPERS[(i + 1) % PAPERS.length], true);
       });
     });
   }
-  function applyTheme(t) {
-    document.documentElement.dataset.theme = t;
-    document.querySelectorAll('[data-act="theme"]').forEach(function (b) {
-      b.textContent = t === 'dark' ? '☀' : '☾';
+
+  function applyPaper(p, save) {
+    document.documentElement.dataset.paper = p;
+    if (save) store.set('paper', p);
+    document.querySelectorAll('[data-paper-btn]').forEach(function (b) {
+      b.classList.toggle('is-on', b.dataset.paperBtn === p);
     });
+    document.querySelectorAll('[data-act="theme"]').forEach(function (b) {
+      b.textContent = p === 'night' ? '☀' : (p === 'sepia' ? '◑' : '☾');
+    });
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
+    m.content = p === 'night' ? '#16151a' : (p === 'sepia' ? '#f0e4cb' : '#faf7f0');
+  }
+
+  /* ------------------------------------------------ 术语气泡 */
+  var GL = (window.WB && WB.GLOSSARY) || null;
+  var GL_KEYS = GL ? Object.keys(GL).sort(function (a, b) { return b.length - a.length; }) : [];
+
+  var glpEl = null;
+  function ensureGlp() {
+    if (glpEl) return glpEl;
+    glpEl = document.createElement('div');
+    glpEl.className = 'glp';
+    glpEl.addEventListener('click', function (e) { e.stopPropagation(); });
+    document.body.appendChild(glpEl);
+    return glpEl;
+  }
+
+  function closeGlp() {
+    if (!glpEl) return;
+    glpEl.classList.remove('is-open');
+  }
+
+  function openGlp(btn) {
+    var k = btn.dataset.g, g = GL && GL[k];
+    if (!g) return;
+    var el = ensureGlp();
+    el.innerHTML =
+      '<div class="glp__h">' + esc(k) + (g.en ? '<em>' + esc(g.en) + '</em>' : '') + '</div>' +
+      '<p class="glp__b">' + esc(g.d) + '</p>' +
+      (g.k ? '<a class="glp__a" href="read.html?k=' + encodeURIComponent(g.k) + '">延伸 · ' + g.k + ' 年信 →</a>' : '');
+
+    var w = Math.min(310, innerWidth * .8);
+    el.style.width = w + 'px';
+    el.classList.add('is-open');
+
+    var r = btn.getBoundingClientRect();
+    var hh = el.offsetHeight;
+    var above = r.top > hh + 16;
+    var left = r.left + r.width / 2 - w / 2;
+    left = Math.max(10, Math.min(left, innerWidth - w - 10));
+
+    el.classList.toggle('is-below', !above);
+    el.style.left = left + scrollX + 'px';
+    el.style.top = (above ? r.top + scrollY - hh - 10 : r.bottom + scrollY + 10) + 'px';
+    el.style.setProperty('--ax', Math.max(14, Math.min(r.left + r.width / 2 - left, w - 14)) + 'px');
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.gl');
+    if (t) { e.preventDefault(); openGlp(t); return; }
+    if (!e.target.closest('.glp')) closeGlp();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeGlp(); });
+  addEventListener('scroll', closeGlp, { passive: true });
+
+  /* 把一段正文里第一次出现的术语包成虚线词 */
+  function annotate(text, used, budget) {
+    var out = esc(text);
+    if (!GL || !GL_KEYS.length || budget <= 0) return out;
+    var hits = [];
+    for (var i = 0; i < GL_KEYS.length; i++) {
+      if (hits.length >= budget) break;
+      var k = GL_KEYS[i];
+      if (used[k]) continue;
+      var pos = out.indexOf(k);
+      if (pos < 2) continue;                 // 避开段首两个字
+      hits.push({ k: k, p: pos, len: k.length });
+      used[k] = 1;
+    }
+    hits.sort(function (a, b) { return b.p - a.p; });
+    hits.forEach(function (x) {
+      out = out.slice(0, x.p) +
+        '<button class="gl" type="button" data-g="' + esc(x.k) + '">' +
+        out.slice(x.p, x.p + x.len) + '</button>' +
+        out.slice(x.p + x.len);
+    });
+    return out;
   }
 
   /* ============================================================ 首页 */
@@ -76,7 +181,6 @@
     renderTimeline(list, maxNz);
     renderGrid();
 
-    /* 筛选 */
     document.querySelectorAll('.chip[data-filter]').forEach(function (c) {
       c.addEventListener('click', function () {
         document.querySelectorAll('.chip[data-filter]').forEach(function (x) { x.classList.remove('is-on'); });
@@ -89,14 +193,13 @@
     /* 继续阅读 */
     var prog = store.get('progress', null);
     var box = document.getElementById('continue');
-    if (prog && prog.k && WB.DATA[prog.k] !== undefined) { /* 占位 */ }
     if (prog && prog.k) {
       var rec = list.filter(function (r) { return r.k === prog.k; })[0];
       if (rec) {
         box.innerHTML =
           '<a class="resume" href="read.html?k=' + encodeURIComponent(rec.k) + '">' +
           '<span class="resume__l">继续阅读</span>' +
-          '<span class="resume__y">' + rec.k + '</span>' +
+          '<span class="resume__y">' + rec.k.split('_')[0] + '</span>' +
           '<span class="resume__t">' + esc(rec.title) + '</span>' +
           '<span class="resume__p">' + Math.round(prog.pct * 100) + '%</span>' +
           '</a>';
@@ -115,12 +218,41 @@
     function renderTimeline(rows, max) {
       var tl = document.getElementById('tl');
       if (!tl) return;
-      tl.innerHTML = rows.map(function (r) {
-        var h = 18 + 82 * Math.pow(r.nz / max, 0.62);
-        return '<a href="read.html?k=' + encodeURIComponent(r.k) + '"' +
-          ' class="' + (r.kind !== 'annual' ? 'is-special' : '') + '"' +
-          ' style="--h:' + h.toFixed(1) + '" title="' + esc(r.title + ' · ' + r.date) + '"></a>';
-      }).join('');
+
+      var y0 = rows[0].y, y1 = rows[rows.length - 1].y, n = Math.max(1, y1 - y0 + 1);
+      var byYear = {};
+      rows.forEach(function (r) { (byYear[r.y] = byYear[r.y] || []).push(r); });
+
+      var html = '';
+      Object.keys(byYear).map(Number).sort(function (a, b) { return a - b; }).forEach(function (y) {
+        var arr = byYear[y], k = arr.length, slot = 100 / n;
+        arr.forEach(function (r, j) {
+          var h = 8 + 92 * Math.pow(r.nz / max, 0.95);
+          var w = slot / k;
+          var left = (y - y0) * slot + j * w;
+          var cls = r.kind !== 'annual' ? 'is-s' : (r.era === 'partnership' ? 'is-p' : '');
+          html += '<a href="read.html?k=' + encodeURIComponent(r.k) + '"' +
+            ' class="' + cls + '"' +
+            ' style="left:' + left.toFixed(3) + '%;width:calc(' + w.toFixed(3) + '% - 1.5px);--h:' + h.toFixed(1) + '"' +
+            ' title="' + esc(r.title + ' · ' + (r.ap || r.date)) + ' · ' + r.nz.toLocaleString() + ' 字"></a>';
+        });
+      });
+      tl.innerHTML = html;
+
+      var axis = document.getElementById('tlaxis');
+      if (!axis) return;
+      var seen = {}, labels = '';
+      rows.forEach(function (r) {
+        var d = Math.floor(r.y / 10) * 10;
+        if (seen[d]) return;
+        seen[d] = 1;
+        var pct = d < 1960 ? 0 : ((d - y0) / n) * 100;
+        labels += '<span style="left:' + pct.toFixed(3) + '%">' +
+          (d < 1960 ? '1957' : d + 's') + '</span>';
+      });
+      axis.innerHTML = labels;
+      var spans = axis.querySelectorAll('span');
+      if (spans.length) spans[0].style.transform = 'none';
     }
 
     function pass(r) {
@@ -139,6 +271,12 @@
         rows = rows.filter(function (r) {
           return (r.title + ' ' + r.ex + ' ' + r.k).toLowerCase().indexOf(q) >= 0;
         });
+      }
+      var cnt = document.getElementById('fcount');
+      if (cnt) {
+        cnt.textContent = rows.length === list.length
+          ? list.length + ' 封'
+          : rows.length + ' / ' + list.length + ' 封';
       }
       if (!rows.length) { host.innerHTML = '<div class="empty" style="grid-column:1/-1">没有匹配的信件。</div>'; return; }
 
@@ -167,7 +305,6 @@
         '<p class="card__ex">' + esc(r.ex) + '</p>' +
         '<div class="card__meta"><span>' + (r.ap || r.date || '') + '</span>' +
         '<span class="card__len">' + num(r.nz) + ' 字 · ' + r.min + ' 分</span></div>' +
-        '<span class="card__go">阅读 →</span>' +
         '</a>';
     }
 
@@ -249,7 +386,6 @@
         }).join('');
     }
 
-    // 截取命中词周围的一小段，避免整段甩出来
     function snip(text, terms) {
       var low = text.toLowerCase(), idx = -1;
       for (var i = 0; i < terms.length; i++) {
@@ -271,6 +407,232 @@
       });
       return out;
     }
+  }
+
+  /* ============================================================ 金句卡片 */
+  var CARD = {
+    W: 900, H: 1125,
+    paper: '#f7f2e4', paper2: '#fdfaf1',
+    ink: '#1b1813', ink2: '#4a4133', ink3: '#8a7d66',
+    accent: '#8c2f1b', gold: '#9a7b46'
+  };
+
+  function wrapCJK(ctx, text, maxW) {
+    /* 连续的数字/拉丁串打包成不可拆的 token，避免 "19.46" 被拆成两行 */
+    var tokens = [], buf = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (ch === '\n') { if (buf) { tokens.push(buf); buf = ''; } tokens.push('\n'); continue; }
+      if (/[0-9A-Za-z.,%$+\-\/]/.test(ch)) { buf += ch; }
+      else { if (buf) { tokens.push(buf); buf = ''; } tokens.push(ch); }
+    }
+    if (buf) tokens.push(buf);
+
+    var NO_HEAD = '\uFF0C\u3002\u3001\uFF1B\uFF1A\uFF1F\uFF01\uFF09\u300D\u300F\u3011\u201D\u2019%';
+    var lines = [], cur = '';
+    for (var j = 0; j < tokens.length; j++) {
+      var tk = tokens[j];
+      if (tk === '\n') { lines.push(cur); cur = ''; continue; }
+      var test = cur + tk;
+      if (ctx.measureText(test).width > maxW && cur) {
+        if (tk.length === 1 && NO_HEAD.indexOf(tk) >= 0) { lines.push(test); cur = ''; }
+        else { lines.push(cur); cur = tk; }
+      } else cur = test;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+
+  function drawGrain(ctx, w, h) {
+    ctx.save();
+    ctx.globalAlpha = .035;
+    for (var i = 0; i < 2600; i++) {
+      var x = Math.random() * w, y = Math.random() * h;
+      ctx.fillStyle = Math.random() > .5 ? '#5a4a2a' : '#ffffff';
+      ctx.fillRect(x, y, 1.4, 1.4);
+    }
+    ctx.restore();
+  }
+
+  function drawSeal(ctx, cx, cy) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-0.07);
+    ctx.globalAlpha = .86;
+    ctx.strokeStyle = CARD.accent;
+    ctx.lineWidth = 5;
+    var w = 92, h = 146;
+    ctx.strokeRect(-w / 2, -h / 2, w, h);
+    ctx.lineWidth = 1.6;
+    ctx.strokeRect(-w / 2 + 9, -h / 2 + 9, w - 18, h - 18);
+    ctx.fillStyle = CARD.accent;
+    ctx.font = '600 40px "Noto Serif SC", "Songti SC", "SimSun", serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    var chars = ['信', '达', '雅'];
+    for (var i = 0; i < 3; i++) {
+      ctx.fillText(chars[i], 0, -42 + i * 44);
+    }
+    ctx.restore();
+  }
+
+  function pickQuote(t) {
+    t = String(t).trim().replace(/\s+/g, ' ');
+    if (t.length <= 92) return t;
+    for (var i = 28; i < Math.min(t.length, 100); i++) {
+      if ('\u3002\uFF01\uFF1F\uFF1B'.indexOf(t[i]) >= 0) return t.slice(0, i + 1);
+    }
+    return t.slice(0, 84) + '\u2026';
+  }
+
+  function buildCard(sentence, meta, cb) {
+    var c = document.createElement('canvas');
+    var dpr = 2;
+    c.width = CARD.W * dpr; c.height = CARD.H * dpr;
+    var ctx = c.getContext('2d');
+    ctx.scale(dpr, dpr);
+
+    var W = CARD.W, H = CARD.H;
+
+    /* 纸底 + 极轻的边角晕染 */
+    ctx.fillStyle = CARD.paper;
+    ctx.fillRect(0, 0, W, H);
+    var g = ctx.createRadialGradient(W / 2, H / 2, H * .2, W / 2, H / 2, H * .78);
+    g.addColorStop(0, 'rgba(255,255,255,.35)');
+    g.addColorStop(1, 'rgba(120,95,50,.1)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    drawGrain(ctx, W, H);
+
+    /* 双线边框 */
+    ctx.strokeStyle = CARD.ink;
+    ctx.lineWidth = 3;
+    ctx.strokeRect(38, 38, W - 76, H - 76);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(50, 50, W - 100, H - 100);
+
+    /* 顶栏 */
+    ctx.fillStyle = CARD.ink3;
+    ctx.font = '600 15px "Playfair Display", Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    ctx.letterSpacing = '4px';
+    ctx.fillText('BERKSHIRE HATHAWAY', W / 2, 108);
+
+    ctx.fillStyle = CARD.accent;
+    ctx.font = '600 13px "Playfair Display", Georgia, serif';
+    ctx.letterSpacing = '3px';
+    ctx.fillText('LETTERS TO SHAREHOLDERS', W / 2, 132);
+    ctx.letterSpacing = '0px';
+
+    ctx.strokeStyle = 'rgba(140,47,27,.5)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(W / 2 - 42, 146); ctx.lineTo(W / 2 + 42, 146); ctx.stroke();
+
+    /* 引言：按长度自适应字号，垂直居中于刊头与出处之间 */
+    var text = sentence.trim().replace(/\s+/g, ' ');
+    var maxW = W - 200;
+    var size = text.length > 150 ? 33 : text.length > 115 ? 38 :
+               text.length > 85 ? 44 : text.length > 55 ? 50 : 56;
+    var lines;
+    for (;;) {
+      ctx.font = '400 ' + size + 'px "Noto Serif SC", "Songti SC", "SimSun", serif';
+      lines = wrapCJK(ctx, text, maxW);
+      if (lines.length * size * 1.72 < H - 560 || size <= 25) break;
+      size -= 2;
+    }
+    var lh = size * 1.72;
+    var blockH = lines.length * lh;
+    var top = 210, bottom = H - 300;
+    var startY = top + Math.max(0, (bottom - top - blockH) / 2) + size * .78;
+
+    ctx.fillStyle = CARD.ink;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.font = '400 ' + size + 'px "Noto Serif SC", "Songti SC", "SimSun", serif';
+    lines.forEach(function (ln, i) {
+      ctx.fillText(ln, 100, startY + i * lh);
+    });
+
+    /* 大引号装饰 */
+    ctx.save();
+    ctx.globalAlpha = .1;
+    ctx.fillStyle = CARD.accent;
+    ctx.font = '400 340px "Playfair Display", Georgia, serif';
+    ctx.fillText('\u201C', 68, 372);
+    ctx.restore();
+
+    /* 出处 */
+    var y = H - 232;
+    ctx.strokeStyle = 'rgba(140,47,27,.55)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(100, y - 40); ctx.lineTo(100 + 46, y - 40); ctx.stroke();
+
+    ctx.fillStyle = CARD.ink2;
+    ctx.font = '500 22px "Noto Serif SC", "Songti SC", "SimSun", serif';
+    ctx.fillText(meta.zh, 100, y);
+
+    ctx.fillStyle = CARD.ink3;
+    ctx.font = '400 14px "Playfair Display", Georgia, serif';
+    ctx.letterSpacing = '1.6px';
+    ctx.fillText(meta.en, 100, y + 30);
+    ctx.letterSpacing = '0px';
+
+    /* 印章 */
+    drawSeal(ctx, W - 148, H - 210);
+
+    /* 页脚 */
+    ctx.fillStyle = 'rgba(140,47,27,.75)';
+    ctx.font = '400 13px "Playfair Display", Georgia, serif';
+    ctx.letterSpacing = '2px';
+    ctx.textAlign = 'left';
+    ctx.fillText('BUFFETT LETTERS \u00B7 1957\u20142024', 95, H - 74);
+    ctx.letterSpacing = '0px';
+
+    cb(c);
+  }
+
+  function openCard(sentence, meta) {
+    if (!sentence || sentence.length < 8) return;
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { paint(); });
+    } else paint();
+
+    function paint() {
+      buildCard(sentence, meta, function (canvas) {
+        var box = document.getElementById('qcard');
+        var view = document.getElementById('qview');
+        var img = canvas.toDataURL('image/png');
+        view.innerHTML = '<img alt="金句卡片" src="' + img + '">';
+        box.classList.add('is-open');
+        document.body.style.overflow = 'hidden';
+
+        var dl = document.getElementById('qdown');
+        dl.onclick = function () {
+          var a = document.createElement('a');
+          a.download = 'buffett-' + meta.k + '.png';
+          a.href = img;
+          a.click();
+        };
+      });
+    }
+  }
+
+  function bindCard() {
+    var box = document.getElementById('qcard');
+    if (!box) return;
+    box.addEventListener('click', function (e) {
+      if (e.target === box || e.target.dataset.act === 'close') {
+        box.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && box.classList.contains('is-open')) {
+        box.classList.remove('is-open');
+        document.body.style.overflow = '';
+      }
+    });
   }
 
   /* ============================================================ 阅读页 */
@@ -302,31 +664,31 @@
       zoom: store.get('zoom', 1),
       face: store.get('face', 'serif')
     };
+    if (['zh', 'en', 'bi', 'stack'].indexOf(state.lang) < 0) state.lang = 'zh';
 
     document.title = rec.title + ' · 巴菲特致股东信';
     renderHead(rec);
     render();
     bindTools();
+    bindCard();
     bindKeys();
     progressTrack();
 
-    /* 锚点定位 */
     if (location.hash) {
       var el = document.getElementById(location.hash.slice(1));
       if (el) setTimeout(function () {
-        var y = el.getBoundingClientRect().top + scrollY - 90;
-        window.scrollTo({ top: y, behavior: 'smooth' });
+        var ty = el.getBoundingClientRect().top + scrollY - 90;
+        window.scrollTo({ top: ty, behavior: 'smooth' });
         el.classList.add('flash');
         setTimeout(function () { el.classList.remove('flash'); }, 2400);
       }, 120);
     }
 
-    /* 刊头：档案馆编号 + 年份 + 标题 + 那一年的真实业绩 */
     function fmtPct(v, unit) {
       if (v === null || v === undefined || isNaN(v)) return '';
       var s = (Math.abs(v) < 0.05 ? 0 : v);
       var txt = Math.abs(s).toFixed(1);
-      var sign = s > 0 ? '+' : (s < 0 ? '−' : '');
+      var sign = s > 0 ? '+' : (s < 0 ? '\u2212' : '');
       return sign + txt + '<span>' + (unit || '%') + '</span>';
     }
 
@@ -342,13 +704,12 @@
     function renderMetrics(r) {
       var P = window.WB && WB.PERF;
       if (!P) return '';
-      // 只有年度信/专题信才挂指标：半年信写于年中，不可能有全年数字
       if (r.kind !== 'annual' && r.kind !== 'special') return '';
       var cell = P[String(r.y)];
       if (!cell) return '';
       var data = r.era === 'partnership' ? cell.p : cell.b;
       if (!data) return '';
-      var html = '', src = '';
+      var html = '', caliber = '';
 
       if (r.era === 'partnership' && data.length >= 3 && data[1] !== null) {
         var mkt = data[0], us = data[1], lp = data[2];
@@ -356,53 +717,63 @@
         html += metricCell('合伙基金', us, '%', '向合伙人分配前');
         if (lp !== null) html += metricCell('有限合伙人', lp, '%', '分配后到手');
         html += metricCell('相对道指', us - mkt, 'pp', (us >= mkt ? '领先' : '落后') + '道指');
-        src = '数据取自信件内历年业绩表 · 合伙基金口径';
+        caliber = '合伙基金口径';
       } else if (data.length >= 2 && data[0] !== null) {
         var bv = data[0], sp = data[1];
         html += metricCell('每股账面价值', bv, '%', '年度变化');
         html += metricCell('标普500', sp, '%', '含股息');
         html += metricCell('相对业绩', bv - sp, 'pp', (bv >= sp ? '领先' : '落后') + '标普');
-        src = '数据取自信件内历年业绩表 · 每股账面价值口径';
+        caliber = '每股账面价值口径';
       }
       if (!html) return '';
       return '<div class="metrics">' + html + '</div>' +
-        '<div class="metrics__src">' + src + '</div>';
+        '<div class="metrics__src">' +
+          '<span>数字取自本封信内的历年业绩表</span>' +
+          '<span>' + caliber + '</span>' +
+        '</div>';
     }
 
     function kickerOf(r) {
       var p = r.era === 'partnership';
-      if (r.kind === 'half') return p ? 'A MID-YEAR PARTNERSHIP LETTER' : 'A MID-YEAR LETTER TO SHAREHOLDERS';
-      if (r.kind === 'interim') return p ? 'AN INTERIM LETTER TO PARTNERS' : 'AN INTERIM LETTER TO SHAREHOLDERS';
-      if (r.kind === 'special') return p ? 'A SPECIAL LETTER TO PARTNERS' : 'A SPECIAL LETTER TO SHAREHOLDERS';
-      return p ? 'THE PARTNERSHIP LETTER TO LIMITED PARTNERS' : 'THE ANNUAL LETTER TO SHAREHOLDERS';
+      if (r.kind === 'half') return p ? 'A Mid-Year Partnership Letter' : 'A Mid-Year Letter to Shareholders';
+      if (r.kind === 'interim') return p ? 'An Interim Letter to Partners' : 'An Interim Letter to Shareholders';
+      if (r.kind === 'special') return p ? 'A Special Letter to Partners' : 'A Special Letter to Shareholders';
+      return p ? 'The Partnership Letter to Limited Partners' : 'The Annual Letter to Shareholders';
     }
 
     function renderHead(r) {
       var h = document.getElementById('lhead');
       var yr = r.k.split('_')[0];
       var p = r.era === 'partnership';
-      var span = WB.INDEX.length
-        ? WB.INDEX[0].k.split('_')[0] + '—' + WB.INDEX[WB.INDEX.length - 1].k.split('_')[0]
-        : '';
+      var rest = r.title.indexOf(yr) === 0
+        ? r.title.slice(yr.length).replace(/^\s+/, '')
+        : r.title;
+      var first = WB.INDEX[0].k.split('_')[0];
+      var last = WB.INDEX[WB.INDEX.length - 1].k.split('_')[0];
+      var no = ('0' + (pos + 1)).slice(-2);
+
       h.innerHTML =
-        '<div class="arch">' +
-          '<span>ARCHIVE NO. ' + span + ' · OMAHA, NEBRASKA</span>' +
-          '<span>' + (p ? 'BUFFETT PARTNERSHIP, LTD.' : 'BERKSHIRE HATHAWAY INC.') +
-          ' · LETTERS TO SHAREHOLDERS</span>' +
+        '<div class="lhead__top">' +
+          '<span>Archive ' + first + '\u2014' + last + '</span>' +
+          '<span>' + (p ? 'Buffett Partnership, Ltd.' : 'Berkshire Hathaway Inc.') + '</span>' +
+          '<span>No. ' + no + ' / ' + WB.INDEX.length + '</span>' +
         '</div>' +
         '<div class="lhead__kick">' + kickerOf(r) + '</div>' +
-        '<div class="lhead__y">' + yr + '</div>' +
-        '<h1 class="lhead__t">' + esc(r.title) + '</h1>' +
+        '<h1 class="lhead__h">' +
+          '<span class="lhead__y">' + yr + '</span>' +
+          (rest ? '<span class="lhead__t">' + esc(rest) + '</span>' : '') +
+        '</h1>' +
+        '<div class="rule-double lhead__rule"></div>' +
         '<div class="lhead__meta">' +
-        '<span>' + fmtDate(r.date, r.approx) + '</span><i>/</i>' +
-        '<span>' + KIND_FULL[r.kind] + '</span><i>/</i>' +
-        '<span>' + r.nz.toLocaleString() + ' 字</span><i>/</i>' +
-        '<span>约 ' + r.min + ' 分钟</span>' +
+          '<span>' + fmtDate(r.date, r.approx) + '</span><em>/</em>' +
+          '<span>' + KIND_FULL[r.kind] + '</span><em>/</em>' +
+          '<span>' + r.nz.toLocaleString() + ' 字</span><em>/</em>' +
+          '<span>约 ' + r.min + ' 分钟</span>' +
         '</div>' +
         renderMetrics(r) +
         (r.guide
           ? '<div class="guide">' +
-              '<div class="guide__l">导读</div>' +
+              '<div class="guide__l">导读 · Editor\u2019s Note</div>' +
               '<p>' + esc(r.guide) + '</p>' +
             '</div>'
           : '');
@@ -410,18 +781,116 @@
       if (rb) rb.textContent = r.title;
     }
 
-    function blocksHTML(blocks, lang) {
-      var out = [], ledeDone = false;
+    /* 信末落款 */
+    function isSig(b) {
+      if (b.t !== 'p') return false;
+      var c = b.c.trim();
+      if (c.length > 44) return false;
+      return SIG_NAME.test(c) || SIG_TITLE.test(c) || SIG_DATE.test(c) || SIG_INIT.test(c);
+    }
+
+    function sigLines(c) {
+      return c
+        .replace(/(巴菲特|Buffett)\s*(?=(董事会主席|董事长|副董事长|主席|总裁))/gi, '$1\n')
+        .replace(/((?:董事会主席|董事长|副董事长|总裁|主席))\s*(?=\d{4})/g, '$1\n')
+        .replace(/(巴菲特|Buffett)\s*(?=\d{4})/gi, '$1\n')
+        .split('\n')
+        .map(function (t) { return t.trim(); })
+        .filter(Boolean);
+    }
+
+    function findSig(blocks) {
+      var lo = Math.max(0, blocks.length - 12);
+      var runs = [], start = -1;
+      for (var j = lo; j <= blocks.length; j++) {
+        var s = j < blocks.length && blocks[j].t === 'p' && isSig(blocks[j]);
+        if (s) { if (start < 0) start = j; }
+        else if (start >= 0) { runs.push([start, j]); start = -1; }
+      }
+      var pick = null;
+      runs.forEach(function (r) {
+        if (r[1] - r[0] >= 2 && (!pick || r[1] >= pick[1])) pick = r;
+      });
+      if (!pick && runs.length) {
+        var last = runs[runs.length - 1];
+        if (last[1] === blocks.length) pick = last;
+      }
+      return pick || [blocks.length, blocks.length];
+    }
+
+    function sigHTML(lines) {
+      return '<div class="sig">' + lines.map(function (t) {
+        if (SIG_DATE.test(t)) return '<span class="sig__d">' + esc(t) + '</span>';
+        if (SIG_TITLE.test(t)) return '<span class="sig__t">' + esc(t) + '</span>';
+        return '<span class="sig__n">' + esc(t) + '</span>';
+      }).join('') + '</div>';
+    }
+
+    function blocksHTML(blocks, lang, enQueue) {
+      var out = [], ledeDone = false, paraSeen = 0;
+      var sigRange = findSig(blocks), sigStart = sigRange[0], sigEnd = sigRange[1];
+      var sigBuf = [];
+      for (var k = sigStart; k < sigEnd; k++) sigBuf = sigBuf.concat(sigLines(blocks[k].c));
+
+      var used = {}, budget = 7;
+
       for (var i = 0; i < blocks.length; i++) {
+        if (i === sigStart && sigBuf.length) out.push(sigHTML(sigBuf));
+        if (i >= sigStart && i < sigEnd) continue;
+
         var b = blocks[i];
         if (b.t === 'p') {
-          var cls = '';
-          var okStart = /^[\u4e00-\u9fff]/.test(b.c);
-          var isLabel = /^.{1,3}[：:]/.test(b.c);
-          if (!ledeDone && okStart && !isLabel && b.c.length > 60 && i < 5) { cls = ' class="lede"'; ledeDone = true; }
-          out.push('<p id="b' + i + '"' + cls + '>' + esc(b.c) + '</p>');
+          var cls = '', text = b.c, t = text.trim();
+          if (SEP.test(t)) {
+            out.push('<div class="sep" aria-hidden="true"></div>');
+            continue;
+          } else if (lang === 'zh' && i < 3 && DATELINE.test(t)) {
+            cls = ' class="dateline"';
+          } else if (lang === 'zh' && i < 3 && DOCTAG.test(t)) {
+            cls = ' class="addr"';
+          } else if (lang === 'zh' && i < 3 && ADDRESS.test(text) && text.length < 110) {
+            cls = ' class="addr"';
+          } else if (GREET.test(t)) {
+            cls = ' class="greet"';
+          } else if (NOTE.test(t)) {
+            cls = ' class="note"';
+          } else if (!ledeDone && paraSeen === 0 && text.length > 45 &&
+                     /^[\u4e00-\u9fff]/.test(text) && !/^[一二三四五六七八九十]/.test(text)) {
+            cls = ' class="lede"'; ledeDone = true;
+          }
+          if (!/dateline|addr|greet/.test(cls)) paraSeen++;
+
+          var inner;
+          if (lang === 'zh' && !cls && budget > 0) {
+            inner = annotate(text, used, budget);
+            var n = (inner.match(/class="gl"/g) || []).length;
+            budget = Math.max(0, budget - n);
+          } else {
+            inner = esc(text);
+          }
+          /* 金句按钮：只在中文正文段落上出现 */
+          var q = '';
+          if (lang === 'zh' && text.length >= 24 && !/dateline|addr|greet/.test(cls)) {
+            q = '<button class="qbtn" type="button" data-q="' + i + '" aria-label="生成金句卡片" title="生成金句卡片">\u201D</button>';
+          }
+          out.push('<p id="b' + i + '"' + cls + '>' + inner + q + '</p>');
+          if (enQueue && enQueue.length) {
+            var enTxt = enQueue.shift();
+            if (enTxt) out.push('<p class="stack__en">' + esc(enTxt) + '</p>');
+          }
         } else if (b.t === 'h2') {
-          out.push('<h2 id="b' + i + '">' + esc(b.c) + '</h2>');
+          var ht = b.c.trim();
+          if (rec.letterhead && ht === rec.letterhead) {
+            out.push('<div class="lhead-line" id="b' + i + '">' + esc(b.c) + '</div>');
+          } else if (ht.length >= 12 && /^[A-Z0-9][A-Z0-9 ,.&'\-\/]*$/.test(ht)) {
+            out.push('<div class="addr" id="b' + i + '">' + esc(b.c) + '</div>');
+          } else if (ADDRESS.test(ht) && ht.length < 60) {
+            out.push('<div class="addr" id="b' + i + '">' + esc(b.c) + '</div>');
+          } else if (/[：:]$/.test(ht) && ht.length < 26) {
+            out.push('<h3 id="b' + i + '">' + esc(b.c) + '</h3>');
+          } else {
+            out.push('<h2 id="b' + i + '">' + esc(b.c) + '</h2>');
+          }
         } else if (b.t === 'h3') {
           out.push('<h3 id="b' + i + '">' + esc(b.c) + '</h3>');
         } else if (b.t === 'li') {
@@ -435,7 +904,6 @@
               return (c.h ? '<th' + a + '>' : '<td' + a + '>') + esc(c.t) + (c.h ? '</th>' : '</td>');
             }).join('') + '</tr>';
           }).join('');
-          // 60 年业绩表之类的超长表格默认折叠，避免整页被数字占满
           if (b.c.length > 18) {
             var wide = Math.max.apply(null, b.c.map(function (r) { return r.length; }));
             out.push('<details class="tbx" id="b' + i + '">' +
@@ -451,16 +919,12 @@
 
     function render() {
       var host = document.getElementById('article');
-      var cls = 'letter' + (state.face === 'sans' ? ' letter--sans' : '');
-      var head = '';
-      if (rec.letterhead) {
-        head += '<div class="lhead-line">' + esc(rec.letterhead) + '</div>';
-      }
+      var face = state.face === 'sans' ? ' letter--sans' : '';
+      var head = rec.letterhead ? '<div class="lhead-line">' + esc(rec.letterhead) + '</div>' : '';
       var greetZh = rec.greeting.zh ? '<p class="greet">' + esc(rec.greeting.zh) + '</p>' : '';
       var greetEn = rec.greeting.en ? '<p class="greet">' + esc(rec.greeting.en) + '</p>' : '';
 
-      var zhCol = '<div class="letter ' + (state.face === 'sans' ? 'letter--sans' : '') + '">' +
-        head + greetZh + blocksHTML(rec.zh, 'zh') + '</div>';
+      var zhCol = '<div class="letter' + face + '">' + head + greetZh + blocksHTML(rec.zh, 'zh') + '</div>';
       var enCol = '<div class="letter letter--en">' +
         (rec.letterhead ? '<div class="lhead-line">&nbsp;</div>' : '') +
         greetEn + blocksHTML(rec.en, 'en') + '</div>';
@@ -474,6 +938,13 @@
       } else if (state.lang === 'en') {
         host.className = 'body-col';
         host.innerHTML = enCol;
+      } else if (state.lang === 'stack') {
+        host.className = 'body-col';
+        var q = rec.en
+          .filter(function (b) { return b.t === 'p' && b.c.trim().length >= 30; })
+          .map(function (b) { return b.c; });
+        host.innerHTML = '<div class="letter' + face + '">' + head + greetZh +
+          blocksHTML(rec.zh, 'zh', q) + '</div>';
       } else {
         host.className = 'body-col body-col--wide';
         host.innerHTML =
@@ -484,6 +955,23 @@
       }
       document.documentElement.style.setProperty('--zoom', state.zoom);
       syncSeg();
+      bindQuoteButtons();
+    }
+
+    function bindQuoteButtons() {
+      document.querySelectorAll('.qbtn').forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.preventDefault();
+          var i = +b.dataset.q;
+          var blk = rec.zh[i];
+          if (!blk) return;
+          openCard(pickQuote(blk.c), {
+            k: key,
+            zh: rec.title,
+            en: 'Berkshire Hathaway \u00B7 Letter to Shareholders'
+          });
+        });
+      });
     }
 
     function syncSeg() {
@@ -556,11 +1044,10 @@
     }
   }
 
-  /* ============================================================ boot */
   WB.initRead = initRead;
 
   document.addEventListener('DOMContentLoaded', function () {
-    initTheme();
+    initPaper();
     if (document.body.dataset.page === 'index') initIndex();
   });
 })();

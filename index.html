@@ -1,24 +1,29 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-paper="warm">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>巴菲特致股东信 · 1957—2024 全集</title>
-<meta name="description" content="沃伦·巴菲特 1957 至 2024 年致合伙人及股东的全部信件，中文全译、中英对照、全文检索。">
+<title>巴菲特致股东信 · 1957—2024 全集（中英对照）</title>
+<meta name="description" content="沃伦·巴菲特 1957 至 2024 年致合伙人及股东的全部 83 封信，中文全译、中英对照、全文检索。复古老报纸排版，术语气泡与金句卡片。">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 中文衬线：非阻塞加载，取不到就回落到系统宋体 -->
+<link rel="stylesheet" media="print" onload="this.media='all'"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <style>
   .resume {
-    display: flex; align-items: center; gap: 1rem;
-    margin-top: 2.4rem; padding: 1rem 1.2rem;
+    display: flex; align-items: center; gap: .9rem;
+    margin: 0 0 1.6rem; padding: .85rem 1.1rem;
     background: var(--paper-2); border: 1px solid var(--line);
     border-left: 2px solid var(--accent);
   }
   .resume:hover { background: var(--paper-3); }
-  .resume__l { font-size: 10px; letter-spacing: .22em; color: var(--ink-4); text-transform: uppercase; }
-  .resume__y { font-family: var(--serif-en); font-size: 1.2rem; font-variant-numeric: tabular-nums; }
-  .resume__t { font-family: var(--serif); font-size: .9rem; color: var(--ink-2); flex: 1; }
-  .resume__p { font-size: 11px; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .resume__l { font-size: 9px; letter-spacing: .22em; color: var(--ink-4); text-transform: uppercase; white-space: nowrap; }
+  .resume__y { font-family: var(--display); font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+  .resume__t { font-family: var(--serif); font-size: .85rem; color: var(--ink-2); flex: 1; }
+  .resume__p { font-size: 10.5px; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
 </style>
 </head>
 <body data-page="index">
@@ -33,19 +38,44 @@
       <a href="index.html" class="is-on">档案馆</a>
       <a href="#timeline">年表</a>
       <a href="#about">关于</a>
-      <button data-act="theme" title="切换明暗">☾</button>
+      <div class="papers" role="group" aria-label="纸张">
+        <button data-paper-btn="warm"  title="暖白纸" aria-label="暖白纸"></button>
+        <button data-paper-btn="sepia" title="护眼羊皮纸" aria-label="护眼羊皮纸"></button>
+        <button data-paper-btn="night" title="夜间深炭" aria-label="夜间深炭"></button>
+      </div>
     </nav>
   </div>
 </header>
 
 <main>
+  <!-- 报纸报头 -->
+  <div class="mast">
+    <div class="wrap">
+      <div class="mast__meta">
+        <span>Vol. LXVIII</span>
+        <span>Omaha, Nebraska</span>
+        <span>No. 83</span>
+      </div>
+      <h1 class="mast__title">
+        Buffett Letters
+        <em>Letters to Shareholders</em>
+      </h1>
+      <div class="mast__zh">巴菲特致股东信</div>
+      <div class="mast__rule"></div>
+      <div class="mast__strip">
+        <span>1957 — 2024</span>
+        <span><b>83</b> Letters</span>
+        <span>中英对照</span>
+        <span>全文检索</span>
+      </div>
+    </div>
+  </div>
+
   <section class="hero">
     <div class="wrap">
       <div class="hero__in">
         <div>
-          <div class="hero__eyebrow">Berkshire Hathaway · Letters to Shareholders</div>
-          <h1>巴菲特<br>致股东信</h1>
-          <p class="hero__sub">
+          <p class="hero__lead">
             从 1957 年奥马哈的合伙基金，到伯克希尔·哈撒韦的年度报告。六十余年，八十三封信——
             一批关于商业、资本与人性的原始文本，也是理解价值投资最直接的入口。
           </p>
@@ -53,12 +83,27 @@
             <div><div class="stat__n" id="s-count">83</div><div class="stat__l">封信</div></div>
             <div><div class="stat__n" id="s-words">132.0<small>万</small></div><div class="stat__l">中文字</div></div>
             <div><div class="stat__n" id="s-years">68</div><div class="stat__l">年跨度</div></div>
-            <div><div class="stat__n">1957<small>—</small>2024</div><div class="stat__l">中英对照</div></div>
+            <div><div class="stat__n sm">1957–2024</div><div class="stat__l">中英对照</div></div>
           </div>
         </div>
-        <aside class="hero__quote">
-          <p>“糖果和股票一样，价格和价值可能不同；价格是你付出的，价值是你得到的。”</p>
-          <a href="read.html?k=1983">— 1983 年致股东信 · 读全文</a>
+        <aside class="hero__aside">
+          <figure class="pull">
+            <span class="pull__mark">“</span>
+            <blockquote>糖果和股票一样，价格和价值可能不同；价格是你付出的，价值是你得到的。</blockquote>
+            <figcaption>— 1983 年致股东信 <a href="read.html?k=1983">读全文 →</a></figcaption>
+          </figure>
+          <div class="start">
+            <h3>从这里开始</h3>
+            <a class="start__i" href="read.html?k=1957">
+              <b>1957</b><span>第一封信 · 合伙基金的起点</span><i>→</i>
+            </a>
+            <a class="start__i" href="read.html?k=1989">
+              <b>1989</b><span>内在价值，与「我的错误」</span><i>→</i>
+            </a>
+            <a class="start__i" href="read.html?k=2024">
+              <b>2024</b><span>最新一封 · 写给后来者</span><i>→</i>
+            </a>
+          </div>
         </aside>
       </div>
     </div>
@@ -67,10 +112,15 @@
   <section class="timeline" id="timeline">
     <div class="wrap">
       <div class="timeline__head">
-        <h2>长度即年表 · 柱高对应篇幅</h2>
-        <h2>1957 → 2024</h2>
+        <h2>篇幅即年表 · <b>1957 → 2024</b></h2>
+        <div class="tl__legend">
+          <span class="lg-p">合伙时代</span>
+          <span class="lg-b">伯克希尔年报</span>
+          <span class="lg-s">中期 · 专题</span>
+        </div>
       </div>
       <div class="tl" id="tl"></div>
+      <div class="tl__axis" id="tlaxis"></div>
     </div>
   </section>
 
@@ -83,6 +133,7 @@
       <button class="chip" data-filter="annual">伯克希尔年报</button>
       <button class="chip" data-filter="other">中期 · 专题</button>
       <span class="filters__spacer"></span>
+      <span class="filters__n" id="fcount"></span>
       <button class="searchbtn" data-act="search">
         <span>检索全文</span><kbd>⌘K</kbd>
       </button>
@@ -97,14 +148,17 @@
 <footer class="foot" id="about">
   <div class="wrap foot__in">
     <div class="foot__col">
+      <div class="foot__mark">Buffett Letters<small>1957 — 2024 · 83 Letters</small></div>
+    </div>
+    <div class="foot__col">
       <h4>关于这份档案</h4>
       <p>
         英文原文取自伯克希尔·哈撒韦官网公开的历年致股东信；1957—1970 年为巴菲特合伙基金时期的合伙人信。
         中文译文基于开源项目
         <a href="https://github.com/gptwang/WarrenBuffett" target="_blank" rel="noopener">gptwang/WarrenBuffett</a>
-        （MIT 协议），按统一术语表逐段翻译。
+        （MIT 协议）整理。
       </p>
-      <p>
+      <p style="margin-top:.9rem;">
         译文力求准确与可读，但尚未逐封人工精校。本站把「信达雅」当作一项持续工程，
         发现误译欢迎随时指出。
       </p>
@@ -112,10 +166,10 @@
     <div class="foot__col">
       <h4>阅读方式</h4>
       <p>
-        单封阅读可切换「中文 / English / 对照」三种模式；← → 键翻年份；<kbd>⌘K</kbd> 检索全部正文。
-        字号、语言、主题会被记住。
+        单封阅读可切换「中文 / 对照 / 双栏 / EN」四种视图；正文里带虚线的术语点一下有解释；
+        段落悬停可生成金句卡片。← → 键翻年份，<kbd>⌘K</kbd> 检索全部正文。
       </p>
-      <p style="margin-top:1.2rem; color: var(--ink-4);">
+      <p style="margin-top:.9rem; color: var(--ink-4);">
         仅作学习与研究用途，版权归原作者及伯克希尔·哈撒韦公司所有。
       </p>
     </div>
@@ -136,6 +190,7 @@
 
 <script>window.WB={DATA:{},INDEX:[],add:function(r){WB.DATA[r.k]=r}};</script>
 <script src="data/index.js"></script>
+<script src="assets/glossary.js"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>
