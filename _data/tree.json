@@ -1,0 +1,2108 @@
+{
+  "sha": "4ccc5e7e84e82c1314673e1bdbaae2639a2ecd75",
+  "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/trees/4ccc5e7e84e82c1314673e1bdbaae2639a2ecd75",
+  "tree": [
+    {
+      "path": ".env.example",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ead2b38acad2b73569dbc98b4743683572d5791c",
+      "size": 300,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/ead2b38acad2b73569dbc98b4743683572d5791c"
+    },
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c23c3a437867c17ba86acf4eb4477ea05577212",
+      "size": 207,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/7c23c3a437867c17ba86acf4eb4477ea05577212"
+    },
+    {
+      "path": "LICENSE",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42e72861c34d5d9899dd27ae11d30541878d1b38",
+      "size": 1070,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/42e72861c34d5d9899dd27ae11d30541878d1b38"
+    },
+    {
+      "path": "NAVIGATION.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e7fd1396eaa0a0ecff3734a7b3da84d08403654",
+      "size": 6108,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/9e7fd1396eaa0a0ecff3734a7b3da84d08403654"
+    },
+    {
+      "path": "README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a85b7054cbeb7ea24f02c38af749f92227bb8df1",
+      "size": 3570,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a85b7054cbeb7ea24f02c38af749f92227bb8df1"
+    },
+    {
+      "path": "Warren-Buffett-Berkshire-Letters-1957-2012.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7030fbc7824eb5ee8b1bafa628ad8be168ab6a0b",
+      "size": 4722099,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/7030fbc7824eb5ee8b1bafa628ad8be168ab6a0b"
+    },
+    {
+      "path": "buffett_portfolio.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04f071f262182f4be9f23024c66c6e31db6c26f4",
+      "size": 43019,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/04f071f262182f4be9f23024c66c6e31db6c26f4"
+    },
+    {
+      "path": "fix_tables.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20c28f945d0196043e1516f9a3da37af6a2be5ae",
+      "size": 7417,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/20c28f945d0196043e1516f9a3da37af6a2be5ae"
+    },
+    {
+      "path": "letters",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7d773bc954902700057000ecc626ac687e10906d",
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/trees/7d773bc954902700057000ecc626ac687e10906d"
+    },
+    {
+      "path": "letters/1957.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47c4e22281cc0b24780c3aa14acddf808ce4d2d5",
+      "size": 7613,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/47c4e22281cc0b24780c3aa14acddf808ce4d2d5"
+    },
+    {
+      "path": "letters/1958.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da876f740ed6c5f1a9663f0fd3597d7807b0871b",
+      "size": 7817,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/da876f740ed6c5f1a9663f0fd3597d7807b0871b"
+    },
+    {
+      "path": "letters/1959.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9a60eb807df7da357b534f114097ff961e930dd",
+      "size": 5665,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b9a60eb807df7da357b534f114097ff961e930dd"
+    },
+    {
+      "path": "letters/1960.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eabdf555750c4fccbfe8e7bdeea15cc9a2133bf4",
+      "size": 16083,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/eabdf555750c4fccbfe8e7bdeea15cc9a2133bf4"
+    },
+    {
+      "path": "letters/1961.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a00c439d1db3758b6ee3c5aa1c9c5b65600c77c",
+      "size": 28175,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/4a00c439d1db3758b6ee3c5aa1c9c5b65600c77c"
+    },
+    {
+      "path": "letters/1961_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98ec7433d6a9b91278ddfdd82557d4ee26d52457",
+      "size": 8122,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/98ec7433d6a9b91278ddfdd82557d4ee26d52457"
+    },
+    {
+      "path": "letters/1962.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "292ed7013cc76fac761443c76cbaeb1804ab4c27",
+      "size": 35489,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/292ed7013cc76fac761443c76cbaeb1804ab4c27"
+    },
+    {
+      "path": "letters/1962_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8e6e12b5b1460c49548f01d3937d8af0af371d5",
+      "size": 13670,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b8e6e12b5b1460c49548f01d3937d8af0af371d5"
+    },
+    {
+      "path": "letters/1962_p.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0bcd24cf05256f0cd28456519498f7585a1096d0",
+      "size": 6632,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/0bcd24cf05256f0cd28456519498f7585a1096d0"
+    },
+    {
+      "path": "letters/1963.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c49bd0e0f926b1122a5412cec463b7388a9c8d93",
+      "size": 35975,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/c49bd0e0f926b1122a5412cec463b7388a9c8d93"
+    },
+    {
+      "path": "letters/1963_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e1ea01ab172f2a3c9013a3450c8046039ebe084",
+      "size": 18095,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/9e1ea01ab172f2a3c9013a3450c8046039ebe084"
+    },
+    {
+      "path": "letters/1963_p.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e68c795518a2a0667c6865645a39512ab42b6539",
+      "size": 3977,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/e68c795518a2a0667c6865645a39512ab42b6539"
+    },
+    {
+      "path": "letters/1964.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "979182d56f65a6782b970782ca3d138fa970f803",
+      "size": 45480,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/979182d56f65a6782b970782ca3d138fa970f803"
+    },
+    {
+      "path": "letters/1964_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a95f271713dd2cc6209cc421a0a6f2c8b815035",
+      "size": 12178,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/3a95f271713dd2cc6209cc421a0a6f2c8b815035"
+    },
+    {
+      "path": "letters/1965.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4997c36c0ada13292accf44d7e74ef7d1626c49",
+      "size": 36333,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a4997c36c0ada13292accf44d7e74ef7d1626c49"
+    },
+    {
+      "path": "letters/1965_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78c48f2d4d2aa4d280f5fbe34ff0187f094939d9",
+      "size": 12273,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/78c48f2d4d2aa4d280f5fbe34ff0187f094939d9"
+    },
+    {
+      "path": "letters/1965_p.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c25225c8a6a278a62be61324b23d302dbe9da98",
+      "size": 3324,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/8c25225c8a6a278a62be61324b23d302dbe9da98"
+    },
+    {
+      "path": "letters/1966.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "840704d87bcae016ac93023d26f6e52b118c4aca",
+      "size": 26194,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/840704d87bcae016ac93023d26f6e52b118c4aca"
+    },
+    {
+      "path": "letters/1966_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee7252daf132c5701e90edbb9ab57347c89f926d",
+      "size": 15186,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/ee7252daf132c5701e90edbb9ab57347c89f926d"
+    },
+    {
+      "path": "letters/1967.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "326837b6d741d13a8be4f7afe78c678b32206438",
+      "size": 14043,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/326837b6d741d13a8be4f7afe78c678b32206438"
+    },
+    {
+      "path": "letters/1967_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "326ef5d2f26f188ca4f1abfb9f00507b0edcd341",
+      "size": 8419,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/326ef5d2f26f188ca4f1abfb9f00507b0edcd341"
+    },
+    {
+      "path": "letters/1967_p.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b49121922ddf53ef78dee731511eff3f82bf680a",
+      "size": 14270,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b49121922ddf53ef78dee731511eff3f82bf680a"
+    },
+    {
+      "path": "letters/1968.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec092821674a71dbab7939a985e302f457528c07",
+      "size": 12332,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/ec092821674a71dbab7939a985e302f457528c07"
+    },
+    {
+      "path": "letters/1968_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f21209a53216706526ac88dc65dab88e892c0f6",
+      "size": 16870,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/9f21209a53216706526ac88dc65dab88e892c0f6"
+    },
+    {
+      "path": "letters/1969.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82fe3468afc91948d31f89c89ef385ba51447917",
+      "size": 12403,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/82fe3468afc91948d31f89c89ef385ba51447917"
+    },
+    {
+      "path": "letters/1969_m.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "303641bf6d849a35df69441e86e1b88d171b6dd6",
+      "size": 36395,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/303641bf6d849a35df69441e86e1b88d171b6dd6"
+    },
+    {
+      "path": "letters/1969_m2.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cebe91aa2385f8716d848325c2c11cb2ca670e60",
+      "size": 10292,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/cebe91aa2385f8716d848325c2c11cb2ca670e60"
+    },
+    {
+      "path": "letters/1969_m3.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "af9726b9ac89b81aa79da7b4517f33a72511d1f2",
+      "size": 19014,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/af9726b9ac89b81aa79da7b4517f33a72511d1f2"
+    },
+    {
+      "path": "letters/1970_m.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc86c6519140f6167fe59e6f5b7f7fe442b60697",
+      "size": 8960,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/cc86c6519140f6167fe59e6f5b7f7fe442b60697"
+    },
+    {
+      "path": "letters/1971.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58a7e15523923bad8c672be3ffc123e73ee72b0a",
+      "size": 8990,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/58a7e15523923bad8c672be3ffc123e73ee72b0a"
+    },
+    {
+      "path": "letters/1972.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f1aa67dd501ca5d6047a9c86628ee5d492b0e2b",
+      "size": 10549,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/2f1aa67dd501ca5d6047a9c86628ee5d492b0e2b"
+    },
+    {
+      "path": "letters/1973.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5153b817e48e1ce0f43e7d278ed3f837fa337cb4",
+      "size": 11978,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/5153b817e48e1ce0f43e7d278ed3f837fa337cb4"
+    },
+    {
+      "path": "letters/1974.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be51c362a715e9282616ca17a3ecbba5f4687134",
+      "size": 10540,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/be51c362a715e9282616ca17a3ecbba5f4687134"
+    },
+    {
+      "path": "letters/1975.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b68ab6922321294990841f6a6a6edefbadbe5a0",
+      "size": 13378,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/2b68ab6922321294990841f6a6a6edefbadbe5a0"
+    },
+    {
+      "path": "letters/1976.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e61736f3e9258a4d3fff70ed3db1134c3b56df54",
+      "size": 9792,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/e61736f3e9258a4d3fff70ed3db1134c3b56df54"
+    },
+    {
+      "path": "letters/1977.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77ff58b37ed8aeb0011d4916525c39cdd8a6e418",
+      "size": 20956,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/77ff58b37ed8aeb0011d4916525c39cdd8a6e418"
+    },
+    {
+      "path": "letters/1978.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4f0e9f8f4980d333bff7ed78e877f0779f5cda4e",
+      "size": 30002,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/4f0e9f8f4980d333bff7ed78e877f0779f5cda4e"
+    },
+    {
+      "path": "letters/1979.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6db6fa161b8eb5085ed2da2143e85405ef0a7647",
+      "size": 43785,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/6db6fa161b8eb5085ed2da2143e85405ef0a7647"
+    },
+    {
+      "path": "letters/1980.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "75dfffdfadd19b4bc94d99f2ed867e7aa711656c",
+      "size": 50215,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/75dfffdfadd19b4bc94d99f2ed867e7aa711656c"
+    },
+    {
+      "path": "letters/1981.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1b738413ec91047f100200d264e7b9c980954be",
+      "size": 46412,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/e1b738413ec91047f100200d264e7b9c980954be"
+    },
+    {
+      "path": "letters/1982.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "018ff8a3e0339b023b7fd4de3dfa6312ec9d4005",
+      "size": 54292,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/018ff8a3e0339b023b7fd4de3dfa6312ec9d4005"
+    },
+    {
+      "path": "letters/1983.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68cdad3318bf08722df67b82a2c5e185101a11c1",
+      "size": 75765,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/68cdad3318bf08722df67b82a2c5e185101a11c1"
+    },
+    {
+      "path": "letters/1984.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e0a4a17e3394a4437638414ae70f071ef733022",
+      "size": 84163,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/8e0a4a17e3394a4437638414ae70f071ef733022"
+    },
+    {
+      "path": "letters/1985.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3fe7a62ee3408ade6b663d8a489dbfbcaf8c691",
+      "size": 88779,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a3fe7a62ee3408ade6b663d8a489dbfbcaf8c691"
+    },
+    {
+      "path": "letters/1986.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "89535ab2c00b22f7810a4b63940f6299f2e1899d",
+      "size": 107625,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/89535ab2c00b22f7810a4b63940f6299f2e1899d"
+    },
+    {
+      "path": "letters/1987.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b3b566b2caefdd6ec392ab52c290c3da4610f66c",
+      "size": 80557,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b3b566b2caefdd6ec392ab52c290c3da4610f66c"
+    },
+    {
+      "path": "letters/1988.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a97b24454a71255fb2c0c59965e026339d01b9d",
+      "size": 76094,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/9a97b24454a71255fb2c0c59965e026339d01b9d"
+    },
+    {
+      "path": "letters/1989.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7d4c4d09ed4afc5b7a430e8b8c6d92514d78d2e",
+      "size": 91347,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a7d4c4d09ed4afc5b7a430e8b8c6d92514d78d2e"
+    },
+    {
+      "path": "letters/1990.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "325ae5303cbef43dbdd88fdf12c04f0e7a97be88",
+      "size": 101405,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/325ae5303cbef43dbdd88fdf12c04f0e7a97be88"
+    },
+    {
+      "path": "letters/1991.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5943bebbdc96c6995e31179cb988d79dcd2193d3",
+      "size": 61165,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/5943bebbdc96c6995e31179cb988d79dcd2193d3"
+    },
+    {
+      "path": "letters/1992.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba5eef61cb8b78834647c2d583474835bc851527",
+      "size": 74186,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/ba5eef61cb8b78834647c2d583474835bc851527"
+    },
+    {
+      "path": "letters/1993.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b1d1386c7ccb15a99bc5c9b29b3807412fe888e",
+      "size": 72897,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/4b1d1386c7ccb15a99bc5c9b29b3807412fe888e"
+    },
+    {
+      "path": "letters/1994.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "76c5d6e4b72009b8bc46df5059187e07ed7b012e",
+      "size": 63606,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/76c5d6e4b72009b8bc46df5059187e07ed7b012e"
+    },
+    {
+      "path": "letters/1995.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3ecf1bc28debf50b506f32eb0df4b6d96ccc5445",
+      "size": 75824,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/3ecf1bc28debf50b506f32eb0df4b6d96ccc5445"
+    },
+    {
+      "path": "letters/1996.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b46dcf03f89beebd8fc18ffafe541c082a286d06",
+      "size": 75974,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b46dcf03f89beebd8fc18ffafe541c082a286d06"
+    },
+    {
+      "path": "letters/1997.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e15f0d0c5d7e33990da121c5bae2a2ddc72e91e4",
+      "size": 73644,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/e15f0d0c5d7e33990da121c5bae2a2ddc72e91e4"
+    },
+    {
+      "path": "letters/1998.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d298ec64a5b7303c487cc08850d0ad936124cff2",
+      "size": 71018,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/d298ec64a5b7303c487cc08850d0ad936124cff2"
+    },
+    {
+      "path": "letters/1999.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "35ac65cb39715f4bbdee7465369e9bf5b8798136",
+      "size": 77380,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/35ac65cb39715f4bbdee7465369e9bf5b8798136"
+    },
+    {
+      "path": "letters/2000.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60d55150214462ab2c3366a36840919b593225fc",
+      "size": 84792,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/60d55150214462ab2c3366a36840919b593225fc"
+    },
+    {
+      "path": "letters/2001.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1acba9207c5493d3a6b8568b022c681ac26bd2c",
+      "size": 78886,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/c1acba9207c5493d3a6b8568b022c681ac26bd2c"
+    },
+    {
+      "path": "letters/2002.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e96505b0453348779ebdc2376da98a5da262e049",
+      "size": 93679,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/e96505b0453348779ebdc2376da98a5da262e049"
+    },
+    {
+      "path": "letters/2003.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c4512e397b1aa183b1c4c4f0280c1dbdbc542592",
+      "size": 86955,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/c4512e397b1aa183b1c4c4f0280c1dbdbc542592"
+    },
+    {
+      "path": "letters/2004.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b9b1ac76f7e41a7af4d0185878a56f3f2a9b156",
+      "size": 97589,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/0b9b1ac76f7e41a7af4d0185878a56f3f2a9b156"
+    },
+    {
+      "path": "letters/2005.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac43f37d606649e329b2b46769f1945a06e974ee",
+      "size": 86058,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/ac43f37d606649e329b2b46769f1945a06e974ee"
+    },
+    {
+      "path": "letters/2006.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "daaf991af3cc3a754f2d8b5c2917e35d79bc3306",
+      "size": 93067,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/daaf991af3cc3a754f2d8b5c2917e35d79bc3306"
+    },
+    {
+      "path": "letters/2007.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42d67df3df6264c9b92ceb3038003e2897004f05",
+      "size": 79850,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/42d67df3df6264c9b92ceb3038003e2897004f05"
+    },
+    {
+      "path": "letters/2008.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b468dc0f7ad579a799ac49cda64d11115cebc04",
+      "size": 86600,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/8b468dc0f7ad579a799ac49cda64d11115cebc04"
+    },
+    {
+      "path": "letters/2009.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8324f6a693c0d1d51a048367991a315f9dea0bc0",
+      "size": 74687,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/8324f6a693c0d1d51a048367991a315f9dea0bc0"
+    },
+    {
+      "path": "letters/2010.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f623c558572c2458784eeff427910627babbf6d",
+      "size": 100918,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/9f623c558572c2458784eeff427910627babbf6d"
+    },
+    {
+      "path": "letters/2011.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c05236ddc8f0e566e889ebaa7439b2d40759ab9c",
+      "size": 90960,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/c05236ddc8f0e566e889ebaa7439b2d40759ab9c"
+    },
+    {
+      "path": "letters/2012.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "626fc38111a399f884114b7d00c73bd6524d4877",
+      "size": 91087,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/626fc38111a399f884114b7d00c73bd6524d4877"
+    },
+    {
+      "path": "letters/2013.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d000dec143bcc1ba64e222ab6a72d908fd99e92",
+      "size": 87396,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/7d000dec143bcc1ba64e222ab6a72d908fd99e92"
+    },
+    {
+      "path": "letters/2014.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61cd15e2788ede083f4f8801050e6c906779866a",
+      "size": 151386,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/61cd15e2788ede083f4f8801050e6c906779866a"
+    },
+    {
+      "path": "letters/2015.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70dcfa96636e4f9ab446581a42305bf74ee3f488",
+      "size": 109932,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/70dcfa96636e4f9ab446581a42305bf74ee3f488"
+    },
+    {
+      "path": "letters/2016.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3bf2ea364001f0e46e1332372a083e174db4370",
+      "size": 105577,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/f3bf2ea364001f0e46e1332372a083e174db4370"
+    },
+    {
+      "path": "letters/2017.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05d2faf694aa512c6fcb0730569308d1d58a0671",
+      "size": 60471,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/05d2faf694aa512c6fcb0730569308d1d58a0671"
+    },
+    {
+      "path": "letters/2018.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "223f3474e879051dfe3ff0820a3f8eddd0676b34",
+      "size": 49533,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/223f3474e879051dfe3ff0820a3f8eddd0676b34"
+    },
+    {
+      "path": "letters/2019.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3eee2939fe1361baa546893bb3014f053c784df5",
+      "size": 48599,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/3eee2939fe1361baa546893bb3014f053c784df5"
+    },
+    {
+      "path": "letters/2020.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7834d3151b6ff576ce8d0f01c0d49387d4006d35",
+      "size": 47797,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/7834d3151b6ff576ce8d0f01c0d49387d4006d35"
+    },
+    {
+      "path": "letters/2021.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed88c1a038f34962252fe68bf4345bf78e48ab18",
+      "size": 35135,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/ed88c1a038f34962252fe68bf4345bf78e48ab18"
+    },
+    {
+      "path": "letters/2022.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e071ee342a6f3856ebeb9ed3d8e84d08b603283c",
+      "size": 25025,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/e071ee342a6f3856ebeb9ed3d8e84d08b603283c"
+    },
+    {
+      "path": "letters/2023.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39562dc406ee90bd5ba727cae49cd23484f817d7",
+      "size": 44164,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/39562dc406ee90bd5ba727cae49cd23484f817d7"
+    },
+    {
+      "path": "letters/2024.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f8c2c729c4a71bac6b124c819431570bd8e80210",
+      "size": 36904,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/f8c2c729c4a71bac6b124c819431570bd8e80210"
+    },
+    {
+      "path": "letters_raw",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "7088053013222dd352a3ec48e2a36db0d4ba6916",
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/trees/7088053013222dd352a3ec48e2a36db0d4ba6916"
+    },
+    {
+      "path": "letters_raw/1957.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9ffaaed9e959d3448c2b330a7cc024e908f6464",
+      "size": 107961,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/d9ffaaed9e959d3448c2b330a7cc024e908f6464"
+    },
+    {
+      "path": "letters_raw/1958.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81ce60e7fc0f9f3fa9783372524875fbf5e7335b",
+      "size": 106606,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/81ce60e7fc0f9f3fa9783372524875fbf5e7335b"
+    },
+    {
+      "path": "letters_raw/1959.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00b41a91ead51f6830b7b5a6fa32f45bdd6c173d",
+      "size": 103460,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/00b41a91ead51f6830b7b5a6fa32f45bdd6c173d"
+    },
+    {
+      "path": "letters_raw/1960.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b24e6c0a4d2511a6e652287a86272cb2cde9e71",
+      "size": 115932,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/8b24e6c0a4d2511a6e652287a86272cb2cde9e71"
+    },
+    {
+      "path": "letters_raw/1961.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "77c49ecec6b24431a3a035d352aba778e7bfc6f9",
+      "size": 130757,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/77c49ecec6b24431a3a035d352aba778e7bfc6f9"
+    },
+    {
+      "path": "letters_raw/1961_h.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9c4cbf9638713304a33c02fe66be6d6960af38e",
+      "size": 106544,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a9c4cbf9638713304a33c02fe66be6d6960af38e"
+    },
+    {
+      "path": "letters_raw/1962.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "490786257c58146623e5df7727001ef0cf4a4d60",
+      "size": 142164,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/490786257c58146623e5df7727001ef0cf4a4d60"
+    },
+    {
+      "path": "letters_raw/1962_h.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4d9503619e59fa44091cd9f184188c15e6c4a2d",
+      "size": 112595,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b4d9503619e59fa44091cd9f184188c15e6c4a2d"
+    },
+    {
+      "path": "letters_raw/1962_p.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ae3ab8b58812b481104740f76e5939b0bcc379e",
+      "size": 104358,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/6ae3ab8b58812b481104740f76e5939b0bcc379e"
+    },
+    {
+      "path": "letters_raw/1963.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "546acf0523f5dc5607e380adc12696c5de3d536d",
+      "size": 147052,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/546acf0523f5dc5607e380adc12696c5de3d536d"
+    },
+    {
+      "path": "letters_raw/1963_h.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f36ec4e8f7e1e9f53ff86abcad05a583d8ec01ae",
+      "size": 127492,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/f36ec4e8f7e1e9f53ff86abcad05a583d8ec01ae"
+    },
+    {
+      "path": "letters_raw/1963_p.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8af7a0e776cd36629b1ed4c5872451d35cf85f3",
+      "size": 101667,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b8af7a0e776cd36629b1ed4c5872451d35cf85f3"
+    },
+    {
+      "path": "letters_raw/1964.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3161f874cbc04ba1dc967e08a2f43aa7c69c4667",
+      "size": 151850,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/3161f874cbc04ba1dc967e08a2f43aa7c69c4667"
+    },
+    {
+      "path": "letters_raw/1964_h.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be325a58bb185b1e4a16032dfc19dadf18ee7ea5",
+      "size": 111275,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/be325a58bb185b1e4a16032dfc19dadf18ee7ea5"
+    },
+    {
+      "path": "letters_raw/1965.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "422e9ad20b31f12cf5a416a1e2347a5873dd9e76",
+      "size": 140189,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/422e9ad20b31f12cf5a416a1e2347a5873dd9e76"
+    },
+    {
+      "path": "letters_raw/1965_h.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48a85d2d0dd920216e04f43793d39907faca923e",
+      "size": 111605,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/48a85d2d0dd920216e04f43793d39907faca923e"
+    },
+    {
+      "path": "letters_raw/1965_p.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b34090e66b7b536a7cd46f865e770d225da1425",
+      "size": 101026,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/2b34090e66b7b536a7cd46f865e770d225da1425"
+    },
+    {
+      "path": "letters_raw/1966.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "601aa9d698ae464c4e9aaf10a0d5918b78f25216",
+      "size": 128449,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/601aa9d698ae464c4e9aaf10a0d5918b78f25216"
+    },
+    {
+      "path": "letters_raw/1966_h.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17fc23faa3ef0069d0754f1902f9469716110bc1",
+      "size": 115191,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/17fc23faa3ef0069d0754f1902f9469716110bc1"
+    },
+    {
+      "path": "letters_raw/1967.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c910185d1c63e00fbf70335b475b32ffe58c4fb4",
+      "size": 113546,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/c910185d1c63e00fbf70335b475b32ffe58c4fb4"
+    },
+    {
+      "path": "letters_raw/1967_h.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a349bb4d98f61b8c670f2b9087c1990d684a51c1",
+      "size": 106775,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a349bb4d98f61b8c670f2b9087c1990d684a51c1"
+    },
+    {
+      "path": "letters_raw/1967_p.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "550986c999ac3b3f8106e83ae0b634caf73148cb",
+      "size": 113891,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/550986c999ac3b3f8106e83ae0b634caf73148cb"
+    },
+    {
+      "path": "letters_raw/1968.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4e4f0be19ab1b335bc9f3ccf3a8120ebea23873a",
+      "size": 111561,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/4e4f0be19ab1b335bc9f3ccf3a8120ebea23873a"
+    },
+    {
+      "path": "letters_raw/1968_h.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62b002b6ad100f408b22e9ffc0e7aad8086963ad",
+      "size": 117604,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/62b002b6ad100f408b22e9ffc0e7aad8086963ad"
+    },
+    {
+      "path": "letters_raw/1969.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cfcd38368054fbae8201ec9e72ed31bf73a142e1",
+      "size": 111897,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/cfcd38368054fbae8201ec9e72ed31bf73a142e1"
+    },
+    {
+      "path": "letters_raw/1969_m.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8108d591bf83f9189be0062dffdcb36de0cafa7",
+      "size": 242965,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/c8108d591bf83f9189be0062dffdcb36de0cafa7"
+    },
+    {
+      "path": "letters_raw/1969_m2.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59ccb31faeb7afc3715518d74ed29b14fcedf059",
+      "size": 108736,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/59ccb31faeb7afc3715518d74ed29b14fcedf059"
+    },
+    {
+      "path": "letters_raw/1969_m3.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "daf9133378a289fb4e00863ca9728b3cda140a5e",
+      "size": 119696,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/daf9133378a289fb4e00863ca9728b3cda140a5e"
+    },
+    {
+      "path": "letters_raw/1970_m.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c87ac8705a3d4b671aa055fac993c13f6489048f",
+      "size": 107748,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/c87ac8705a3d4b671aa055fac993c13f6489048f"
+    },
+    {
+      "path": "letters_raw/1971.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5b1d2630855c735f952a8ad54d8b9a65009367e",
+      "size": 141934,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b5b1d2630855c735f952a8ad54d8b9a65009367e"
+    },
+    {
+      "path": "letters_raw/1972.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c146bffd7975dfe7ba369ab75c4aa00b853a201",
+      "size": 145473,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/4c146bffd7975dfe7ba369ab75c4aa00b853a201"
+    },
+    {
+      "path": "letters_raw/1973.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4dc40ceb3740711983afe6eea4cb5ebaad8d4358",
+      "size": 148779,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/4dc40ceb3740711983afe6eea4cb5ebaad8d4358"
+    },
+    {
+      "path": "letters_raw/1974.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "874d106a02d4195deee5e59944bda5f829099a19",
+      "size": 145333,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/874d106a02d4195deee5e59944bda5f829099a19"
+    },
+    {
+      "path": "letters_raw/1975.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a0339c520d853eef6bde8d4ddfdf54ac7388fba",
+      "size": 151080,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/0a0339c520d853eef6bde8d4ddfdf54ac7388fba"
+    },
+    {
+      "path": "letters_raw/1976.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47911a5b1b33f1380d7cbd0bb9b844fff84cea82",
+      "size": 143342,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/47911a5b1b33f1380d7cbd0bb9b844fff84cea82"
+    },
+    {
+      "path": "letters_raw/1977.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62c41a7836f6bc9d5d4c196ffe8af9a339fac33f",
+      "size": 21377,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/62c41a7836f6bc9d5d4c196ffe8af9a339fac33f"
+    },
+    {
+      "path": "letters_raw/1978.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b666c39f18dac605506d16eabf1a225e62fc643f",
+      "size": 30419,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b666c39f18dac605506d16eabf1a225e62fc643f"
+    },
+    {
+      "path": "letters_raw/1979.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6c0902841a0a3fb867fc6f400c65a236301ba5a",
+      "size": 44189,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a6c0902841a0a3fb867fc6f400c65a236301ba5a"
+    },
+    {
+      "path": "letters_raw/1980.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a41852d2d066d6b78b49efeafcce3291dcf1753b",
+      "size": 50606,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a41852d2d066d6b78b49efeafcce3291dcf1753b"
+    },
+    {
+      "path": "letters_raw/1981.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70a28e9071ef848da34769b3975c637236380364",
+      "size": 46880,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/70a28e9071ef848da34769b3975c637236380364"
+    },
+    {
+      "path": "letters_raw/1982.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "25a3746bd38598e44f1d1431999ad828944d5f7f",
+      "size": 54599,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/25a3746bd38598e44f1d1431999ad828944d5f7f"
+    },
+    {
+      "path": "letters_raw/1983.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b40926db75e30fe01567bf10a680c2910a31504a",
+      "size": 78710,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b40926db75e30fe01567bf10a680c2910a31504a"
+    },
+    {
+      "path": "letters_raw/1984.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aff9adc59b0b91858292efe47769b2dd486ee59b",
+      "size": 84299,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/aff9adc59b0b91858292efe47769b2dd486ee59b"
+    },
+    {
+      "path": "letters_raw/1985.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b767ed42687026ae51435563161741ad81de7ee0",
+      "size": 88822,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b767ed42687026ae51435563161741ad81de7ee0"
+    },
+    {
+      "path": "letters_raw/1986.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4e4c62f9c81d9ef015cca06a937c67e6535cec6",
+      "size": 110383,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a4e4c62f9c81d9ef015cca06a937c67e6535cec6"
+    },
+    {
+      "path": "letters_raw/1987.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb2257822c64ded570409872f5a7dff2cffcede6",
+      "size": 81217,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/cb2257822c64ded570409872f5a7dff2cffcede6"
+    },
+    {
+      "path": "letters_raw/1988.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f225559ba98b87b2d55483197c7309f8f13e7ed1",
+      "size": 76288,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/f225559ba98b87b2d55483197c7309f8f13e7ed1"
+    },
+    {
+      "path": "letters_raw/1989.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1281f49494ffee5e22565516d1515cc0ba9b5c6",
+      "size": 92108,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/e1281f49494ffee5e22565516d1515cc0ba9b5c6"
+    },
+    {
+      "path": "letters_raw/1990.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "16986fbbb4d8daef497ce2696207e1f48d154255",
+      "size": 112000,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/16986fbbb4d8daef497ce2696207e1f48d154255"
+    },
+    {
+      "path": "letters_raw/1991.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "78c10903f7798badb05f883fb77a4c204d54f5db",
+      "size": 61773,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/78c10903f7798badb05f883fb77a4c204d54f5db"
+    },
+    {
+      "path": "letters_raw/1992.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "68e765edbfa576b4f835a54e68318879bfac7564",
+      "size": 74815,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/68e765edbfa576b4f835a54e68318879bfac7564"
+    },
+    {
+      "path": "letters_raw/1993.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0cd1780a24c32d029e794c07dfc1886fb127f439",
+      "size": 73584,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/0cd1780a24c32d029e794c07dfc1886fb127f439"
+    },
+    {
+      "path": "letters_raw/1994.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf288ba276976666ff3e0c964daa33609188a631",
+      "size": 64185,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/cf288ba276976666ff3e0c964daa33609188a631"
+    },
+    {
+      "path": "letters_raw/1995.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "375be07d6172cb5ef7bedab589ee944840d2e28a",
+      "size": 76505,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/375be07d6172cb5ef7bedab589ee944840d2e28a"
+    },
+    {
+      "path": "letters_raw/1996.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9df15a3f1ebf0ac10b8d34207d6c2a4e5eaa35e8",
+      "size": 76716,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/9df15a3f1ebf0ac10b8d34207d6c2a4e5eaa35e8"
+    },
+    {
+      "path": "letters_raw/1997.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f97c7149e33eb548da58e59b0f07f40f6d45743",
+      "size": 83408,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/2f97c7149e33eb548da58e59b0f07f40f6d45743"
+    },
+    {
+      "path": "letters_raw/1998.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7abe9618944e36781e0f772b9b8e55de03556440",
+      "size": 78409,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/7abe9618944e36781e0f772b9b8e55de03556440"
+    },
+    {
+      "path": "letters_raw/1999.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "42cea4b79062c16540bc3a49cec9ea7ac6d403e8",
+      "size": 90686,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/42cea4b79062c16540bc3a49cec9ea7ac6d403e8"
+    },
+    {
+      "path": "letters_raw/2000.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19a2f83c61f16c520c7d3c02028818ee1c230efe",
+      "size": 94218,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/19a2f83c61f16c520c7d3c02028818ee1c230efe"
+    },
+    {
+      "path": "letters_raw/2001.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aab707d5dab59207c5fcd602826b6c4901e0fa14",
+      "size": 213216,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/aab707d5dab59207c5fcd602826b6c4901e0fa14"
+    },
+    {
+      "path": "letters_raw/2002.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7ed13cd155d45a1eec6ce9f98ae0cad946dc2c4",
+      "size": 187071,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/f7ed13cd155d45a1eec6ce9f98ae0cad946dc2c4"
+    },
+    {
+      "path": "letters_raw/2003.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84c71cdeb615a9def515c6e20fdda5bdd12c6e60",
+      "size": 200698,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/84c71cdeb615a9def515c6e20fdda5bdd12c6e60"
+    },
+    {
+      "path": "letters_raw/2004ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3591fed690d227761d437f1ccb2eb37f6228054b",
+      "size": 613994,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/3591fed690d227761d437f1ccb2eb37f6228054b"
+    },
+    {
+      "path": "letters_raw/2005ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0509d6dca7fc3b83bd66bf89c176ccc7082b2bd8",
+      "size": 541491,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/0509d6dca7fc3b83bd66bf89c176ccc7082b2bd8"
+    },
+    {
+      "path": "letters_raw/2006ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9c227c894b0cc1f5d7e972914edd399f1d485ad",
+      "size": 495007,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b9c227c894b0cc1f5d7e972914edd399f1d485ad"
+    },
+    {
+      "path": "letters_raw/2007ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4791f20afa7fef6f7f6df5fd52710224303a046",
+      "size": 476332,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/d4791f20afa7fef6f7f6df5fd52710224303a046"
+    },
+    {
+      "path": "letters_raw/2008ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f380db381582e67e37aee4dc6faba619cc3097f9",
+      "size": 132043,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/f380db381582e67e37aee4dc6faba619cc3097f9"
+    },
+    {
+      "path": "letters_raw/2009ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67a54267c97f7a4fc1052b73c0d34b0d399a9aa1",
+      "size": 119109,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/67a54267c97f7a4fc1052b73c0d34b0d399a9aa1"
+    },
+    {
+      "path": "letters_raw/2010ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b26ed90bfedac411bea9a13ae89a0ab262ea11f",
+      "size": 309592,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/7b26ed90bfedac411bea9a13ae89a0ab262ea11f"
+    },
+    {
+      "path": "letters_raw/2011ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee3e7e94ae782905b891a4d988ffce5935081211",
+      "size": 129396,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/ee3e7e94ae782905b891a4d988ffce5935081211"
+    },
+    {
+      "path": "letters_raw/2012ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8f12dd74aebb50b7397442821488c9c74560b09",
+      "size": 136334,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/c8f12dd74aebb50b7397442821488c9c74560b09"
+    },
+    {
+      "path": "letters_raw/2013ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f584d2d3131513a38214d87f1395a09c7856c16d",
+      "size": 257211,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/f584d2d3131513a38214d87f1395a09c7856c16d"
+    },
+    {
+      "path": "letters_raw/2014ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8475905e76a5d45c12a2d632d31aa8f495a90d15",
+      "size": 362079,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/8475905e76a5d45c12a2d632d31aa8f495a90d15"
+    },
+    {
+      "path": "letters_raw/2015ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c083690fd81c75943be45cbd7912abc8c9a6cdef",
+      "size": 2443422,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/c083690fd81c75943be45cbd7912abc8c9a6cdef"
+    },
+    {
+      "path": "letters_raw/2016ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88321d962987c8dd688cda4211e3f675a5042b65",
+      "size": 154712,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/88321d962987c8dd688cda4211e3f675a5042b65"
+    },
+    {
+      "path": "letters_raw/2017ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4c8cc37d6344bf82dc17bb476054b11bc779b70",
+      "size": 87641,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/f4c8cc37d6344bf82dc17bb476054b11bc779b70"
+    },
+    {
+      "path": "letters_raw/2018ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d30df028d6a57a94b3390d4aadb65addee6c4837",
+      "size": 77566,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/d30df028d6a57a94b3390d4aadb65addee6c4837"
+    },
+    {
+      "path": "letters_raw/2019ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aca319f3112316f81f36247ec8df3371e195a77f",
+      "size": 76466,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/aca319f3112316f81f36247ec8df3371e195a77f"
+    },
+    {
+      "path": "letters_raw/2020ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0c4d489362eba13a33e53460f14e33469c2c335",
+      "size": 78896,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/e0c4d489362eba13a33e53460f14e33469c2c335"
+    },
+    {
+      "path": "letters_raw/2021ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba37e45141a4920a45ec68fcd69c44e143adfc44",
+      "size": 64117,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/ba37e45141a4920a45ec68fcd69c44e143adfc44"
+    },
+    {
+      "path": "letters_raw/2022ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "81834aaed3072b0c3bd910cab2af21da24f021a5",
+      "size": 55589,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/81834aaed3072b0c3bd910cab2af21da24f021a5"
+    },
+    {
+      "path": "letters_raw/2023ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bdb5c6885801920f204f4eea5bb63ca6763b05b7",
+      "size": 122415,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/bdb5c6885801920f204f4eea5bb63ca6763b05b7"
+    },
+    {
+      "path": "letters_raw/2024ltr.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5174b3594ea8373ff3d146c3c5d468fb0a3bad41",
+      "size": 64860,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/5174b3594ea8373ff3d146c3c5d468fb0a3bad41"
+    },
+    {
+      "path": "letters_zh",
+      "mode": "040000",
+      "type": "tree",
+      "sha": "0ed15db98f9e84f9614ade1912c78750d7e05e31",
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/trees/0ed15db98f9e84f9614ade1912c78750d7e05e31"
+    },
+    {
+      "path": "letters_zh/1957.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8d1b3d2e257f5e8f1a27b4b90cc72b64731ddd25",
+      "size": 5899,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/8d1b3d2e257f5e8f1a27b4b90cc72b64731ddd25"
+    },
+    {
+      "path": "letters_zh/1958.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b46f238754664e4a1692d7791585061e1ea311a",
+      "size": 6532,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/3b46f238754664e4a1692d7791585061e1ea311a"
+    },
+    {
+      "path": "letters_zh/1959.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "786036f448ba0044d22d3fc75f2cd36bcb55dfdc",
+      "size": 4579,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/786036f448ba0044d22d3fc75f2cd36bcb55dfdc"
+    },
+    {
+      "path": "letters_zh/1960.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56d16c7a5e456d0b20e57af6bf8ae649f07decd3",
+      "size": 12285,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/56d16c7a5e456d0b20e57af6bf8ae649f07decd3"
+    },
+    {
+      "path": "letters_zh/1961.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a63081438b80fb53b05012bae0e746c9e2a1fff8",
+      "size": 24646,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a63081438b80fb53b05012bae0e746c9e2a1fff8"
+    },
+    {
+      "path": "letters_zh/1961_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ab4fd1bfc57624180cbb866532a46348b934a50",
+      "size": 6521,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/9ab4fd1bfc57624180cbb866532a46348b934a50"
+    },
+    {
+      "path": "letters_zh/1962.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22439c6aabe61254a469da98246be6bef26f25f2",
+      "size": 30907,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/22439c6aabe61254a469da98246be6bef26f25f2"
+    },
+    {
+      "path": "letters_zh/1962_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52ebaf18f1bc4f78c268441f25ad350f426b68dc",
+      "size": 10595,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/52ebaf18f1bc4f78c268441f25ad350f426b68dc"
+    },
+    {
+      "path": "letters_zh/1962_p.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a3bf1b588884ec8717dbc08313008d032064116",
+      "size": 5259,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/0a3bf1b588884ec8717dbc08313008d032064116"
+    },
+    {
+      "path": "letters_zh/1963.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8479816bd3b6f58dd47a803baadaae3beb8b8fd7",
+      "size": 30964,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/8479816bd3b6f58dd47a803baadaae3beb8b8fd7"
+    },
+    {
+      "path": "letters_zh/1963_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4aa6a0c8c11142c0faca4d673fffc4ba5d905cf",
+      "size": 15659,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a4aa6a0c8c11142c0faca4d673fffc4ba5d905cf"
+    },
+    {
+      "path": "letters_zh/1963_p.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b41d88f6d093ab426f204495c92d0c1762fa352e",
+      "size": 3357,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b41d88f6d093ab426f204495c92d0c1762fa352e"
+    },
+    {
+      "path": "letters_zh/1964.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7cbe97b58241a80dc4b63e867dffd722038af83e",
+      "size": 38940,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/7cbe97b58241a80dc4b63e867dffd722038af83e"
+    },
+    {
+      "path": "letters_zh/1964_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21bb71961b255808ae96954ca908dde54dfb6beb",
+      "size": 10125,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/21bb71961b255808ae96954ca908dde54dfb6beb"
+    },
+    {
+      "path": "letters_zh/1965.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d32c7821e8602690f10c155d4831798ef78c957",
+      "size": 29988,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/1d32c7821e8602690f10c155d4831798ef78c957"
+    },
+    {
+      "path": "letters_zh/1965_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0300ea3ca2bc34e5d8efebf3b6d602e35c09fd0",
+      "size": 10137,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/c0300ea3ca2bc34e5d8efebf3b6d602e35c09fd0"
+    },
+    {
+      "path": "letters_zh/1965_p.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56590b425d03bd9a578e2ba75b617b3ad928d5ef",
+      "size": 2959,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/56590b425d03bd9a578e2ba75b617b3ad928d5ef"
+    },
+    {
+      "path": "letters_zh/1966.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "123a19156082b95c5d8ecda6a579502f8fccdfcc",
+      "size": 21594,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/123a19156082b95c5d8ecda6a579502f8fccdfcc"
+    },
+    {
+      "path": "letters_zh/1966_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f59463c888de9555eead55a2d7a15791168303c8",
+      "size": 13525,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/f59463c888de9555eead55a2d7a15791168303c8"
+    },
+    {
+      "path": "letters_zh/1967.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2df287ff816172722be39a9046e3c87b8bd8871",
+      "size": 12237,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b2df287ff816172722be39a9046e3c87b8bd8871"
+    },
+    {
+      "path": "letters_zh/1967_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62fb9e1e9adec5587d70e560020c82f4072b6202",
+      "size": 7253,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/62fb9e1e9adec5587d70e560020c82f4072b6202"
+    },
+    {
+      "path": "letters_zh/1967_p.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae0630c61d6482d61123bcd4d3a220a21e8774f5",
+      "size": 11518,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/ae0630c61d6482d61123bcd4d3a220a21e8774f5"
+    },
+    {
+      "path": "letters_zh/1968.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c1e01fff630b5db218f58ebb38adeafde6b9ca1",
+      "size": 10859,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/0c1e01fff630b5db218f58ebb38adeafde6b9ca1"
+    },
+    {
+      "path": "letters_zh/1968_h.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb912454deaac21f77f2af320cbda1a471a812ad",
+      "size": 14729,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/fb912454deaac21f77f2af320cbda1a471a812ad"
+    },
+    {
+      "path": "letters_zh/1969.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2717bcf2280338add8989ad342915207294fb28",
+      "size": 9991,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a2717bcf2280338add8989ad342915207294fb28"
+    },
+    {
+      "path": "letters_zh/1969_m.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc9095ca8a09bbea9bf8e43cc2bb9bcfb329442d",
+      "size": 29583,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/bc9095ca8a09bbea9bf8e43cc2bb9bcfb329442d"
+    },
+    {
+      "path": "letters_zh/1969_m2.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46573c220f6e5128c3acbc9feaab641c0755028f",
+      "size": 8906,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/46573c220f6e5128c3acbc9feaab641c0755028f"
+    },
+    {
+      "path": "letters_zh/1969_m3.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3ece6f47aa1685c7738ce9b7d923b27b459e59c",
+      "size": 14698,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/d3ece6f47aa1685c7738ce9b7d923b27b459e59c"
+    },
+    {
+      "path": "letters_zh/1970_m.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a420de5a89c18f42bbaf85d9bee370855729c092",
+      "size": 7795,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a420de5a89c18f42bbaf85d9bee370855729c092"
+    },
+    {
+      "path": "letters_zh/1971.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "957d0b9aa927d8fcd7b4e58e6ab3be59de611389",
+      "size": 7399,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/957d0b9aa927d8fcd7b4e58e6ab3be59de611389"
+    },
+    {
+      "path": "letters_zh/1972.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f02e8c41d69dc3eb45ed7851ae9d3c2952ad51f2",
+      "size": 8739,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/f02e8c41d69dc3eb45ed7851ae9d3c2952ad51f2"
+    },
+    {
+      "path": "letters_zh/1973.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98f4e49e85c8fd2e23cf1ad3bee147077d1fbf47",
+      "size": 9386,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/98f4e49e85c8fd2e23cf1ad3bee147077d1fbf47"
+    },
+    {
+      "path": "letters_zh/1974.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b9145e9192d20b4d51b9e4ad60422bb9920dfa5b",
+      "size": 9333,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b9145e9192d20b4d51b9e4ad60422bb9920dfa5b"
+    },
+    {
+      "path": "letters_zh/1975.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "455353eb52515747f8c5dcb8072acc430dfbde02",
+      "size": 11339,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/455353eb52515747f8c5dcb8072acc430dfbde02"
+    },
+    {
+      "path": "letters_zh/1976.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4cf501534ac6170817c02d15f1710a506f72bf83",
+      "size": 8572,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/4cf501534ac6170817c02d15f1710a506f72bf83"
+    },
+    {
+      "path": "letters_zh/1977.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b12919a9728f33beb859c6ed9b7321f5690355c3",
+      "size": 17758,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b12919a9728f33beb859c6ed9b7321f5690355c3"
+    },
+    {
+      "path": "letters_zh/1978.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bc2165d15521f1938b334806c2c6251a7d65781",
+      "size": 27583,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/8bc2165d15521f1938b334806c2c6251a7d65781"
+    },
+    {
+      "path": "letters_zh/1979.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06328a491bee0b462dd226bcca2cc052342a691f",
+      "size": 37714,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/06328a491bee0b462dd226bcca2cc052342a691f"
+    },
+    {
+      "path": "letters_zh/1980.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a273b92b909f6b43e0fb4e2f707f4cb1d79fe683",
+      "size": 44627,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a273b92b909f6b43e0fb4e2f707f4cb1d79fe683"
+    },
+    {
+      "path": "letters_zh/1981.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a934c9a50ebb35f2443928e3f7ae1fd741ffe95",
+      "size": 37691,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/3a934c9a50ebb35f2443928e3f7ae1fd741ffe95"
+    },
+    {
+      "path": "letters_zh/1982.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4dcd81f5bdb632cded5afb950741e2677c1534a3",
+      "size": 45673,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/4dcd81f5bdb632cded5afb950741e2677c1534a3"
+    },
+    {
+      "path": "letters_zh/1983.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7793118fc49a7b157d4b7501c5bc4ed049a6359",
+      "size": 63478,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a7793118fc49a7b157d4b7501c5bc4ed049a6359"
+    },
+    {
+      "path": "letters_zh/1984.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1d50c3bd450a9b63a5192d84d80c2824c07f8b6",
+      "size": 74366,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/c1d50c3bd450a9b63a5192d84d80c2824c07f8b6"
+    },
+    {
+      "path": "letters_zh/1985.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74fbc4aa68de72c13ab700775dccba72dbd477d1",
+      "size": 76102,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/74fbc4aa68de72c13ab700775dccba72dbd477d1"
+    },
+    {
+      "path": "letters_zh/1986.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7594a2e83f9df190f4bc02c06cfb8aee3d67f469",
+      "size": 94329,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/7594a2e83f9df190f4bc02c06cfb8aee3d67f469"
+    },
+    {
+      "path": "letters_zh/1987.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b41d01be43ad973780fdd97b913512a3a794a462",
+      "size": 70169,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b41d01be43ad973780fdd97b913512a3a794a462"
+    },
+    {
+      "path": "letters_zh/1988.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "401e1197165cdaaedbfc8469213b3c234468f5b4",
+      "size": 65238,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/401e1197165cdaaedbfc8469213b3c234468f5b4"
+    },
+    {
+      "path": "letters_zh/1989.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "70d2a6a15d4dd2ac873b5604b7bb43d954ea6b98",
+      "size": 79932,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/70d2a6a15d4dd2ac873b5604b7bb43d954ea6b98"
+    },
+    {
+      "path": "letters_zh/1990.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3045c0c5e4dd56b15cc9bab145a25ab52d8c1571",
+      "size": 87052,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/3045c0c5e4dd56b15cc9bab145a25ab52d8c1571"
+    },
+    {
+      "path": "letters_zh/1991.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac0b206a4637dc53764246a3eb904e97ff1ee0bf",
+      "size": 56003,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/ac0b206a4637dc53764246a3eb904e97ff1ee0bf"
+    },
+    {
+      "path": "letters_zh/1992.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "472305ec6333603432480be6491e23f482437f09",
+      "size": 66363,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/472305ec6333603432480be6491e23f482437f09"
+    },
+    {
+      "path": "letters_zh/1993.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d3e695b701cf1bab3a42c0204bf6ac6cf67e02f2",
+      "size": 63345,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/d3e695b701cf1bab3a42c0204bf6ac6cf67e02f2"
+    },
+    {
+      "path": "letters_zh/1994.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a69e83eb6a624a88af8578abd8fd492dc9e29e9d",
+      "size": 58220,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/a69e83eb6a624a88af8578abd8fd492dc9e29e9d"
+    },
+    {
+      "path": "letters_zh/1995.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b5b4e2a9e5227201dc0227f76160a36a14f21348",
+      "size": 67561,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b5b4e2a9e5227201dc0227f76160a36a14f21348"
+    },
+    {
+      "path": "letters_zh/1996.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d991796554bd61b57e88cbfe9af4e90cff1a397c",
+      "size": 67559,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/d991796554bd61b57e88cbfe9af4e90cff1a397c"
+    },
+    {
+      "path": "letters_zh/1997.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7202d3057d4aa420e7b73897f19aefbf6a12e63b",
+      "size": 57785,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/7202d3057d4aa420e7b73897f19aefbf6a12e63b"
+    },
+    {
+      "path": "letters_zh/1998.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8388780014007418a71105b67e0593aeb2402cdc",
+      "size": 62917,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/8388780014007418a71105b67e0593aeb2402cdc"
+    },
+    {
+      "path": "letters_zh/1999.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae8bde293033a0b6161f1748fc2d1d0e9e08dfac",
+      "size": 68625,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/ae8bde293033a0b6161f1748fc2d1d0e9e08dfac"
+    },
+    {
+      "path": "letters_zh/2000.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "48b3e0acce7a6666a5bac8d721b8d0a95aa8cd44",
+      "size": 76533,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/48b3e0acce7a6666a5bac8d721b8d0a95aa8cd44"
+    },
+    {
+      "path": "letters_zh/2001.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8591482ba033b9500cf9b545eeb157fab4d4b65",
+      "size": 70613,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b8591482ba033b9500cf9b545eeb157fab4d4b65"
+    },
+    {
+      "path": "letters_zh/2002.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50d74ba5807bf5a185441be1e83730b5c02730c4",
+      "size": 80103,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/50d74ba5807bf5a185441be1e83730b5c02730c4"
+    },
+    {
+      "path": "letters_zh/2003.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ba79fff6791133840b0e737f6383daa763eb6b5",
+      "size": 78785,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/7ba79fff6791133840b0e737f6383daa763eb6b5"
+    },
+    {
+      "path": "letters_zh/2004.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5428e9d44cee46e18f7413bc9c2fde41fcda3101",
+      "size": 88873,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/5428e9d44cee46e18f7413bc9c2fde41fcda3101"
+    },
+    {
+      "path": "letters_zh/2005.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca021fdf2b450e3af0e3a95755e5725300d402f6",
+      "size": 78133,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/ca021fdf2b450e3af0e3a95755e5725300d402f6"
+    },
+    {
+      "path": "letters_zh/2006.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4d4bf26b3fe60a054323773564d9bc538e6e76d4",
+      "size": 84536,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/4d4bf26b3fe60a054323773564d9bc538e6e76d4"
+    },
+    {
+      "path": "letters_zh/2007.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "927ae75831bfe9b801e2fadb485980ad99e2488d",
+      "size": 75509,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/927ae75831bfe9b801e2fadb485980ad99e2488d"
+    },
+    {
+      "path": "letters_zh/2008.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b279c1e4139653c936d8000a93083012e2d62545",
+      "size": 77142,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b279c1e4139653c936d8000a93083012e2d62545"
+    },
+    {
+      "path": "letters_zh/2009.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46e5156cf56000b9e216a4b0408f059015e581d0",
+      "size": 66623,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/46e5156cf56000b9e216a4b0408f059015e581d0"
+    },
+    {
+      "path": "letters_zh/2010.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe735459eb16fce5ed5d8b41a814ae9ffee82fac",
+      "size": 90656,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/fe735459eb16fce5ed5d8b41a814ae9ffee82fac"
+    },
+    {
+      "path": "letters_zh/2011.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "125bbcf3ce49a031b58e5f963c0bbb03d3d3ab8f",
+      "size": 79446,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/125bbcf3ce49a031b58e5f963c0bbb03d3d3ab8f"
+    },
+    {
+      "path": "letters_zh/2012.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0d31bb9d70c9a3dbfb5352aaf23888ac249ba1e2",
+      "size": 81054,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/0d31bb9d70c9a3dbfb5352aaf23888ac249ba1e2"
+    },
+    {
+      "path": "letters_zh/2013.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "40ce224f5b0d5413f16b961f6de78023995b079b",
+      "size": 80117,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/40ce224f5b0d5413f16b961f6de78023995b079b"
+    },
+    {
+      "path": "letters_zh/2014.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c938e4a07b86d4a2885a7d2a61aa8337b9549bb3",
+      "size": 137150,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/c938e4a07b86d4a2885a7d2a61aa8337b9549bb3"
+    },
+    {
+      "path": "letters_zh/2015.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86593f26ae65609d1087d2ad7a68c37445dee520",
+      "size": 99712,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/86593f26ae65609d1087d2ad7a68c37445dee520"
+    },
+    {
+      "path": "letters_zh/2016.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db59dfba22548719128c7e54f0b5138c9ffa0bfc",
+      "size": 94407,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/db59dfba22548719128c7e54f0b5138c9ffa0bfc"
+    },
+    {
+      "path": "letters_zh/2017.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "804a67fb970bdcc5942efcd7992f0567500c6420",
+      "size": 54629,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/804a67fb970bdcc5942efcd7992f0567500c6420"
+    },
+    {
+      "path": "letters_zh/2018.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b1f29bf31fea2a730f3623963dde885663dc8736",
+      "size": 44438,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/b1f29bf31fea2a730f3623963dde885663dc8736"
+    },
+    {
+      "path": "letters_zh/2019.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eb98309703e6c3d21f5af25a49790183af57720f",
+      "size": 44190,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/eb98309703e6c3d21f5af25a49790183af57720f"
+    },
+    {
+      "path": "letters_zh/2020.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "756c361e20ef82ed1d89f34094f9acf6492223f2",
+      "size": 44876,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/756c361e20ef82ed1d89f34094f9acf6492223f2"
+    },
+    {
+      "path": "letters_zh/2021.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bcf23eefb61d419e75a6282d9d4eed48fbc7b391",
+      "size": 32689,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/bcf23eefb61d419e75a6282d9d4eed48fbc7b391"
+    },
+    {
+      "path": "letters_zh/2022.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3644b9669722d23b3a49c03d522e59850987605f",
+      "size": 23454,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/3644b9669722d23b3a49c03d522e59850987605f"
+    },
+    {
+      "path": "letters_zh/2023.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "32d83576d341c427eef1614421fd88800a19e28a",
+      "size": 40643,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/32d83576d341c427eef1614421fd88800a19e28a"
+    },
+    {
+      "path": "letters_zh/2024.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4ed1e0f21aed1c1d19c2406187cb32444926dd3d",
+      "size": 33772,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/4ed1e0f21aed1c1d19c2406187cb32444926dd3d"
+    },
+    {
+      "path": "scrape_letters.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c0f56667f6b2936be0eb7ec3ea5a34edac618f6",
+      "size": 7212,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/7c0f56667f6b2936be0eb7ec3ea5a34edac618f6"
+    },
+    {
+      "path": "split_letters.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "643ae5f47c0df7104c28384fdae075c790090aa0",
+      "size": 4317,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/643ae5f47c0df7104c28384fdae075c790090aa0"
+    },
+    {
+      "path": "translate.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c1493ae17df55fac8303b0cb85e314a7512f71ac",
+      "size": 21946,
+      "url": "https://api.github.com/repos/gptwang/WarrenBuffett/git/blobs/c1493ae17df55fac8303b0cb85e314a7512f71ac"
+    }
+  ],
+  "truncated": false
+}

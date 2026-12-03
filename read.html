@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阅读 · 巴菲特致股东信</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .flash { animation: flash 2.4s ease; }
+  @keyframes flash {
+    0%, 55% { background: var(--accent-soft); }
+    100% { background: transparent; }
+  }
+  #article .letter p.flash { margin-inline: -0.6rem; padding-inline: 0.6rem; }
+</style>
+</head>
+<body data-page="read">
+
+<div class="progress" id="prog"></div>
+
+<header class="readbar">
+  <div class="readbar__in">
+    <a class="readbar__back" href="index.html">← 档案馆</a>
+    <span class="readbar__title" id="rbtitle"></span>
+    <div class="readbar__tools">
+      <div class="seg">
+        <button data-lang="zh" class="is-on">中文</button>
+        <button data-lang="en">EN</button>
+        <button data-lang="bi">对照</button>
+      </div>
+      <button class="iconbtn" id="zout" title="缩小字号">A−</button>
+      <button class="iconbtn" id="zin" title="放大字号">A+</button>
+      <button class="iconbtn" id="face" title="宋体 / 黑体">字</button>
+      <button class="iconbtn" data-act="theme" title="切换明暗">☾</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap reader">
+  <div class="lhead" id="lhead"></div>
+  <div class="body-col" id="article"></div>
+  <div class="pager" id="pager"></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__col">
+      <h4>说明</h4>
+      <p>英文原文取自伯克希尔·哈撒韦官网；中文译文基于开源项目 gptwang/WarrenBuffett（MIT）。
+         译文力求准确，尚未逐封精校。仅作学习研究用途。</p>
+    </div>
+    <div class="foot__col">
+      <h4>快捷键</h4>
+      <p>← / → 切换前后一封 · A− / A+ 调字号 · 题头年份可回档案馆</p>
+    </div>
+  </div>
+</footer>
+
+<script>window.WB = { DATA: {}, INDEX: [], add: function (r) { WB.DATA[r.k] = r; } };</script>
+<script src="data/index.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  function booted() {
+    if (window.__readBooted) return;
+    window.__readBooted = 1;
+    WB.initRead();
+  }
+  function fail(key) {
+    document.getElementById('article').innerHTML =
+      '<div class="empty">找不到这封信（' + key + '）。<br>' +
+      '<a href="index.html" style="color:var(--accent)">返回档案馆</a></div>';
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    var p = new URLSearchParams(location.search);
+    var key = p.get('k');
+    if (!key && p.get('y')) {
+      var y = p.get('y');
+      var hit = WB.INDEX.filter(function (r) { return r.k === y; })[0] ||
+                WB.INDEX.filter(function (r) { return r.y === +y; })[0];
+      key = hit ? hit.k : null;
+    }
+    if (!key) key = WB.INDEX[WB.INDEX.length - 1].k;
+    if (WB.DATA[key]) { booted(); return; }
+    var s = document.createElement('script');
+    s.src = 'data/letters/' + encodeURIComponent(key) + '.js';
+    s.charset = 'utf-8';
+    s.onload = booted;
+    s.onerror = function () { fail(key); };
+    document.head.appendChild(s);
+  });
+})();
+</script>
+</body>
+</html>

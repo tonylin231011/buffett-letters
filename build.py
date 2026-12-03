@@ -1,0 +1,394 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+build.py — 把 _data/{en,zh}/*.md 编译成站点可直接引用的 JS 数据。
+
+输出:
+  data/index.js        总目录（元数据 + 摘录）
+  data/letters/<k>.js  单封信（中/英 分块正文）
+  data/search.js       全文检索片段（懒加载）
+
+设计要点:
+  * 用 <script> 注入而非 fetch —— 双击 index.html 走 file:// 也能跑。
+  * 表格保留 colspan/rowspan，交给 CSS 做书籍式排版。
+  * 中英分别切块，对照模式左右独立成栏（不强求逐段对齐，避免错行）。
+"""
+import os, re, json, glob, html
+from datetime import datetime
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+EN_DIR = os.path.join(ROOT, '_data', 'en')
+ZH_DIR = os.path.join(ROOT, '_data', 'zh')
+OUT = os.path.join(ROOT, 'data')
+
+FENCE = re.compile(r'^\s*```[a-zA-Z]*\s*$')
+TABLE_RE = re.compile(r'<table\b.*?</table>', re.S | re.I)
+HEAD_RE = re.compile(r'^\s*(#{1,6})\s+(.*\S)\s*$')
+SENT_END = set('。！？；：…）】》」』.!?:;)]”"')
+
+
+# ---------------------------------------------------------------- NAVIGATION
+def load_nav():
+    p = os.path.join(ROOT, '_data', 'NAVIGATION.md')
+    meta = {}
+    if not os.path.exists(p):
+        return meta
+    for line in open(p, encoding='utf-8'):
+        cells = [c.strip().strip('`') for c in line.strip().strip('|').split('|')]
+        if len(cells) < 5 or not cells[1].endswith('.md'):
+            continue
+        key = cells[1][:-3]
+        date, nature = cells[3], cells[4]
+        meta[key] = {'date': date, 'nature': nature}
+    return meta
+
+
+def classify(key, nature):
+    """→ (kind, era)"""
+    y = int(key[:4])
+    if '专题' in nature or key.count('_m') or nature.startswith('专题'):
+        kind = 'special'
+    elif '半年' in nature:
+        kind = 'half'
+    elif '预备' in nature or '中期' in nature:
+        kind = 'interim'
+    else:
+        kind = 'annual'
+    era = 'partnership' if y <= 1970 else 'berkshire'
+    return kind, era
+
+
+KIND_CN = {'annual': '年度信', 'half': '中期报告', 'interim': '预备信', 'special': '专题信'}
+
+
+def title_of(key, kind, era):
+    y = key[:4]
+    if kind == 'special':
+        return f'{y} 年 · 专题信'
+    if kind == 'half':
+        return f'{y} 年中期报告'
+    if kind == 'interim':
+        return f'{y} 年预备信'
+    return f'{y} 年致' + ('合伙人信' if era == 'partnership' else '股东信')
+
+
+# ---------------------------------------------------------------- 清洗与分块
+def strip_fences(text):
+    lines = [ln for ln in text.replace('\r\n', '\n').split('\n') if not FENCE.match(ln)]
+    text = '\n'.join(lines)
+    # 去掉 Markdown 转义残留：\$ \* \_ \[ \] \# \- \( \)
+    text = re.sub(r'\\([\\`*_{}\[\]()#+\-.!$>~|])', r'\1', text)
+    return text
+
+
+def parse_table(fragment):
+    """极简表格解析：保留 rowspan/colspan，其余属性丢弃。"""
+    rows = []
+    for tr in re.findall(r'<tr\b.*?</tr>', fragment, re.S | re.I):
+        cells = []
+        for m in re.finditer(r'<t([dh])\b([^>]*)>(.*?)</t[dh]>', tr, re.S | re.I):
+            tag, attrs, content = m.groups()
+            cs = re.search(r'colspan\s*=\s*["\']?(\d+)', attrs, re.I)
+            rs = re.search(r'rowspan\s*=\s*["\']?(\d+)', attrs, re.I)
+            txt = re.sub(r'<[^>]+>', '', content)
+            txt = html.unescape(txt).replace('\n', ' ')
+            txt = re.sub(r'\s+', ' ', txt).strip()
+            cell = {'t': txt}
+            if cs and cs.group(1) != '1':
+                cell['cs'] = int(cs.group(1))
+            if rs and rs.group(1) != '1':
+                cell['rs'] = int(rs.group(1))
+            if tag.lower() == 'h':
+                cell['h'] = 1
+            cells.append(cell)
+        if cells:
+            rows.append(cells)
+    return rows
+
+
+def extract_tables(text, store):
+    def repl(m):
+        rows = parse_table(m.group(0))
+        if not rows:
+            return '\n\n'
+        store.append(rows)
+        return f'\n\n@@T{len(store) - 1}@@\n\n'
+    return TABLE_RE.sub(repl, text)
+
+
+PIPE_ROW = re.compile(r'^\s*\|(.+)\|\s*$')
+PIPE_SEP = re.compile(r'^\s*\|[\s:|\-–—]+\|\s*$')
+
+
+def is_pipe_row(line):
+    return bool(PIPE_ROW.match(line))
+
+
+def extract_pipe_tables(text, store):
+    """把 Markdown 竖线表转成统一的 table 块，顺带清掉 |---| 分隔行。"""
+    lines = text.split('\n')
+    out, i = [], 0
+    while i < len(lines):
+        if not is_pipe_row(lines[i]):
+            out.append(lines[i])
+            i += 1
+            continue
+        rows, header = [], False
+        while i < len(lines) and is_pipe_row(lines[i]):
+            line = lines[i]
+            if PIPE_SEP.match(line):
+                header = True
+                i += 1
+                continue
+            cells = [c.strip() for c in PIPE_ROW.match(line).group(1).split('|')]
+            rows.append(cells)
+            i += 1
+        if not rows:
+            continue
+        width = max(len(r) for r in rows)
+        table = []
+        for ri, r in enumerate(rows):
+            if len(r) < width:
+                r = r + [''] * (width - len(r))
+            row = []
+            for c in r:
+                c = re.sub(r'\s+', ' ', c).strip()
+                cell = {'t': c}
+                if header and ri == 0:
+                    cell['h'] = 1
+                row.append(cell)
+            table.append(row)
+        store.append(table)
+        out.append(f'@@T{len(store) - 1}@@')
+    return '\n'.join(out)
+
+
+def is_cjk(ch):
+    return '\u4e00' <= ch <= '\u9fff'
+
+
+def join_lines(a, b):
+    if not a:
+        return b
+    if not b:
+        return a
+    if re.search(r'[A-Za-z0-9,;:]$', a) and re.match(r'[A-Za-z0-9(]', b):
+        return a + ' ' + b
+    return a + b
+
+
+def blocks_of(text, tables):
+    text = extract_tables(text, tables)
+    text = extract_pipe_tables(text, tables)
+    raw_lines = text.split('\n')
+    blocks, buf = [], []
+
+    def flush():
+        nonlocal buf
+        if buf:
+            para = ''
+            for ln in buf:
+                para = join_lines(para, ln.strip())
+            para = re.sub(r'\s{2,}', ' ', para).strip()
+            if para:
+                blocks.append({'t': 'p', 'c': para})
+            buf = []
+
+    for ln in raw_lines:
+        s = ln.rstrip()
+        if not s.strip():
+            flush()
+            continue
+        m = HEAD_RE.match(s)
+        if m:
+            flush()
+            lvl = 2 if len(m.group(1)) <= 2 else 3
+            blocks.append({'t': f'h{lvl}', 'c': m.group(2).strip()})
+            continue
+        mt = re.fullmatch(r'@@T(\d+)@@', s.strip())
+        if mt:
+            flush()
+            blocks.append({'t': 'table', 'c': tables[int(mt.group(1))]})
+            continue
+        # 列表项：短行 + 项目符号
+        ml = re.match(r'^\s*(?:[•·▪-]\s+|\d{1,2}[.、)]\s+)', s)
+        if ml and len(s.strip()) < 200:
+            flush()
+            blocks.append({'t': 'li', 'c': re.sub(r'^\s*(?:[•·▪-]\s+|\d{1,2}[.、)]\s+)', '', s.strip())})
+            continue
+        buf.append(s)
+        if s.strip()[-1] in SENT_END and len(s.strip()) > 40:
+            flush()
+
+    flush()
+
+    # 合并孤立 li 到相邻段（避免碎片）
+    merged = []
+    for b in blocks:
+        if b['t'] == 'li' and len(b['c']) > 120:
+            b = {'t': 'p', 'c': b['c']}
+        merged.append(b)
+    return merged
+
+
+def fix_quotes(s):
+    """把成对的直引号转成中文弯引号；配对不齐就原样返回，避免出错。"""
+    if s.count('"') % 2:
+        return s
+    out, opening = [], True
+    for ch in s:
+        if ch == '"':
+            out.append('\u201c' if opening else '\u201d')
+            opening = not opening
+        else:
+            out.append(ch)
+    return ''.join(out)
+
+
+LETTERHEAD = re.compile(r'^(伯克希尔[·・]?哈撒韦(公司|股份有限公司)?|BERKSHIRE HATHAWAY( INC\.?)?|巴菲特合伙(基金|有限公司|公司)|BUFFETT PARTNERSHIP(,? ?LTD\.?)?)$', re.I)
+GREETING = re.compile(r'^(致|尊敬的|亲爱的|各位|To the|Dear)', re.I)
+
+
+def cleanup_blocks(zh, en):
+    """去掉重复的公司抬头，抽出致语；返回 (blocks, greeting, letterhead)"""
+    def scan(blocks):
+        head, greet = None, None
+        out = []
+        for i, b in enumerate(blocks):
+            c = b['c'] if isinstance(b['c'], str) else ''
+            if b['t'] == 'p' and LETTERHEAD.match(c.strip()) and head is None and i < 3:
+                head = c.strip()
+                continue
+            if b['t'] == 'p' and greet is None and i < 4 and GREETING.match(c.strip()) and len(c) < 60:
+                greet = c.strip()
+                continue
+            out.append(b)
+        return out, head, greet
+
+    zh2, h1, g1 = scan(zh)
+    en2, h2, g2 = scan(en)
+    return zh2, en2, h1 or h2, g1, g2
+
+
+def plain(b):
+    if b['t'] == 'table':
+        return ' '.join(c['t'] for row in b['c'] for c in row)
+    return b['c']
+
+
+EXCERPT_SKIP = ('注：', '注:', '说明：', '说明:', 'Note', '数据按', '数据均为',
+                '以下数据', '表中', '上表', '下表', '单位：', '本文', '译者')
+
+
+def excerpt_of(blocks):
+    """挑一句像"引子"的话：跳过账务说明、数字堆，优先叙述性段落。"""
+    for b in blocks:
+        if b['t'] != 'p':
+            continue
+        s = re.sub(r'\s+', ' ', b['c']).strip()
+        if len(s) < 60:
+            continue
+        if s.startswith(EXCERPT_SKIP) or '数据按' in s[:20]:
+            continue
+        if sum(ch.isdigit() for ch in s) / len(s) > 0.22:
+            continue
+        # 取前两句，控制在 108 字内
+        cut, n = [], 0
+        for ch in s:
+            cut.append(ch)
+            n += 1
+            if ch in '。！？' and n >= 28:
+                break
+            if n >= 108:
+                break
+        text = ''.join(cut)
+        if len(text) < len(s):
+            text = text.rstrip('，、；：') + '…'
+        return text
+    return ''
+
+
+def chunks_of(blocks, limit=260):
+    out = []
+    for i, b in enumerate(blocks):
+        if b['t'] != 'p':
+            continue
+        text = b['c']
+        start = 0
+        while start < len(text):
+            end = min(start + limit, len(text))
+            if end < len(text):
+                cut = max(text.rfind(ch, start, end) for ch in '。！？；')
+                if cut > start + 60:
+                    end = cut + 1
+            out.append([i, text[start:end]])
+            start = end
+    return out
+
+
+# ---------------------------------------------------------------- main
+def main():
+    os.makedirs(os.path.join(OUT, 'letters'), exist_ok=True)
+    nav = load_nav()
+    index, search = [], []
+
+    for zp in sorted(glob.glob(os.path.join(ZH_DIR, '*.md'))):
+        key = os.path.basename(zp)[:-3]
+        ep = os.path.join(EN_DIR, key + '.md')
+        zh_text = strip_fences(open(zp, encoding='utf-8').read())
+        en_text = strip_fences(open(ep, encoding='utf-8').read()) if os.path.exists(ep) else ''
+
+        zh_blocks = blocks_of(zh_text, [])
+        en_blocks = blocks_of(en_text, []) if en_text else []
+        zh_blocks, en_blocks, letterhead, gzh, gen = cleanup_blocks(zh_blocks, en_blocks)
+        for b in zh_blocks:
+            if isinstance(b.get('c'), str):
+                b['c'] = fix_quotes(b['c'])
+
+        info = nav.get(key, {})
+        nature = info.get('nature', '年度信')
+        kind, era = classify(key, nature)
+        date, approx = info.get('date', ''), ''
+        if date and not re.fullmatch(r'\d{4}-\d{2}-\d{2}', date):
+            approx = date
+            m = re.search(r'(\d{4})', date)
+            date = '%s-01-01' % (m.group(1) if m else key[:4])
+        zh_chars = sum(len(plain(b)) for b in zh_blocks)
+        en_chars = sum(len(plain(b)) for b in en_blocks)
+
+        rec = {
+            'k': key, 'y': int(key[:4]), 'kind': kind, 'era': era,
+            'nature': nature, 'date': date,
+            'title': title_of(key, kind, era),
+            'letterhead': letterhead or '', 'approx': approx,
+            'greeting': {'zh': gzh or '', 'en': gen or ''},
+            'zh': zh_blocks, 'en': en_blocks,
+            'nz': zh_chars, 'ne': en_chars,
+            'min': max(1, round(zh_chars / 420)),
+        }
+        with open(os.path.join(OUT, 'letters', key + '.js'), 'w', encoding='utf-8') as f:
+            f.write('WB.add(' + json.dumps(rec, ensure_ascii=False, separators=(',', ':')) + ');')
+
+        raw = re.sub(r'[#*`>]', '', zh_text)
+        index.append({
+            'k': key, 'y': rec['y'], 'kind': kind, 'era': era, 'date': date,
+            'title': rec['title'], 'nz': zh_chars, 'min': rec['min'], 'ap': approx,
+            'ex': excerpt_of(zh_blocks),
+        })
+        for bi, text in chunks_of(zh_blocks):
+            search.append([key, bi, re.sub(r'\s+', ' ', text).strip()])
+
+    # 按写信日期排序：同一年里 中期 → 预备 → 年报，与真实时序一致
+    index.sort(key=lambda r: (r.get('date') or '', r['k']))
+    with open(os.path.join(OUT, 'index.js'), 'w', encoding='utf-8') as f:
+        f.write('WB.INDEX=' + json.dumps(index, ensure_ascii=False, separators=(',', ':')) + ';')
+    with open(os.path.join(OUT, 'search.js'), 'w', encoding='utf-8') as f:
+        f.write('WB.SEARCH=' + json.dumps(search, ensure_ascii=False, separators=(',', ':')) + ';')
+
+    total = sum(r['nz'] for r in index)
+    print(f'信件 {len(index)} 封 | 中文 {total:,} 字 | 检索片段 {len(search):,} 条')
+    print('年份跨度', index[0]['k'], '→', index[-1]['k'])
+
+
+if __name__ == '__main__':
+    main()
