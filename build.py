@@ -61,8 +61,17 @@ def classify(key, nature):
 
 KIND_CN = {'annual': '年度信', 'half': '中期报告', 'interim': '预备信', 'special': '专题信'}
 
+# 2025 年之后的三封不是年报，是新闻稿里附的股东信，标题单独给
+TITLES = {
+    '2025_m': '2025 年 · 卸任信',
+    '2026_m': '2026 年 · 交棒信',
+    '2026_m2': '2026 年 · 最后的感恩节寄语',
+}
+
 
 def title_of(key, kind, era):
+    if key in TITLES:
+        return TITLES[key]
     y = key[:4]
     if kind == 'special':
         return f'{y} 年 · 专题信'
@@ -247,7 +256,7 @@ def fix_quotes(s):
 
 
 LETTERHEAD = re.compile(r'^(伯克希尔[·・]?哈撒韦(公司|股份有限公司)?|BERKSHIRE HATHAWAY( INC\.?)?|巴菲特合伙(基金|有限公司|公司)|BUFFETT PARTNERSHIP(,? ?LTD\.?)?)$', re.I)
-GREETING = re.compile(r'^(致|尊敬的|亲爱的|各位|To the|Dear)', re.I)
+GREETING = re.compile(r'^(致|尊敬的|亲爱的|各位|To the|To My|To Our|Dear)', re.I)
 
 
 AST_ONLY = re.compile(r'^[\s*＊]+$')

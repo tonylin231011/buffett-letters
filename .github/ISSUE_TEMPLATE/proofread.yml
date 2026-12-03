@@ -1,0 +1,52 @@
+name: 认领精校
+description: 认领一封（或几封）信，对照英文原文校中文译文
+title: "[精校] 认领 "
+labels: ["proofread"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        先看 [PROOFREAD.md](../blob/main/PROOFREAD.md) 里这封有没有人领。
+        同一封两个人校也可以，但先说一声，免得白做。
+
+  - type: input
+    id: letter
+    attributes:
+      label: 哪一封
+      description: 写年份，或直接贴 read.html?k= 后面的键
+      placeholder: 1989 / 2025_m
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: 你打算做到什么程度
+      options:
+        - 整封通读，逐句对照
+        - 只核对数字、年份与人名
+        - 只修明显误译和病句
+        - 只报错，不改文件
+    validations:
+      required: true
+
+  - type: textarea
+    id: note
+    attributes:
+      label: 其他说明（可选）
+      description: 比如你熟悉哪个行业、哪段历史背景，或者已经发现的几处问题
+      placeholder: 我做过保险，可以从 1975–1985 那几封的承保术语入手
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: 确认
+      options:
+        - label: 我看过 `assets/glossary.js`，术语会按统一词表来
+          required: true
+        - label: 我只改译文，不动段落结构，不加译者注、不删原句
+          required: true
+        - label: 改完我会跑一遍 `python build.py` 确认没报错
+          required: false
