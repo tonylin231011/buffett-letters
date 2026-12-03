@@ -920,13 +920,15 @@
     function render() {
       var host = document.getElementById('article');
       var face = state.face === 'sans' ? ' letter--sans' : '';
-      var head = rec.letterhead ? '<div class="lhead-line">' + esc(rec.letterhead) + '</div>' : '';
+      var lh = (rec.letterhead || '').trim();
+      var dupHead = /^(berkshire hathaway|buffett partnership)/i.test(lh);
+      var head = (lh && !dupHead) ? '<div class="lhead-line">' + esc(lh) + '</div>' : '';
       var greetZh = rec.greeting.zh ? '<p class="greet">' + esc(rec.greeting.zh) + '</p>' : '';
       var greetEn = rec.greeting.en ? '<p class="greet">' + esc(rec.greeting.en) + '</p>' : '';
 
       var zhCol = '<div class="letter' + face + '">' + head + greetZh + blocksHTML(rec.zh, 'zh') + '</div>';
       var enCol = '<div class="letter letter--en">' +
-        (rec.letterhead ? '<div class="lhead-line">&nbsp;</div>' : '') +
+        (head ? '<div class="lhead-line">&nbsp;</div>' : '') +
         greetEn + blocksHTML(rec.en, 'en') + '</div>';
 
       var main = document.querySelector('.reader');
