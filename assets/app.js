@@ -321,10 +321,76 @@
       }, 120);
     }
 
+    /* 刊头：档案馆编号 + 年份 + 标题 + 那一年的真实业绩 */
+    function fmtPct(v, unit) {
+      if (v === null || v === undefined || isNaN(v)) return '';
+      var s = (Math.abs(v) < 0.05 ? 0 : v);
+      var txt = Math.abs(s).toFixed(1);
+      var sign = s > 0 ? '+' : (s < 0 ? '−' : '');
+      return sign + txt + '<span>' + (unit || '%') + '</span>';
+    }
+
+    function metricCell(label, val, unit, note) {
+      var cls = val > 0 ? ' up' : (val < 0 ? ' down' : '');
+      return '<div class="metrics__c">' +
+        '<div class="metrics__l">' + label + '</div>' +
+        '<div class="metrics__v' + cls + '">' + fmtPct(val, unit) + '</div>' +
+        (note ? '<div class="metrics__n">' + note + '</div>' : '') +
+        '</div>';
+    }
+
+    function renderMetrics(r) {
+      var P = window.WB && WB.PERF;
+      if (!P) return '';
+      // 只有年度信/专题信才挂指标：半年信写于年中，不可能有全年数字
+      if (r.kind !== 'annual' && r.kind !== 'special') return '';
+      var cell = P[String(r.y)];
+      if (!cell) return '';
+      var data = r.era === 'partnership' ? cell.p : cell.b;
+      if (!data) return '';
+      var html = '', src = '';
+
+      if (r.era === 'partnership' && data.length >= 3 && data[1] !== null) {
+        var mkt = data[0], us = data[1], lp = data[2];
+        html += metricCell('道琼斯工业指数', mkt, '%', '当年涨跌');
+        html += metricCell('合伙基金', us, '%', '向合伙人分配前');
+        if (lp !== null) html += metricCell('有限合伙人', lp, '%', '分配后到手');
+        html += metricCell('相对道指', us - mkt, 'pp', (us >= mkt ? '领先' : '落后') + '道指');
+        src = '数据取自信件内历年业绩表 · 合伙基金口径';
+      } else if (data.length >= 2 && data[0] !== null) {
+        var bv = data[0], sp = data[1];
+        html += metricCell('每股账面价值', bv, '%', '年度变化');
+        html += metricCell('标普500', sp, '%', '含股息');
+        html += metricCell('相对业绩', bv - sp, 'pp', (bv >= sp ? '领先' : '落后') + '标普');
+        src = '数据取自信件内历年业绩表 · 每股账面价值口径';
+      }
+      if (!html) return '';
+      return '<div class="metrics">' + html + '</div>' +
+        '<div class="metrics__src">' + src + '</div>';
+    }
+
+    function kickerOf(r) {
+      var p = r.era === 'partnership';
+      if (r.kind === 'half') return p ? 'A MID-YEAR PARTNERSHIP LETTER' : 'A MID-YEAR LETTER TO SHAREHOLDERS';
+      if (r.kind === 'interim') return p ? 'AN INTERIM LETTER TO PARTNERS' : 'AN INTERIM LETTER TO SHAREHOLDERS';
+      if (r.kind === 'special') return p ? 'A SPECIAL LETTER TO PARTNERS' : 'A SPECIAL LETTER TO SHAREHOLDERS';
+      return p ? 'THE PARTNERSHIP LETTER TO LIMITED PARTNERS' : 'THE ANNUAL LETTER TO SHAREHOLDERS';
+    }
+
     function renderHead(r) {
       var h = document.getElementById('lhead');
       var yr = r.k.split('_')[0];
+      var p = r.era === 'partnership';
+      var span = WB.INDEX.length
+        ? WB.INDEX[0].k.split('_')[0] + '—' + WB.INDEX[WB.INDEX.length - 1].k.split('_')[0]
+        : '';
       h.innerHTML =
+        '<div class="arch">' +
+          '<span>ARCHIVE NO. ' + span + ' · OMAHA, NEBRASKA</span>' +
+          '<span>' + (p ? 'BUFFETT PARTNERSHIP, LTD.' : 'BERKSHIRE HATHAWAY INC.') +
+          ' · LETTERS TO SHAREHOLDERS</span>' +
+        '</div>' +
+        '<div class="lhead__kick">' + kickerOf(r) + '</div>' +
         '<div class="lhead__y">' + yr + '</div>' +
         '<h1 class="lhead__t">' + esc(r.title) + '</h1>' +
         '<div class="lhead__meta">' +
@@ -332,7 +398,14 @@
         '<span>' + KIND_FULL[r.kind] + '</span><i>/</i>' +
         '<span>' + r.nz.toLocaleString() + ' 字</span><i>/</i>' +
         '<span>约 ' + r.min + ' 分钟</span>' +
-        '</div>';
+        '</div>' +
+        renderMetrics(r) +
+        (r.guide
+          ? '<div class="guide">' +
+              '<div class="guide__l">导读</div>' +
+              '<p>' + esc(r.guide) + '</p>' +
+            '</div>'
+          : '');
       var rb = document.getElementById('rbtitle');
       if (rb) rb.textContent = r.title;
     }

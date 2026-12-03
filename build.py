@@ -14,6 +14,7 @@ build.py — 把 _data/{en,zh}/*.md 编译成站点可直接引用的 JS 数据�
   * 中英分别切块，对照模式左右独立成栏（不强求逐段对齐，避免错行）。
 """
 import os, re, json, glob, html
+from collections import Counter
 from datetime import datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -327,10 +328,100 @@ def chunks_of(blocks, limit=260):
 
 
 # ---------------------------------------------------------------- main
+GUIDE_PATH = os.path.join(ROOT, '_data', 'guides.json')
+
+
+def load_guides():
+    if not os.path.exists(GUIDE_PATH):
+        return {}
+    return json.load(open(GUIDE_PATH, encoding='utf-8'))
+
+
+def _num(s):
+    """'(11.7)' → -11.7；'23.6%' → 23.6。取不到就返回 None。"""
+    s = (s or '').strip().replace(',', '').replace('%', '').replace('\u3000', '')
+    if not s:
+        return None
+    neg = s.startswith('(') and s.endswith(')')
+    try:
+        v = float(s.strip('()').replace(' ', ''))
+    except ValueError:
+        return None
+    return -v if neg else v
+
+
+def collect_perf(blocks, perf):
+    """从信件内的业绩表抽出「那一年」的真实数字。
+
+    两套口径并存，互不混用：
+      p —— 合伙基金期：道指 / 合伙企业（分配前）/ 有限合伙人（分配后）
+      b —— 伯克希尔期：每股账面价值 / 标普500（含股息）
+    同一年的数字在多封信里反复出现，最终取众数，天然完成交叉校验。
+    """
+    for b in blocks:
+        if b['t'] != 'table' or len(b['c']) < 3:
+            continue
+        head = [c['t'].strip() for c in b['c'][0]]
+        hs = ' '.join(head)
+
+        # 合伙期：四列「年份 / 道指 / 合伙企业 / 有限合伙人」
+        if '道指' in hs and ('合伙' in hs or '有限' in hs) and len(head) == 4:
+            for row in b['c'][1:]:
+                cells = [c['t'] for c in row]
+                if len(cells) < 4:
+                    continue
+                y = cells[0].strip()
+                if not re.fullmatch(r'\d{4}', y):
+                    continue
+                yy = int(y)
+                if not 1956 <= yy <= 1971:
+                    continue
+                mkt, us, lp = _num(cells[1]), _num(cells[2]), _num(cells[3])
+                if mkt is not None and us is not None:
+                    perf.setdefault(yy, {}).setdefault('p', []).append(
+                        [mkt, us, lp if lp is not None else None])
+            continue
+
+        # 伯克希尔期：年份 / 每股账面（或市场）价值 / 标普500
+        if ('标普' in hs or 'S&P' in hs.upper()) and ('账面' in hs or '市场' in hs):
+            iv = next((i for i, h in enumerate(head)
+                       if '账面' in h or ('市场' in h and '价值' in h)), None)
+            isp = next((i for i, h in enumerate(head)
+                        if '标普' in h or 'S&P' in h.upper()), None)
+            if iv is None or isp is None:
+                continue
+            for row in b['c'][1:]:
+                cells = [c['t'] for c in row]
+                if len(cells) <= max(iv, isp):
+                    continue
+                y = cells[0].strip()
+                if not re.fullmatch(r'\d{4}', y):
+                    continue
+                yy = int(y)
+                if not 1964 <= yy <= 2025:
+                    continue
+                bv, sp = _num(cells[iv]), _num(cells[isp])
+                if bv is not None and sp is not None:
+                    perf.setdefault(yy, {}).setdefault('b', []).append([bv, sp])
+
+
+def finalize_perf(perf):
+    out = {}
+    for y, eras in sorted(perf.items()):
+        cell = {}
+        for era, rows in eras.items():
+            pick = Counter(tuple(r) for r in rows).most_common(1)[0][0]
+            cell[era] = [round(v, 1) if v is not None else None for v in pick]
+        out[str(y)] = cell
+    return out
+
+
 def main():
     os.makedirs(os.path.join(OUT, 'letters'), exist_ok=True)
     nav = load_nav()
+    guides = load_guides()
     index, search = [], []
+    perf_raw = {}
 
     for zp in sorted(glob.glob(os.path.join(ZH_DIR, '*.md'))):
         key = os.path.basename(zp)[:-3]
@@ -355,12 +446,14 @@ def main():
             date = '%s-01-01' % (m.group(1) if m else key[:4])
         zh_chars = sum(len(plain(b)) for b in zh_blocks)
         en_chars = sum(len(plain(b)) for b in en_blocks)
+        collect_perf(zh_blocks, perf_raw)
 
         rec = {
             'k': key, 'y': int(key[:4]), 'kind': kind, 'era': era,
             'nature': nature, 'date': date,
             'title': title_of(key, kind, era),
             'letterhead': letterhead or '', 'approx': approx,
+            'guide': guides.get(key, ''),
             'greeting': {'zh': gzh or '', 'en': gen or ''},
             'zh': zh_blocks, 'en': en_blocks,
             'nz': zh_chars, 'ne': en_chars,
@@ -374,6 +467,7 @@ def main():
             'k': key, 'y': rec['y'], 'kind': kind, 'era': era, 'date': date,
             'title': rec['title'], 'nz': zh_chars, 'min': rec['min'], 'ap': approx,
             'ex': excerpt_of(zh_blocks),
+            'gd': guides.get(key, ''),
         })
         for bi, text in chunks_of(zh_blocks):
             search.append([key, bi, re.sub(r'\s+', ' ', text).strip()])
@@ -385,8 +479,17 @@ def main():
     with open(os.path.join(OUT, 'search.js'), 'w', encoding='utf-8') as f:
         f.write('WB.SEARCH=' + json.dumps(search, ensure_ascii=False, separators=(',', ':')) + ';')
 
+    perf = finalize_perf(perf_raw)
+    perf['_meta'] = {
+        'p': ['道琼斯工业指数', '合伙基金（分配前）', '有限合伙人（分配后）'],
+        'b': ['每股账面价值', '标普500（含股息）'],
+    }
+    with open(os.path.join(OUT, 'perf.js'), 'w', encoding='utf-8') as f:
+        f.write('WB.PERF=' + json.dumps(perf, ensure_ascii=False, separators=(',', ':')) + ';')
+
     total = sum(r['nz'] for r in index)
     print(f'信件 {len(index)} 封 | 中文 {total:,} 字 | 检索片段 {len(search):,} 条')
+    print(f'业绩数据 {len([k for k in perf if k != "_meta"])} 个年份')
     print('年份跨度', index[0]['k'], '→', index[-1]['k'])
 
 

@@ -16,6 +16,7 @@
   --accent:       #9b3b22;
   --accent-soft:  #f0e2da;
   --gold:         #a9884e;
+  --down:         #40684f;
   --shadow:       0 1px 2px rgba(60, 45, 25, .04), 0 8px 24px -12px rgba(60, 45, 25, .18);
 
   --serif:      "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, "Times New Roman", serif;
@@ -39,6 +40,7 @@
   --accent:       #d07a5a;
   --accent-soft:  #3a251c;
   --gold:         #c1a06a;
+  --down:         #7fae92;
   --shadow:       0 1px 2px rgba(0,0,0,.3), 0 10px 30px -14px rgba(0,0,0,.7);
 }
 
@@ -388,30 +390,97 @@ button {
   z-index: 70; width: 0; transition: width .1s linear;
 }
 
-/* 信件头部 */
+/* 信件头部 —— 当作出版物刊头来排：编号行 / 栏目 / 年份 / 标题 / 业绩 */
 .lhead {
   max-width: 40rem; margin: 0 auto;
-  padding: 4.5rem 0 2.2rem;
+  padding: 3.2rem 0 2.4rem;
   border-bottom: 1px solid var(--line-soft);
   margin-bottom: 3rem;
+  text-align: center;
 }
-.reader.is-bi .lhead { max-width: min(1180px, 100%); }
+/* 对照模式下刊头仍收在正文宽度：标题块不该跟着两栏一起拉宽 */
+.reader.is-bi .lhead { max-width: 40rem; }
+
+.arch {
+  display: flex; justify-content: space-between; gap: 1.2rem;
+  font-family: var(--sans); font-size: 9.5px; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--ink-4);
+  padding-bottom: .85rem; margin-bottom: 3rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.arch span:last-child { text-align: right; }
+
+.lhead__kick {
+  font-family: var(--sans); font-size: 9.5px; letter-spacing: .36em;
+  text-transform: uppercase; color: var(--ink-3);
+  margin-bottom: 1.5rem;
+}
 .lhead__y {
-  font-family: var(--serif-en); font-size: clamp(3.6rem, 11vw, 6.4rem);
-  line-height: .92; letter-spacing: -.02em; font-variant-numeric: tabular-nums;
-  color: var(--ink); margin-bottom: .9rem;
+  font-family: var(--serif-en); font-size: clamp(3.4rem, 9vw, 5.2rem);
+  line-height: .92; letter-spacing: -.03em; font-variant-numeric: tabular-nums;
+  color: var(--ink); margin-bottom: .55rem;
 }
 .lhead__y span { font-size: .3em; letter-spacing: .18em; color: var(--ink-4); margin-left: .6rem; vertical-align: .9em; }
 .lhead__t {
-  font-family: var(--serif); font-size: 1.35rem; letter-spacing: .03em;
-  margin: 0 0 1.1rem;
+  font-family: var(--serif); font-size: 1.28rem; letter-spacing: .04em;
+  margin: 0 0 1.15rem; font-weight: 500;
 }
 .lhead__meta {
-  display: flex; flex-wrap: wrap; gap: .5rem 1.4rem;
-  font-size: 11.5px; letter-spacing: .1em; color: var(--ink-3);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.3rem;
+  font-size: 11px; letter-spacing: .1em; color: var(--ink-3);
   font-variant-numeric: tabular-nums;
 }
 .lhead__meta i { font-style: normal; color: var(--ink-4); }
+
+/* 指标带：这一年的真实数字，取自信件自己的业绩表 */
+.metrics {
+  margin-top: 2.4rem;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 1fr;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.metrics__c { padding: 1.2rem 1rem 1.25rem; border-left: 1px solid var(--line-soft); }
+.metrics__c:first-child { border-left: 0; padding-left: .15rem; }
+.metrics__l {
+  font-family: var(--sans); font-size: 10px; letter-spacing: .14em;
+  color: var(--ink-3); margin-bottom: .5rem; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.metrics__v {
+  font-family: var(--serif-en); font-size: 1.86rem; line-height: 1;
+  font-variant-numeric: tabular-nums; letter-spacing: -.015em;
+  color: var(--ink);
+}
+.metrics__v span { font-size: .6em; letter-spacing: .01em; margin-left: .09em; color: var(--ink-3); }
+.metrics__v.up { color: var(--accent); }
+.metrics__v.up span { color: var(--accent); opacity: .7; }
+.metrics__v.down { color: var(--down); }
+.metrics__v.down span { color: var(--down); opacity: .7; }
+.metrics__n { font-size: 9.5px; color: var(--ink-3); margin-top: .55rem; letter-spacing: .05em; }
+.metrics__src {
+  margin-top: .7rem; text-align: right;
+  font-size: 9.5px; letter-spacing: .1em; color: var(--ink-4);
+}
+
+/* 导读 —— 进正文前的一段编辑说明 */
+.guide {
+  margin-top: 2rem; padding: 1.15rem 1.3rem 1.2rem;
+  text-align: left;
+  background: var(--paper-3);
+  border-left: 2px solid var(--accent);
+  display: grid; grid-template-columns: 3.2rem 1fr; gap: .4rem;
+}
+.guide__l {
+  font-family: var(--sans); font-size: 10.5px; letter-spacing: .22em;
+  color: var(--accent); padding-top: .34rem; white-space: nowrap;
+}
+.guide p {
+  margin: 0; font-family: var(--serif);
+  font-size: .875rem; line-height: 1.92; color: var(--ink-2);
+  letter-spacing: .012em; text-wrap: pretty;
+}
 
 /* 正文 */
 .body-col { max-width: 40rem; margin: 0 auto 6rem; }
@@ -603,6 +672,19 @@ button {
   .seg button { padding: .3rem .45rem; font-size: 11px; }
   .iconbtn { width: 26px; height: 26px; }
   .letter p.lede::first-letter { font-size: 2.6em; }
+  .lhead { padding-top: 2.2rem; }
+  .arch { flex-direction: column; gap: .45rem; letter-spacing: .16em; font-size: 9px; }
+  .arch span:last-child { text-align: left; }
+  .lhead__kick { letter-spacing: .24em; font-size: 9px; }
+  .lhead__meta { gap: .3rem .85rem; }
+  .lhead__meta i { display: none; }
+  .metrics { grid-auto-flow: row; grid-template-columns: 1fr 1fr; }
+  .metrics__c { border-top: 1px solid var(--line-soft); }
+  .metrics__c:nth-child(1), .metrics__c:nth-child(2) { border-top: 0; }
+  .metrics__c:nth-child(odd) { border-left: 0; padding-left: .15rem; }
+  .metrics__v { font-size: 1.42rem; }
+  .metrics__src { text-align: left; }
+  .guide { grid-template-columns: 1fr; gap: .3rem; }
 }
 
 @media print {
