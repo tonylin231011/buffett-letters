@@ -96,6 +96,153 @@
     m.content = p === 'night' ? '#16151a' : (p === 'sepia' ? '#f0e4cb' : '#faf7f0');
   }
 
+  /* ------------------------------------------------ 排版设置（跨页共享） */
+  var TYPO_KEYS = ['face', 'size', 'lead', 'measure', 'indent'];
+  var TYPO_DEFAULT = { face: 'song', size: 3, lead: 'normal', measure: 'normal', indent: 0 };
+  var FACE_NAME = { song: '宋体', hei: '黑体', kai: '楷体', fang: '仿宋' };
+
+  function getTypo() {
+    var s = store.get('typo', {}) || {};
+    var out = {};
+    TYPO_KEYS.forEach(function (k) {
+      out[k] = (s[k] === undefined || s[k] === null) ? TYPO_DEFAULT[k] : s[k];
+    });
+    if (!FACE_NAME[out.face]) out.face = 'song';
+    out.size = Math.min(5, Math.max(1, parseInt(out.size, 10) || 3));
+    if (['tight', 'normal', 'loose'].indexOf(out.lead) < 0) out.lead = 'normal';
+    if (['narrow', 'normal', 'wide'].indexOf(out.measure) < 0) out.measure = 'normal';
+    out.indent = out.indent ? 1 : 0;
+    return out;
+  }
+
+  function applyTypo(t, save) {
+    var de = document.documentElement;
+    de.dataset.face = t.face;
+    de.dataset.size = String(t.size);
+    de.dataset.lead = t.lead;
+    de.dataset.measure = t.measure;
+    de.dataset.indent = String(t.indent);
+    if (save) store.set('typo', t);
+    document.querySelectorAll('[data-set-face]').forEach(function (b) {
+      b.classList.toggle('is-on', b.dataset.setFace === t.face);
+    });
+    document.querySelectorAll('[data-set-size]').forEach(function (b) {
+      b.classList.toggle('is-on', +b.dataset.setSize === t.size);
+    });
+    document.querySelectorAll('[data-set-lead]').forEach(function (b) {
+      b.classList.toggle('is-on', b.dataset.setLead === t.lead);
+    });
+    document.querySelectorAll('[data-set-measure]').forEach(function (b) {
+      b.classList.toggle('is-on', b.dataset.setMeasure === t.measure);
+    });
+    document.querySelectorAll('[data-set-indent]').forEach(function (b) {
+      b.classList.toggle('is-on', +b.dataset.setIndent === t.indent);
+    });
+    var fn = document.getElementById('typo-facename');
+    if (fn) fn.textContent = FACE_NAME[t.face];
+  }
+
+  function initTypo() {
+    applyTypo(getTypo(), false);
+
+    var box = document.createElement('div');
+    box.className = 'typo';
+    box.id = 'typo';
+    box.innerHTML =
+      '<div class="typo__panel" role="dialog" aria-label="排版设置">' +
+        '<div class="typo__head"><b>排版</b><button type="button" data-act="typo-close">完成</button></div>' +
+        '<div class="typo__row"><div class="typo__l">字体 <span id="typo-facename"></span></div>' +
+          '<div class="typo__opts typo__opts--4">' +
+            '<button type="button" data-set-face="song">宋体</button>' +
+            '<button type="button" data-set-face="hei">黑体</button>' +
+            '<button type="button" data-set-face="kai">楷体</button>' +
+            '<button type="button" data-set-face="fang">仿宋</button>' +
+          '</div></div>' +
+        '<div class="typo__row"><div class="typo__l">字号</div>' +
+          '<div class="typo__opts">' +
+            '<button type="button" data-set-size="1">A</button>' +
+            '<button type="button" data-set-size="2">A</button>' +
+            '<button type="button" data-set-size="3">A</button>' +
+            '<button type="button" data-set-size="4">A</button>' +
+            '<button type="button" data-set-size="5">A</button>' +
+          '</div></div>' +
+        '<div class="typo__row"><div class="typo__l">行距</div>' +
+          '<div class="typo__opts">' +
+            '<button type="button" data-set-lead="tight">紧</button>' +
+            '<button type="button" data-set-lead="normal">标准</button>' +
+            '<button type="button" data-set-lead="loose">舒展</button>' +
+          '</div></div>' +
+        '<div class="typo__row"><div class="typo__l">栏宽</div>' +
+          '<div class="typo__opts">' +
+            '<button type="button" data-set-measure="narrow">窄</button>' +
+            '<button type="button" data-set-measure="normal">标准</button>' +
+            '<button type="button" data-set-measure="wide">宽</button>' +
+          '</div></div>' +
+        '<div class="typo__row"><div class="typo__l">段落</div>' +
+          '<div class="typo__opts">' +
+            '<button type="button" data-set-indent="0">段间距</button>' +
+            '<button type="button" data-set-indent="1">首行缩进</button>' +
+          '</div></div>' +
+        '<div class="typo__row"><div class="typo__l">纸张</div>' +
+          '<div class="typo__opts">' +
+            '<button type="button" data-paper-btn="warm">暖白</button>' +
+            '<button type="button" data-paper-btn="sepia">羊皮</button>' +
+            '<button type="button" data-paper-btn="night">夜读</button>' +
+          '</div></div>' +
+        '<p class="typo__hint">楷体、仿宋使用系统自带字体，设备上没装会自动回落到宋体。' +
+        '设置保存在本机，换页面不丢。</p>' +
+      '</div>';
+    document.body.appendChild(box);
+
+    function open() { box.classList.add('is-open'); }
+    function close() { box.classList.remove('is-open'); }
+
+    box.addEventListener('click', function (e) {
+      if (e.target === box) { close(); return; }
+      var b = e.target.closest('button');
+      if (!b) return;
+      var t = getTypo(), d = b.dataset;
+      if (d.setFace) t.face = d.setFace;
+      else if (d.setSize) t.size = +d.setSize;
+      else if (d.setLead) t.lead = d.setLead;
+      else if (d.setMeasure) t.measure = d.setMeasure;
+      else if (d.setIndent !== undefined) t.indent = +d.setIndent;
+      else if (d.paperBtn) { applyPaper(d.paperBtn, true); return; }
+      else if (b.dataset.act === 'typo-close') { close(); return; }
+      else return;
+      applyTypo(t, true);
+    });
+
+    document.querySelectorAll('[data-act="typo"]').forEach(function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    applyTypo(getTypo(), false);   // 面板注入后同步一次高亮
+  }
+
+  /* 窄屏导航：注入汉堡按钮 */
+  function initNavToggle() {
+    var bar = document.querySelector('.topbar__in');
+    var nav = bar && bar.querySelector('.nav');
+    if (!nav) return;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'navtoggle';
+    btn.setAttribute('aria-label', '菜单');
+    btn.innerHTML = '<span></span>';
+    bar.appendChild(btn);
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      nav.classList.toggle('is-open');
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.topbar')) nav.classList.remove('is-open');
+    });
+    nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) nav.classList.remove('is-open');
+    });
+  }
+
   /* ------------------------------------------------ 术语气泡 */
   var GL = (window.WB && WB.GLOSSARY) || null;
   var GL_KEYS = GL ? Object.keys(GL).sort(function (a, b) { return b.length - a.length; }) : [];
@@ -660,9 +807,7 @@
     var next = pos < idx.length - 1 ? idx[pos + 1] : null;
 
     var state = {
-      lang: store.get('lang', 'zh'),
-      zoom: store.get('zoom', 1),
-      face: store.get('face', 'serif')
+      lang: store.get('lang', 'zh')
     };
     if (['zh', 'en', 'bi', 'stack'].indexOf(state.lang) < 0) state.lang = 'zh';
 
@@ -900,6 +1045,8 @@
           out.push('<h3 id="b' + i + '">' + esc(b.c) + '</h3>');
         } else if (b.t === 'li') {
           out.push('<ul><li id="b' + i + '">' + esc(b.c) + '</li></ul>');
+        } else if (b.t === 'pre') {
+          out.push('<div class="pre" id="b' + i + '"><pre>' + esc(b.c) + '</pre></div>');
         } else if (b.t === 'table') {
           var rows = b.c.map(function (row) {
             return '<tr>' + row.map(function (c) {
@@ -924,14 +1071,13 @@
 
     function render() {
       var host = document.getElementById('article');
-      var face = state.face === 'sans' ? ' letter--sans' : '';
       var lh = (rec.letterhead || '').trim();
       var dupHead = /^(berkshire hathaway|buffett partnership)/i.test(lh);
       var head = (lh && !dupHead) ? '<div class="lhead-line">' + esc(lh) + '</div>' : '';
       var greetZh = rec.greeting.zh ? '<p class="greet">' + esc(rec.greeting.zh) + '</p>' : '';
       var greetEn = rec.greeting.en ? '<p class="greet">' + esc(rec.greeting.en) + '</p>' : '';
 
-      var zhCol = '<div class="letter' + face + '">' + head + greetZh + blocksHTML(rec.zh, 'zh') + '</div>';
+      var zhCol = '<div class="letter">' + head + greetZh + blocksHTML(rec.zh, 'zh') + '</div>';
       var enCol = '<div class="letter letter--en">' +
         (head ? '<div class="lhead-line">&nbsp;</div>' : '') +
         greetEn + blocksHTML(rec.en, 'en') + '</div>';
@@ -950,7 +1096,7 @@
         var q = rec.en
           .filter(function (b) { return b.t === 'p' && b.c.trim().length >= 30; })
           .map(function (b) { return b.c; });
-        host.innerHTML = '<div class="letter' + face + '">' + head + greetZh +
+        host.innerHTML = '<div class="letter">' + head + greetZh +
           blocksHTML(rec.zh, 'zh', q) + '</div>';
       } else {
         host.className = 'body-col body-col--wide';
@@ -960,7 +1106,6 @@
           '<div class="bi__col bi__col--en"><div class="bi__tag">English</div>' + enCol + '</div>' +
           '</div>';
       }
-      document.documentElement.style.setProperty('--zoom', state.zoom);
       syncSeg();
       bindQuoteButtons();
     }
@@ -993,20 +1138,15 @@
           state.lang = b.dataset.lang; store.set('lang', state.lang); render();
         });
       });
-      var zi = document.getElementById('zin'), zo = document.getElementById('zout');
-      function z(d) {
-        state.zoom = Math.min(1.3, Math.max(.85, Math.round((state.zoom + d) * 100) / 100));
-        store.set('zoom', state.zoom);
-        document.documentElement.style.setProperty('--zoom', state.zoom);
+      /* A− / A+：字号档位，与排版面板同一个状态 */
+      function step(d) {
+        var t = getTypo();
+        t.size = Math.min(5, Math.max(1, t.size + d));
+        applyTypo(t, true);
       }
-      zi && zi.addEventListener('click', function () { z(.05); });
-      zo && zo.addEventListener('click', function () { z(-.05); });
-
-      var f = document.getElementById('face');
-      f && f.addEventListener('click', function () {
-        state.face = state.face === 'serif' ? 'sans' : 'serif';
-        store.set('face', state.face); render();
-      });
+      var zi = document.getElementById('zin'), zo = document.getElementById('zout');
+      zi && zi.addEventListener('click', function () { step(1); });
+      zo && zo.addEventListener('click', function () { step(-1); });
 
       var pv = document.getElementById('pager');
       if (pv) {
@@ -1055,6 +1195,8 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initPaper();
+    initTypo();
+    initNavToggle();
     if (document.body.dataset.page === 'index') initIndex();
   });
 })();

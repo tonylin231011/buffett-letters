@@ -90,16 +90,53 @@
 :root {
   --serif:       "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC",
                  "Source Han Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --sans:        "Noto Sans SC", "Source Han Sans SC", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
+  --kai:         "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "楷体",
+                 "Noto Serif SC", serif;
+  --fang:        "FangSong", "STFangsong", "仿宋", "FangSong_GB2312",
+                 "Noto Serif SC", serif;
+  --mono:        "SF Mono", "Cascadia Mono", "JetBrains Mono", Consolas,
+                 "Sarasa Mono SC", "Noto Sans Mono CJK SC", "Microsoft YaHei", monospace;
   --serif-en:    "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino,
                  Georgia, "Times New Roman", "Songti SC", serif;
   --display:     "Playfair Display", "Noto Serif SC", "Songti SC", Georgia, serif;
-  --sans:        "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
-                 "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
 
-  /* 单栏黄金阅读宽度：约 35 个汉字 / 行 */
-  --measure: 40rem;
-  --radius: 2px;
+  /* 正文排版参数：全部由排版面板驱动（html[data-*]） */
+  --face:        var(--serif);
+  --fs:          18px;
+  --lh:          2;
+  --ls:          .018em;
+  --measure:     40rem;   /* 单栏黄金阅读宽度：约 35 个汉字 / 行 */
+  --indent:      0em;
+  --radius:      2px;
 }
+
+/* 字体四选一 */
+html[data-face="song"] { --face: var(--serif); --ls: .018em; }
+html[data-face="hei"]  { --face: var(--sans);  --ls: .03em;  }
+html[data-face="kai"]  { --face: var(--kai);   --ls: .03em;  }
+html[data-face="fang"] { --face: var(--fang);  --ls: .02em;  }
+
+/* 字号五档 */
+html[data-size="1"] { --fs: 15px; }
+html[data-size="2"] { --fs: 16.5px; }
+html[data-size="3"] { --fs: 18px; }
+html[data-size="4"] { --fs: 19.5px; }
+html[data-size="5"] { --fs: 21.5px; }
+
+/* 行距三档 */
+html[data-lead="tight"]  { --lh: 1.8; }
+html[data-lead="normal"] { --lh: 2; }
+html[data-lead="loose"]  { --lh: 2.25; }
+
+/* 栏宽三档 */
+html[data-measure="narrow"] { --measure: 34rem; }
+html[data-measure="normal"] { --measure: 40rem; }
+html[data-measure="wide"]   { --measure: 46rem; }
+
+/* 段首缩进（中文杂志传统排法） */
+html[data-indent="1"] { --indent: 2em; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -672,15 +709,22 @@ kbd {
 .body-col--wide { max-width: min(1140px, 100%); }
 
 .letter {
-  font-family: var(--serif);
-  font-size: calc(18px * var(--zoom, 1));
-  line-height: 2;
-  letter-spacing: .018em;
+  font-family: var(--face);
+  font-size: var(--fs);
+  line-height: var(--lh);
+  letter-spacing: var(--ls);
   color: var(--ink);
   text-wrap: pretty;
-  hanging-punctuation: first allow-end;
+  /* 杂志级中文排版：禁则处理 + 标点挤压 + 悬挂标点 + 中西文自动间距 */
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+  text-spacing-trim: space-first;
+  text-autospace: normal;
+  hanging-punctuation: first allow-end last;
+  font-feature-settings: "kern" 1, "palt" 0;
 }
-.letter--sans { font-family: var(--sans); letter-spacing: .025em; line-height: 1.95; font-size: calc(16.5px * var(--zoom, 1)); }
+.letter--sans { font-family: var(--sans); letter-spacing: .025em; line-height: 1.95; font-size: calc(var(--fs) * .92); }
 
 .letter .lhead-line {
   font-family: var(--sans); font-size: 9px; letter-spacing: .32em;
@@ -698,7 +742,18 @@ kbd {
   text-align: justify;
   text-justify: inter-ideograph;
   position: relative;
+  text-indent: var(--indent);
 }
+/* 段首缩进模式下：首段、标题后首段、问候语不缩进 */
+html[data-indent="1"] .letter p.lede,
+html[data-indent="1"] .letter p.greet,
+html[data-indent="1"] .letter p.dateline,
+html[data-indent="1"] .letter p.addr,
+html[data-indent="1"] .letter p.note,
+html[data-indent="1"] .letter p.stack__en,
+html[data-indent="1"] .letter h2 + p,
+html[data-indent="1"] .letter h3 + p,
+html[data-indent="1"] .letter .lhead-line + p { text-indent: 0; }
 .letter p:first-of-type { margin-top: 0; }
 .letter--en p { text-align: left; hyphens: auto; }
 
@@ -723,16 +778,25 @@ kbd {
   font-weight: 500;
 }
 
+/* 章节标题：上方一行小号序号 + 朱红短横，杂志式的「眉题」 */
+.letter { counter-reset: sec; }
 .letter h2 {
   font-family: var(--serif); font-size: 1.22em; font-weight: 600;
-  letter-spacing: .06em; margin: 3em 0 .95em;
+  letter-spacing: .06em; margin: 3.4em 0 .95em;
   padding-top: 0; position: relative;
   color: var(--ink);
+  counter-increment: sec;
 }
 .letter h2::before {
-  content: ""; position: absolute; top: -.62em; left: 0;
-  width: 1.9rem; height: 2px; background: var(--accent); opacity: .8;
+  content: "§ " counter(sec, decimal-leading-zero);
+  position: absolute; top: -1.75em; left: 0;
+  font-family: var(--display); font-size: .58em; font-weight: 500;
+  letter-spacing: .2em; color: var(--accent);
+  padding-bottom: .35em; border-bottom: 2px solid var(--accent);
+  white-space: nowrap;
 }
+.letter--en h2 { font-family: var(--serif-en); letter-spacing: .01em; }
+.letter--en h2::before { font-family: var(--display); }
 .letter h3 {
   font-family: var(--serif); font-size: 1em; font-weight: 600;
   letter-spacing: .05em; margin: 2.1em 0 .55em; color: var(--ink-2);
@@ -741,11 +805,43 @@ kbd {
 .letter li { margin-bottom: .5em; }
 .letter li::marker { color: var(--accent); opacity: .6; }
 
-/* 段落分隔线：原语料里的 *** 变成居中的短横线 */
+/* 段落分隔线：原语料里的 *** 变成居中的菱形花饰 */
 .letter .letter-sep {
-  border: 0; border-top: 1px solid var(--line);
-  width: 34%; margin: 3.2em auto 3em;
+  border: 0; position: relative;
+  height: 1.6em; margin: 3em auto 2.8em; width: 100%;
+  background: none;
 }
+.letter .letter-sep::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%;
+  height: 1px; background: var(--line);
+}
+.letter .letter-sep::after {
+  content: "◆"; position: absolute; left: 50%; top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper); padding: 0 .9em;
+  font-size: .5em; color: var(--accent); opacity: .75; line-height: 1;
+}
+
+/* ASCII 财务表：等宽 + 保留空格，窄屏横向滚动 */
+.letter .pre {
+  margin: 2.2em 0 2.4em;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: .95em 0 1em;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+.letter .pre::-webkit-scrollbar { height: 6px; }
+.letter .pre::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+.letter .pre pre {
+  margin: 0; display: inline-block; min-width: 100%;
+  font-family: var(--mono);
+  font-size: .66em; line-height: 1.85;
+  white-space: pre; tab-size: 4;
+  color: var(--ink-2); letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+.letter .pre pre::selection { background: var(--accent-soft); }
 
 /* 表格 */
 .letter .tbl { margin: 2.2em -1.2rem 2.4em; overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -920,8 +1016,9 @@ kbd {
   border-bottom: 1px solid var(--ink);
 }
 .bi .letter--en {
-  font-family: var(--serif-en); font-size: calc(16px * var(--zoom, 1));
+  font-family: var(--serif-en); font-size: calc(var(--fs) * .89);
   line-height: 1.85; letter-spacing: 0; color: var(--ink-2);
+  font-variant-numeric: oldstyle-nums;
 }
 .bi .letter--en p.lede::first-letter { color: var(--gold); }
 .bi .letter--en table { font-size: .72em; }
@@ -929,7 +1026,7 @@ kbd {
 /* 上下对照：每段中文下面跟同一段英文 */
 .letter p.stack__en {
   font-family: var(--serif-en);
-  font-size: .76em;
+  font-size: .78em;
   line-height: 1.82;
   letter-spacing: 0;
   color: var(--ink-3);
@@ -938,6 +1035,8 @@ kbd {
   padding-left: 1rem;
   margin: -.85em 0 2em;
   text-wrap: pretty;
+  text-indent: 0;
+  font-variant-numeric: oldstyle-nums;
 }
 .letter p.stack__en::before {
   content: "EN";
@@ -1101,4 +1200,204 @@ kbd {
   body { background: #fff; }
   body::before { display: none; }
   .letter { font-size: 11pt; line-height: 1.7; }
+}
+
+/* ============================================================
+   19. 排版面板（字体 / 字号 / 行距 / 栏宽 / 缩进 / 纸张）
+   ============================================================ */
+.typo {
+  position: fixed; inset: 0; z-index: 130;
+  background: color-mix(in srgb, var(--paper) 60%, transparent);
+  backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
+  display: none;
+}
+.typo.is-open { display: block; }
+.typo__panel {
+  position: absolute; right: 1.2rem; top: 58px;
+  width: 21rem; max-height: calc(100dvh - 80px); overflow-y: auto;
+  background: var(--paper-2);
+  border: 1px solid var(--ink);
+  box-shadow: 0 30px 80px -30px rgba(40,30,15,.5);
+  padding: 1.15rem 1.25rem 1.3rem;
+}
+.typo__head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  padding-bottom: .7rem; margin-bottom: 1rem;
+  border-bottom: 1px solid var(--ink);
+}
+.typo__head b {
+  font-family: var(--serif); font-size: .92rem; font-weight: 600;
+  letter-spacing: .16em; color: var(--ink);
+}
+.typo__head button {
+  font-size: 10.5px; letter-spacing: .12em; color: var(--ink-3);
+  padding: .2rem .1rem;
+}
+.typo__head button:hover { color: var(--accent); }
+
+.typo__row { margin-bottom: 1.05rem; }
+.typo__row:last-child { margin-bottom: 0; }
+.typo__l {
+  display: flex; align-items: baseline; justify-content: space-between;
+  font-size: 9px; letter-spacing: .26em; text-transform: uppercase;
+  color: var(--ink-4); margin-bottom: .5rem;
+}
+.typo__l span { letter-spacing: .08em; color: var(--ink-3); text-transform: none; font-size: 10.5px; }
+
+.typo__opts { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; }
+.typo__opts--4 { grid-template-columns: repeat(4, 1fr); }
+.typo__opts button {
+  padding: .52rem .2rem; font-size: 12px; color: var(--ink-2);
+  border: 1px solid var(--line); margin-left: -1px;
+  letter-spacing: .06em; transition: all .15s;
+  min-height: 38px;
+}
+.typo__opts button:first-child { margin-left: 0; }
+.typo__opts button:hover { background: var(--paper-3); color: var(--ink); }
+.typo__opts button.is-on {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+  position: relative; z-index: 1;
+}
+/* 字体选项：每个按钮用自己那一款字体渲染，一眼看得出区别 */
+.typo__opts [data-set-face="song"] { font-family: var(--serif); }
+.typo__opts [data-set-face="hei"]  { font-family: var(--sans); }
+.typo__opts [data-set-face="kai"]  { font-family: var(--kai); }
+.typo__opts [data-set-face="fang"] { font-family: var(--fang); }
+.typo__opts [data-set-size="1"] { font-size: 11px; }
+.typo__opts [data-set-size="2"] { font-size: 12.5px; }
+.typo__opts [data-set-size="3"] { font-size: 14px; }
+.typo__opts [data-set-size="4"] { font-size: 15.5px; }
+.typo__opts [data-set-size="5"] { font-size: 17px; }
+
+.typo__hint {
+  margin: .95rem 0 0; padding-top: .8rem;
+  border-top: 1px solid var(--line-soft);
+  font-size: 10.5px; line-height: 1.75; color: var(--ink-4);
+}
+
+/* 触发按钮 */
+.typo-btn {
+  height: 27px; padding: 0 .55rem; display: inline-flex; align-items: center; gap: .3rem;
+  border: 1px solid var(--line); border-radius: 2px;
+  font-size: 11.5px; letter-spacing: .06em; color: var(--ink-2);
+  transition: all .15s; white-space: nowrap;
+}
+.typo-btn:hover { border-color: var(--ink-3); color: var(--ink); background: var(--paper-3); }
+.typo-btn b { font-family: var(--display); font-weight: 500; font-size: 12.5px; }
+
+/* ============================================================
+   20. 手机适配
+   ============================================================ */
+html { overflow-x: clip; }
+body { overflow-x: clip; }
+
+.navtoggle {
+  display: none; width: 38px; height: 38px; margin-left: auto;
+  place-items: center; border: 1px solid var(--line); border-radius: 2px;
+  color: var(--ink-2);
+}
+.navtoggle span { display: block; width: 15px; height: 1.5px; background: currentColor; position: relative; }
+.navtoggle span::before, .navtoggle span::after {
+  content: ""; position: absolute; left: 0; width: 15px; height: 1.5px; background: currentColor;
+}
+.navtoggle span::before { top: -5px; }
+.navtoggle span::after { top: 5px; }
+
+@media (max-width: 720px) {
+  /* 顶部导航：折叠成下拉面板 */
+  .navtoggle { display: grid; }
+  .nav {
+    position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column; align-items: stretch; gap: 0;
+    margin: 0; padding: .4rem 1rem 1rem;
+    background: var(--paper-2);
+    border-bottom: 1px solid var(--ink);
+    box-shadow: 0 24px 40px -24px rgba(40,30,15,.45);
+    display: none;
+  }
+  .nav.is-open { display: flex; }
+  .nav a, .nav button {
+    padding: .85rem .2rem; font-size: 14px; letter-spacing: .08em;
+    border-bottom: 1px solid var(--line-soft); border-radius: 0;
+    min-height: 46px; display: flex; align-items: center;
+  }
+  .nav a:nth-child(2) { display: flex; }
+  .nav .papers {
+    margin-top: .9rem; align-self: flex-start; padding: 5px; gap: 6px;
+  }
+  .nav .papers button { width: 26px; height: 26px; border-bottom: 0; min-height: 0; padding: 0; }
+
+  /* 阅读页：工具条移到底部，拇指够得着。
+     注意：.readbar 上的 backdrop-filter 会让 fixed 子元素以它为包含块，
+     底部工具条就吸到顶部去了 —— 窄屏必须关掉。 */
+  .readbar {
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    background: var(--paper);
+  }
+  .readbar__in { height: 46px; }
+  .readbar__tools {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 62;
+    margin: 0; gap: .35rem;
+    justify-content: space-between; align-items: center;
+    padding: .45rem .7rem calc(.45rem + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--paper-2) 96%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+  }
+  body[data-page="read"] { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  .readbar__tools .seg { flex: 1; }
+  .readbar__tools .seg button {
+    flex: 1; min-height: 38px; font-size: 12px; padding: .3rem 0;
+  }
+  .readbar__tools .seg button[data-lang="bi"] { display: none; }
+  .iconbtn { width: 38px; height: 38px; font-size: 13px; }
+  #zout, #zin, #face { display: none; }
+  .typo-btn { height: 38px; padding: 0 .7rem; font-size: 13px; }
+
+  /* 排版面板：底部抽屉 */
+  .typo__panel {
+    left: 0; right: 0; top: auto; bottom: 0; width: auto;
+    max-height: 82dvh; border-width: 1px 0 0;
+    padding: 1rem 1.1rem calc(1.2rem + env(safe-area-inset-bottom, 0px));
+  }
+  .typo__opts button { min-height: 44px; font-size: 13px; }
+
+  /* 正文与版心 */
+  .wrap, .topbar__in, .readbar__in { width: calc(100% - 2.2rem); }
+  .letter { font-size: calc(var(--fs) * .94); }
+  .letter .pre { margin-inline: -.2rem; padding-inline: .2rem; }
+  .letter .pre pre { font-size: .62em; }
+  .letter .tbl { margin-inline: -.5rem; }
+  .lhead__y { font-size: clamp(3rem, 17vw, 4.4rem); }
+  .mast__title { font-size: clamp(2.1rem, 11.5vw, 3.1rem); }
+  .qbtn { width: 34px; height: 34px; font-size: 14px; right: -.2rem; top: -.1em; opacity: .28; }
+  .glp { width: min(320px, 88vw); }
+  .pager a { min-height: 76px; padding: 1.1rem 1.1rem; }
+  .start__i { padding: .85rem 0; }
+  .chip { padding: .55rem 1rem; font-size: 13px; min-height: 38px; }
+  .filters { gap: .5rem; }
+  .searchbtn { padding: .55rem 1rem; font-size: 13px; }
+  .search__panel { width: calc(100% - 1.2rem); margin-top: 4vh; max-height: 86dvh; }
+  .search__field { padding: .85rem 1rem; }
+  .search__field input { font-size: 16px; }   /* 16px 以下 iOS 会自动放大页面 */
+  .hit { padding: .95rem 1rem; }
+  .foot { padding-bottom: calc(2.4rem + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* 表格/代码块可横向滚动时，右缘给个渐隐提示 */
+.letter .tbl, .letter .pre {
+  background:
+    linear-gradient(to right, var(--paper) 30%, transparent),
+    linear-gradient(to left, var(--paper) 30%, transparent),
+    linear-gradient(to right, rgba(0,0,0,.12), transparent 12px),
+    linear-gradient(to left, rgba(0,0,0,.12), transparent 12px);
+  background-repeat: no-repeat;
+  background-color: var(--paper);
+  background-size: 40px 100%, 40px 100%, 12px 100%, 12px 100%;
+  background-position: 0 0, 100% 0, 0 0, 100% 0;
+  background-attachment: local, local, scroll, scroll;
+}
+
+@media print {
+  .typo, .navtoggle { display: none !important; }
 }

@@ -187,6 +187,57 @@ def join_lines(a, b):
     return a + b
 
 
+# ---- ASCII 财务表：原语料里大量用空格 + 制表线对齐的表（1977—2007 共 1800+ 行）。
+# 这些行如果按普通段落合并，空格会被压掉、数字会粘成一团，窄屏还会把视口撑爆。
+# 判定分两级：
+#   strong —— 有连续 4 个以上制表线字符，或「点线引导 + 数字」，一定是表格行；
+#   weak   —— 有两处以上「文字 + 2 个以上空格 + 文字」的列间隙，且整行不长，
+#             是表格里的表头/纯文字行；只有夹在 strong 行之间才算数。
+BOX_RUN = re.compile(r'[\u2500-\u257F]{4,}')
+LEADER = re.compile(r'\.{4,}\s*\S')
+NUMISH = re.compile(r'\d')
+GAP = re.compile(r'\S[ \t]{2,}\S')
+
+
+def is_strong_table_line(s):
+    if BOX_RUN.search(s):
+        return True
+    return bool(LEADER.search(s)) and bool(NUMISH.search(s))
+
+
+def is_weak_table_line(s):
+    t = s.strip()
+    if not t or len(t) > 160:
+        return False
+    return len(GAP.findall(s)) >= 2
+
+
+def find_ascii_table_runs(lines):
+    """→ [(start, end)]，左闭右开，含区域内空行。"""
+    n = len(lines)
+    strong = [is_strong_table_line(l.rstrip()) for l in lines]
+    runs, i = [], 0
+    while i < n:
+        if not strong[i]:
+            i += 1
+            continue
+        start, j, last_strong = i, i, i
+        while j < n:
+            s = lines[j].rstrip()
+            if strong[j]:
+                last_strong = j
+            elif not s.strip():
+                pass                                   # 空行：先收着，后面不是表再退回
+            elif is_weak_table_line(s):
+                pass
+            else:
+                break
+            j += 1
+        runs.append((start, last_strong + 1))
+        i = last_strong + 1
+    return runs
+
+
 def blocks_of(text, tables):
     text = extract_tables(text, tables)
     text = extract_pipe_tables(text, tables)
@@ -204,8 +255,30 @@ def blocks_of(text, tables):
                 blocks.append({'t': 'p', 'c': para})
             buf = []
 
-    for ln in raw_lines:
-        s = ln.rstrip()
+    table_runs = find_ascii_table_runs(raw_lines)
+    table_at = {}
+    for a, b in table_runs:
+        table_at[a] = b                      # 起点 → 终点（不含）
+
+    idx, n = 0, len(raw_lines)
+    while idx < n:
+        s = raw_lines[idx].rstrip()
+
+        # ASCII 表格：整段原样保留空格，交给前端横向滚动
+        if idx in table_at:
+            flush()
+            end = table_at[idx]
+            body = '\n'.join(l.rstrip() for l in raw_lines[idx:end]).strip('\n')
+            if body.strip():
+                # 整块只有制表线（没有数字/文字）→ 当分隔线处理，不占一个 pre
+                if not re.search(r'[0-9A-Za-z\u4e00-\u9fff]', body):
+                    blocks.append({'t': 'hr', 'c': ''})
+                else:
+                    blocks.append({'t': 'pre', 'c': body})
+            idx = end
+            continue
+        idx += 1
+
         if not s.strip():
             flush()
             continue
@@ -283,6 +356,9 @@ def norm_emphasis(blocks):
             out.append(b)
             continue
         s = c.strip()
+        if t == 'pre':                             # ASCII 表格：只剥星号，不改结构
+            out.append({'t': 'pre', 'c': s.replace('**', '')})
+            continue
         if AST_ONLY.match(s):                     # *** / ***** → 分隔线
             if not (out and out[-1].get('t') == 'hr'):
                 out.append({'t': 'hr', 'c': ''})
