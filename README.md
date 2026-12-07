@@ -55,7 +55,7 @@
 | 术语 | 不认识就是不认识 | 32 个关键词带虚线，点一下有解释 |
 | 排版 | 扫描件或纯文本 | 复古报纸版式，三种纸张；**宋 / 黑 / 楷 / 仿宋四款字体**、字号、行距、栏宽、段首缩进都能调 |
 | 手机 | PDF 要放大来回拖 | 专门适配：底部工具条、抽屉式导航，表格横向滚动 |
-| 进度 | 大多没有 | **一天一封的进度可记**，不会重复读，也不会忘了读到哪 |
+| 进度 | 大多没有 | **一天一封的进度可记**：勾在自己浏览器里，不会重复读，也不会忘了读到哪 |
 | 范围 | 大多停在 2023 或 2024 | **一直到 2026 年 11 月**，含他卸任那年 |
 
 ## 如果只读十封
@@ -110,7 +110,7 @@
 | 金句卡片 | 段落悬停出现 ❞，一键生成本地绘制的复古海报，可存 PNG |
 | 全文检索 | `⌘K`，覆盖 132 万字正文，支持多关键词 |
 | 每年一句话 | 86 条一句话索引，纯静态 HTML，可筛选、可被搜索引擎抓取 |
-| 已读进度 | 读完打勾，信头盖一枚「已读」印，归档页每张卡片带勾；首页显示 `已读 X / 86` 进度条和「下一封未读」。记录存在本机 `localStorage`，不上传 |
+| 已读进度 | 读完点「标记已读」，信头盖一枚「已读」印，归档页卡片带勾，首页显示 `已读 X / 86` 与「下一封未读」，归档页可只看未读。**记录只存在你自己的浏览器里**，不上传、不共享 |
 | 单栏行宽 | 40rem ≈ 每行 35 个汉字 |
 | 长表格折叠 | 60 年业绩对比表默认折叠，不打断阅读 |
 | 零依赖 | 没有框架、没有 CDN、没有构建步骤，离线可用 |
@@ -128,6 +128,25 @@
 <img src="docs/06-night.png" width="78%" alt="夜间纸张下的双栏对照视图">
 <br><sub>夜间深炭纸 + 左右双栏并读</sub>
 </div>
+
+## 读到哪里，会记住
+
+八十六封，一天一封要读近三个月。这个站替你记账：
+
+- 读完一封，点阅读页工具条上的 **「标记已读」**：信头盖一枚「已读」印，归档页那张卡片加一个勾，首页的 `已读 X / 86` 往前进一格。
+- 首页的 **「下一封未读」** 直接跳到该读的那封；归档页可以切到 **「未读」** 只看剩下的。
+- 勾错了再点一次就取消，不留痕迹。
+
+这本账**只存在你自己的浏览器里**（`localStorage`），不上传、不需要注册、不装 cookie，作者看不到任何人的进度。代价是它不跟着你走：
+
+| 情况 | 进度 |
+| --- | --- |
+| 同一台设备、同一个浏览器 | 保留，关掉再开还在 |
+| 换浏览器、换电脑、换手机 | 各自从 0 开始 |
+| 清理浏览器数据 / 无痕窗口 | 清零 |
+| 别人打开同一个链接 | 各自独立，互不影响 |
+
+之所以不做账号，是因为不想为了记一个勾就让读者交出邮箱。代价就是上面那张表——先把话说在前面。
 
 ## 认领一封来精校
 
@@ -221,7 +240,7 @@ _data/
 
 - 译文基于机器译本整理（见上面的[精校计划](#认领一封来精校)），长句偶尔偏直译；2004、2019 等年份中英两栏段落顺序不完全一致，是原文排版差异导致。
 - 2024 年之后的三封是新闻稿体例，没有年度业绩表，因此抬头不显示指标带。
-- 中文衬线优先取 Google Fonts 的 Noto Serif SC（非阻塞加载），取不到时回落到系统宋体；英文字体全部本地自托管，离线可用。
+- 中英文都只用本机已安装的字体（宋体 / 思源宋体 / 系统衬线栈），不请求任何在线字体，断网也不掉字；英文衬线 Playfair Display 与 Newsreader 自托管在 `assets/fonts/`，共 255KB。
 - 1957 年那封信原文只写「约 1958 年初」，故按 1958-01-01 参与排序。
 
 ## English
@@ -231,6 +250,8 @@ _data/
 No framework, no build step, no network. Open `index.html` and read.
 
 Every letter gets a 150-word Chinese introduction, the year's actual performance figures pulled from the letter's own tables, 32 annotated finance terms, and a one-click quote card. Three paper tones, four reading modes, full-text search across 1.3 million characters.
+
+Tick a letter when you finish it: the letter gets a “read” seal, its card gets a check, and the homepage tracks `X / 86` with a link straight to the next unread letter. That tally lives in your browser's `localStorage` only — nothing is uploaded, no account, no cookies. It also does not follow you across devices, and clearing site data resets it.
 
 The archive runs to November 2026 — including Buffett's final letter as CEO, his handover note, and the two-hundred-word Thanksgiving message published two weeks before he died. The February 2026 annual letter is excluded: it was written and signed by Greg Abel.
 
