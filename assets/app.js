@@ -31,9 +31,9 @@
     set: function (k, v) { try { localStorage.setItem('wb.' + k, JSON.stringify(v)); } catch (e) {} }
   };
 
-  /* ------------------------------------------------ 已读标记
+  /* ------------------------------------------------ 已读奖章
      一天读一封是件长活，所以给它留一本账：localStorage 里存 {信件key: 首次标记时间}。
-     阅读页可以打勾，归档页每张卡片盖一枚印，首页显示进度和「下一封未读」。
+     阅读页收一枚奖章，归档页每张卡片盖一枚小章，首页显示进度和「下一封未读」。
      只存本地，不上传，换浏览器不会同步。 */
   function readMap() {
     var m = store.get('read', {});
@@ -485,7 +485,7 @@
       return '<a class="card' + (done ? ' is-read' : '') + '" href="read.html?k=' + encodeURIComponent(r.k) + '">' +
         '<div class="card__top">' +
         '<span class="card__y">' + r.k.split('_')[0] + '</span>' +
-        (done ? '<span class="card__seal" aria-label="已读"><b>✓</b></span>' : '') +
+        (done ? '<span class="card__seal medal medal--sm" role="img" aria-label="已读完"><b>★</b></span>' : '') +
         '<span class="card__kind ' + (r.kind === 'annual' ? 'is-annual' : '') + '">' + KIND[r.kind] + '</span>' +
         '</div>' +
         '<p class="card__ex">' + esc(r.ex) + '</p>' +
@@ -499,12 +499,15 @@
       var n = readCount(), total = list.length;
       var pn = document.getElementById('rp-n'), pt = document.getElementById('rp-t'),
           pb = document.getElementById('rp-bar'), pv = document.getElementById('rp-next'),
-          cu = document.getElementById('chipunread'), box = document.getElementById('rprog');
+          cu = document.getElementById('chipunread'), box = document.getElementById('rprog'),
+          pm = document.getElementById('rp-medal');
 
       if (pn) pn.textContent = n;
       if (pt) pt.textContent = total;
       if (pb) pb.style.width = (total ? (n / total) * 100 : 0).toFixed(2) + '%';
       if (cu) cu.textContent = n && n < total ? (total - n) : '';
+      /* 收下第一枚奖章之前它是灰的，收下之后才点金 */
+      if (pm) pm.classList.toggle('is-on', n > 0);
       if (box) {
         box.hidden = false;
         box.classList.toggle('is-empty', n === 0);
@@ -893,7 +896,7 @@
     bindKeys();
     progressTrack();
 
-    /* 读过就打勾：按钮在工具条里，勾上之后信头盖一枚「已读」印 */
+    /* 读过就收章：按钮在工具条里，收下之后信头压一枚奖章 */
     function bindMark() {
       var btn = document.getElementById('donebtn');
       var seal = document.getElementById('lseal');
@@ -904,11 +907,11 @@
         if (btn) {
           btn.classList.toggle('is-on', on);
           btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-          var t = btn.querySelector('.donebtn__t');
-          if (t) t.textContent = on ? '已读' : '标记已读';
+          var t = btn.querySelector('.medalbtn__t');
+          if (t) t.textContent = on ? '已读完' : '标记读完';
           btn.title = on
-            ? '已读完。再点一下取消标记。'
-            : '读完这封就打勾，归档页会记住，不会重复读。';
+            ? '这枚奖章已经收下了。再点一下退回。'
+            : '读完这封就点一下，收起一枚奖章；档案馆会记住。';
         }
         if (seal) seal.hidden = !on;
         if (wrap) wrap.classList.toggle('is-on', on);
@@ -930,7 +933,7 @@
       return paint;
     }
 
-    /* 滚到接近末尾还没打勾，就轻轻提示一下，不自动标记 */
+    /* 滚到接近末尾还没收章，就轻轻提示一下，不自动标记 */
     function hintMark() {
       var btn = document.getElementById('donebtn');
       if (btn && !isRead(key)) btn.classList.add('is-hint');
@@ -1039,8 +1042,9 @@
               '<p>' + esc(r.guide) + '</p>' +
             '</div>'
           : '') +
-        '<span class="lhead__seal" id="lseal" hidden>' +
-          '<b>已读</b><i>Read</i>' +
+        '<span class="lhead__seal" id="lseal" hidden role="img" aria-label="已读完">' +
+          '<span class="lhead__ribbon" aria-hidden="true"></span>' +
+          '<span class="medal medal--lg"><b>已读完</b><i>FINISHED</i></span>' +
         '</span>';
       var rb = document.getElementById('rbtitle');
       if (rb) rb.textContent = r.title;
