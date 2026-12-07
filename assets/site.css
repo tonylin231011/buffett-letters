@@ -3,6 +3,10 @@
    复古老报纸美学 —— 双细线报头 / 三色纸张 / 单栏黄金行宽
    ============================================================ */
 
+/* hidden 属性必须真的隐藏：本站多处元素自带 display:grid/flex，
+   会盖掉 UA 样式里的 [hidden]{display:none}，导致「已读」印章在未读时就露出来。 */
+[hidden] { display: none !important; }
+
 /* ---------------------------------------------------------- 1. 字体 */
 @font-face {
   font-family: "Playfair Display";
@@ -1407,4 +1411,141 @@ body { overflow-x: clip; }
 
 @media print {
   .typo, .navtoggle { display: none !important; }
+}
+
+/* ============================================================
+   21. 已读标记（打勾 / 印章 / 进度）
+   一天一封是长活，所以记号要看得见、但不喧哗。
+   ============================================================ */
+
+/* ---- 阅读页工具条里的勾选框 ---- */
+.donebtn {
+  height: 27px; padding: 0 .6rem 0 .5rem;
+  display: inline-flex; align-items: center; gap: .38rem;
+  border: 1px solid var(--line); border-radius: 2px;
+  font-size: 11.5px; letter-spacing: .06em; color: var(--ink-2);
+  white-space: nowrap; transition: color .16s, border-color .16s, background .16s;
+}
+.donebtn:hover { border-color: var(--ink-3); color: var(--ink); background: var(--paper-3); }
+.donebtn__box {
+  width: 13px; height: 13px; flex: none; position: relative;
+  border: 1px solid var(--ink-4); border-radius: 1.5px;
+  transition: background .18s, border-color .18s;
+}
+.donebtn.is-on {
+  color: var(--accent); border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent-soft) 60%, transparent);
+}
+.donebtn.is-on .donebtn__box { background: var(--accent); border-color: var(--accent); }
+.donebtn.is-on .donebtn__box::after {
+  content: ""; position: absolute; left: 3.5px; top: .5px;
+  width: 4px; height: 7.5px;
+  border-right: 1.6px solid var(--paper); border-bottom: 1.6px solid var(--paper);
+  transform: rotate(40deg);
+}
+/* 滚到末尾还没打勾：轻轻呼吸，提醒但不自动标记 */
+.donebtn.is-hint { border-color: var(--accent); color: var(--accent); animation: donehint 2.4s ease-in-out infinite; }
+@keyframes donehint {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(138, 47, 27, 0); }
+  45% { box-shadow: 0 0 0 4px rgba(138, 47, 27, .12); }
+}
+.donebtn.is-pop { animation: donepop .6s cubic-bezier(.2, .8, .3, 1); }
+@keyframes donepop {
+  0% { transform: scale(1); }
+  38% { transform: scale(1.13); }
+  100% { transform: scale(1); }
+}
+
+/* ---- 信头的「已读」印 ---- */
+.lhead { position: relative; }
+.lhead__seal {
+  position: absolute; right: 0; top: 4.1rem;
+  width: 76px; height: 76px; border-radius: 50%;
+  border: 2px solid var(--accent); color: var(--accent);
+  display: grid; place-content: center; gap: 2px; text-align: center;
+  transform: rotate(-11deg); opacity: .8; pointer-events: none;
+  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px var(--accent);
+  animation: sealIn .45s cubic-bezier(.2, .9, .3, 1.1) both;
+}
+.lhead__seal b {
+  font-family: var(--serif); font-weight: 600; font-size: 1.18rem;
+  line-height: 1; letter-spacing: .14em; text-indent: .14em;
+}
+.lhead__seal i {
+  font-family: var(--sans); font-style: normal; font-size: 7px;
+  letter-spacing: .24em; text-transform: uppercase; text-indent: .24em;
+}
+@keyframes sealIn {
+  from { transform: rotate(-11deg) scale(1.5); opacity: 0; }
+  to   { transform: rotate(-11deg) scale(1); opacity: .8; }
+}
+.reader.is-bi .lhead__seal { right: 2%; }
+
+/* ---- 归档页的进度条 ---- */
+.rprog {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1.1rem 0 1rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+.rprog__l { display: flex; align-items: baseline; gap: .55rem; flex: none; }
+.rprog__l > span {
+  font-size: 9px; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-4);
+}
+.rprog__l b {
+  font-family: var(--display); font-weight: 500; font-size: 1.05rem;
+  color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: 0;
+}
+.rprog__l b i { font-style: normal; }
+.rprog__l b em { font-style: normal; color: var(--ink-4); margin: 0 .16em; font-size: .78em; }
+.rprog__l b span { font-size: .72em; color: var(--ink-3); }
+.rprog__bar {
+  flex: 1; min-width: 48px; height: 2px; position: relative;
+  background: var(--line);
+}
+.rprog__bar i {
+  position: absolute; inset: 0 auto 0 0; width: 0;
+  background: var(--accent);
+  transition: width .55s cubic-bezier(.2, .8, .3, 1);
+}
+.rprog__next {
+  flex: none; font-size: 11.5px; letter-spacing: .05em;
+  color: var(--accent); white-space: nowrap;
+}
+.rprog__next b { font-variant-numeric: tabular-nums; }
+.rprog__next:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rprog.is-empty .rprog__next { color: var(--ink-3); }
+.rprog.is-done .rprog__bar i { background: var(--gold); }
+.rprog.is-done .rprog__next { color: var(--gold); }
+
+/* ---- 未读筛选的角标计数 ---- */
+.chip__n {
+  font-style: normal; font-size: 9.5px; margin-left: .35em;
+  opacity: .6; font-variant-numeric: tabular-nums;
+}
+.chip.is-on .chip__n { opacity: .85; }
+
+/* ---- 卡片上的勾 ---- */
+.card__top { align-items: center; }
+.card__kind { margin-left: auto; }
+.card__seal {
+  width: 15px; height: 15px; flex: none;
+  display: grid; place-items: center; border-radius: 50%;
+  border: 1px solid var(--accent); color: var(--accent);
+  font-size: 9px; line-height: 1; transform: rotate(-8deg);
+}
+.card.is-read { background: color-mix(in srgb, var(--paper-2) 95%, var(--accent-soft)); }
+.card.is-read .card__ex { color: var(--ink-3); }
+.card.is-read:hover .card__ex { color: var(--ink-2); }
+
+@media (max-width: 720px) {
+  .donebtn { height: 38px; padding: 0 .5rem; font-size: 11.5px; gap: .3rem; }
+  .donebtn__box { width: 14px; height: 14px; }
+  .readbar__tools .seg button { font-size: 11.5px; }
+  /* 窄屏信头排不下印章：标题最长的几封几乎占满整行，压上去就叠字。
+     手机上读完的反馈交给底部工具条（常驻可见、变红打勾），归档页另有勾。 */
+  .lhead__seal { display: none; }
+  .rprog { flex-wrap: wrap; gap: .5rem .75rem; padding: .95rem 0; }
+  .rprog__bar { order: 3; flex: 0 0 100%; }
+  .rprog__next { margin-left: auto; font-size: 12px; }
+  .card.is-read .card__ex { color: var(--ink-2); }
 }

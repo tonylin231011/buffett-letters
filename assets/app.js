@@ -31,6 +31,36 @@
     set: function (k, v) { try { localStorage.setItem('wb.' + k, JSON.stringify(v)); } catch (e) {} }
   };
 
+  /* ------------------------------------------------ 已读标记
+     一天读一封是件长活，所以给它留一本账：localStorage 里存 {信件key: 首次标记时间}。
+     阅读页可以打勾，归档页每张卡片盖一枚印，首页显示进度和「下一封未读」。
+     只存本地，不上传，换浏览器不会同步。 */
+  function readMap() {
+    var m = store.get('read', {});
+    return (m && typeof m === 'object' && !Array.isArray(m)) ? m : {};
+  }
+  function isRead(k) { return !!readMap()[k]; }
+  function readCount() { return Object.keys(readMap()).length; }
+  function setRead(k, on) {
+    var m = readMap();
+    if (on) { if (!m[k]) m[k] = Date.now(); }
+    else { delete m[k]; }
+    store.set('read', m);
+    return Object.keys(m).length;
+  }
+  /* 按归档顺序取下一封没读过的：读完一封，下一封自然接上 */
+  function nextUnread(afterKey) {
+    var idx = WB.INDEX, m = readMap(), start = 0;
+    if (afterKey) {
+      for (var j = 0; j < idx.length; j++) {
+        if (idx[j].k === afterKey) { start = j + 1; break; }
+      }
+    }
+    for (var i = start; i < idx.length; i++) { if (!m[idx[i].k]) return idx[i]; }
+    for (var q = 0; q < start; q++) { if (!m[idx[q].k]) return idx[q]; }
+    return null;
+  }
+
   /* ------------------------------------------------ 工具 */
   function loadScript(src) {
     return new Promise(function (res, rej) {
@@ -328,6 +358,11 @@
     renderTimeline(list, maxNz);
     renderGrid();
 
+    /* 从阅读页按返回键回来时，浏览器会直接用缓存页，勾选状态得重画一遍 */
+    addEventListener('pageshow', function (e) {
+      if (e.persisted) { renderGrid(); }
+    });
+
     document.querySelectorAll('.chip[data-filter]').forEach(function (c) {
       c.addEventListener('click', function () {
         document.querySelectorAll('.chip[data-filter]').forEach(function (x) { x.classList.remove('is-on'); });
@@ -404,6 +439,7 @@
 
     function pass(r) {
       if (state.filter === 'all') return true;
+      if (state.filter === 'unread') return !isRead(r.k);
       if (state.filter === 'partnership') return r.era === 'partnership';
       if (state.filter === 'annual') return r.kind === 'annual' && r.era === 'berkshire';
       if (state.filter === 'other') return r.kind !== 'annual';
@@ -412,6 +448,7 @@
 
     function renderGrid() {
       var host = document.getElementById('grid');
+      renderProgress();
       var rows = list.filter(pass);
       if (state.q) {
         var q = state.q.toLowerCase();
@@ -444,15 +481,48 @@
     }
 
     function card(r) {
-      return '<a class="card" href="read.html?k=' + encodeURIComponent(r.k) + '">' +
+      var done = isRead(r.k);
+      return '<a class="card' + (done ? ' is-read' : '') + '" href="read.html?k=' + encodeURIComponent(r.k) + '">' +
         '<div class="card__top">' +
         '<span class="card__y">' + r.k.split('_')[0] + '</span>' +
+        (done ? '<span class="card__seal" aria-label="已读"><b>✓</b></span>' : '') +
         '<span class="card__kind ' + (r.kind === 'annual' ? 'is-annual' : '') + '">' + KIND[r.kind] + '</span>' +
         '</div>' +
         '<p class="card__ex">' + esc(r.ex) + '</p>' +
         '<div class="card__meta"><span>' + (r.ap || r.date || '') + '</span>' +
         '<span class="card__len">' + num(r.nz) + ' 字 · ' + r.min + ' 分</span></div>' +
         '</a>';
+    }
+
+    /* 阅读进度条 + 下一封未读：把「一天一封」这件长活量化出来 */
+    function renderProgress() {
+      var n = readCount(), total = list.length;
+      var pn = document.getElementById('rp-n'), pt = document.getElementById('rp-t'),
+          pb = document.getElementById('rp-bar'), pv = document.getElementById('rp-next'),
+          cu = document.getElementById('chipunread'), box = document.getElementById('rprog');
+
+      if (pn) pn.textContent = n;
+      if (pt) pt.textContent = total;
+      if (pb) pb.style.width = (total ? (n / total) * 100 : 0).toFixed(2) + '%';
+      if (cu) cu.textContent = n && n < total ? (total - n) : '';
+      if (box) {
+        box.hidden = false;
+        box.classList.toggle('is-empty', n === 0);
+        box.classList.toggle('is-done', n >= total && total > 0);
+      }
+
+      var m = readMap(), last = null, t = 0;
+      Object.keys(m).forEach(function (k) { if (m[k] > t) { t = m[k]; last = k; } });
+      var nx = nextUnread(last);
+      if (pv) {
+        if (nx) {
+          pv.href = 'read.html?k=' + encodeURIComponent(nx.k);
+          pv.innerHTML = '下一封未读 · <b>' + nx.k.split('_')[0] + '</b> →';
+        } else {
+          pv.href = 'read.html?k=' + encodeURIComponent(list[0].k);
+          pv.innerHTML = '八十六封全部读完';
+        }
+      }
     }
 
     /* ------------------------------------------------ 搜索 */
@@ -467,10 +537,10 @@
       setTimeout(function () { input.focus(); }, 30);
       if (!loaded && !loading) {
         loading = true;
-        body.innerHTML = '<div class="search__stat">正在载入全文索引（约 130 万字）…</div>';
+        body.innerHTML = '<div class="search__stat">正在载入全文索引（约 132 万字）…</div>';
         loadScript('data/search.js').then(function () {
           loaded = true; loading = false;
-          body.innerHTML = '<div class="search__stat">输入关键词，检索全部 83 封信的正文</div>';
+          body.innerHTML = '<div class="search__stat">输入关键词，检索全部 86 封信的正文</div>';
         }).catch(function () {
           loading = false;
           body.innerHTML = '<div class="search__stat">索引载入失败，请确认 data/search.js 存在</div>';
@@ -499,7 +569,7 @@
     });
 
     function runSearch(q) {
-      if (!q) { body.innerHTML = '<div class="search__stat">输入关键词，检索全部 83 封信的正文</div>'; return; }
+      if (!q) { body.innerHTML = '<div class="search__stat">输入关键词，检索全部 86 封信的正文</div>'; return; }
       if (!window.WB.SEARCH) { body.innerHTML = '<div class="search__stat">索引尚未就绪…</div>'; return; }
 
       var terms = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -818,9 +888,53 @@
     renderHead(rec);
     render();
     bindTools();
+    bindMark();
     bindCard();
     bindKeys();
     progressTrack();
+
+    /* 读过就打勾：按钮在工具条里，勾上之后信头盖一枚「已读」印 */
+    function bindMark() {
+      var btn = document.getElementById('donebtn');
+      var seal = document.getElementById('lseal');
+      var wrap = document.getElementById('donewrap');
+
+      function paint() {
+        var on = isRead(key);
+        if (btn) {
+          btn.classList.toggle('is-on', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+          var t = btn.querySelector('.donebtn__t');
+          if (t) t.textContent = on ? '已读' : '标记已读';
+          btn.title = on
+            ? '已读完。再点一下取消标记。'
+            : '读完这封就打勾，归档页会记住，不会重复读。';
+        }
+        if (seal) seal.hidden = !on;
+        if (wrap) wrap.classList.toggle('is-on', on);
+      }
+
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var on = !isRead(key);
+          setRead(key, on);
+          paint();
+          btn.classList.remove('is-hint');
+          if (on) {
+            btn.classList.add('is-pop');
+            setTimeout(function () { btn.classList.remove('is-pop'); }, 700);
+          }
+        });
+      }
+      paint();
+      return paint;
+    }
+
+    /* 滚到接近末尾还没打勾，就轻轻提示一下，不自动标记 */
+    function hintMark() {
+      var btn = document.getElementById('donebtn');
+      if (btn && !isRead(key)) btn.classList.add('is-hint');
+    }
 
     if (location.hash) {
       var el = document.getElementById(location.hash.slice(1));
@@ -924,7 +1038,10 @@
               '<div class="guide__l">导读 · Editor\u2019s Note</div>' +
               '<p>' + esc(r.guide) + '</p>' +
             '</div>'
-          : '');
+          : '') +
+        '<span class="lhead__seal" id="lseal" hidden>' +
+          '<b>已读</b><i>Read</i>' +
+        '</span>';
       var rb = document.getElementById('rbtitle');
       if (rb) rb.textContent = r.title;
     }
@@ -1182,6 +1299,7 @@
       }
       addEventListener('scroll', function () {
         var pct = calc();
+        if (pct > 0.9) hintMark();
         clearTimeout(save);
         save = setTimeout(function () {
           if (pct > 0.02) store.set('progress', { k: key, pct: pct, at: Date.now() });

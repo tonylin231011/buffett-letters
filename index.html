@@ -149,8 +149,18 @@
   <div class="wrap">
     <div id="continue" hidden></div>
 
+    <div class="rprog" id="rprog" hidden>
+      <div class="rprog__l">
+        <span>阅读进度</span>
+        <b><i id="rp-n">0</i><em>/</em><span id="rp-t">86</span></b>
+      </div>
+      <span class="rprog__bar"><i id="rp-bar"></i></span>
+      <a class="rprog__next" id="rp-next" href="#">下一封未读 →</a>
+    </div>
+
     <div class="filters">
       <button class="chip is-on" data-filter="all">全部</button>
+      <button class="chip" data-filter="unread">未读<i class="chip__n" id="chipunread"></i></button>
       <button class="chip" data-filter="partnership">合伙时代</button>
       <button class="chip" data-filter="annual">伯克希尔年报</button>
       <button class="chip" data-filter="other">中期 · 专题</button>
