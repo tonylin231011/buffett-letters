@@ -88,19 +88,26 @@
 }
 
 :root {
-  --serif:       "Noto Serif SC", "Source Han Serif SC", "Noto Serif CJK SC",
-                 "Source Han Serif CJK SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
-  --sans:        "Noto Sans SC", "Source Han Sans SC", "PingFang SC",
-                 "Hiragino Sans GB", "Microsoft YaHei", -apple-system, "Segoe UI", sans-serif;
-  --kai:         "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "楷体",
-                 "Noto Serif SC", serif;
-  --fang:        "FangSong", "STFangsong", "仿宋", "FangSong_GB2312",
-                 "Noto Serif SC", serif;
+  /* 中文全部走本机字体：Google Fonts 在中国大陆不可达，每次打开会挂起
+     二十多个请求，字体最终仍回落到系统字体——不如直接不请求。
+     回落链覆盖 macOS / Windows / iOS / Android 四个平台的中文衬线字体。 */
+  --serif:       "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC",
+                 "Source Han Serif CJK SC", "Source Han Serif CN",
+                 "Songti SC", "Songti TC", "STSongti-SC-Regular", "STSong",
+                 "SimSun", "NSimSun", "STZhongsong", Georgia, "Times New Roman", serif;
+  --sans:        "Source Han Sans SC", "Noto Sans SC", "Noto Sans CJK SC",
+                 "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+                 "Helvetica Neue", -apple-system, "Segoe UI", Arial, sans-serif;
+  --kai:         "LXGW WenKai", "Kaiti SC", "STKaiti", "KaiTi", "楷体", "TW-Kai",
+                 "Source Han Serif SC", "Songti SC", "SimSun", serif;
+  --fang:        "FangSong", "STFangsong", "仿宋", "FangSong_GB2312", "FZFangSong-Z02",
+                 "Source Han Serif SC", "Songti SC", "SimSun", serif;
   --mono:        "SF Mono", "Cascadia Mono", "JetBrains Mono", Consolas,
                  "Sarasa Mono SC", "Noto Sans Mono CJK SC", "Microsoft YaHei", monospace;
   --serif-en:    "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino,
                  Georgia, "Times New Roman", "Songti SC", serif;
-  --display:     "Playfair Display", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --display:     "Playfair Display", "Noto Serif SC", "Songti SC", "SimSun",
+                 Georgia, serif;
 
   /* 正文排版参数：全部由排版面板驱动（html[data-*]） */
   --face:        var(--serif);
