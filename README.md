@@ -25,12 +25,12 @@
 <tr>
 <td width="33%"><img src="docs/03-read.png" alt="单封信的刊头：年份、当年业绩与导读"></td>
 <td width="33%"><img src="docs/04-term.png" alt="正文里的术语气泡"></td>
-<td width="33%"><img src="docs/05-card.png" alt="由段落生成的金句卡片"></td>
+<td width="33%"><img src="docs/05-note.png" alt="划线收藏：选中一句，写下自己的想法"></td>
 </tr>
 <tr>
 <td align="center"><sub>每封信的刊头：年份、当年真实业绩、一段导读</sub></td>
 <td align="center"><sub>深酒红虚线的名词，点一下就有解释</sub></td>
-<td align="center"><sub>段落悬停，一键做成一张海报</sub></td>
+<td align="center"><sub>选中一句划线，顺手写下自己的想法，一起收着</sub></td>
 </tr>
 </table>
 
@@ -107,7 +107,7 @@
 | 每封导读 | 86 段，140–180 字，讲清时代背景与这封的分量 |
 | 年份指标带 | 年度信抬头下方给出当年业绩，数据从信内业绩表抽取，同一数值多封信交叉校验 |
 | 术语气泡 | 32 条术语：烟蒂股、浮存金、市场先生、透视盈余、能力圈、B 夫人…… |
-| 金句卡片 | 段落悬停出现 ❞，一键生成本地绘制的复古海报，可存 PNG |
+| 划线与批注 | 选中正文任意一段，浮出「划线收藏」：划线标回原文、点一下可再改，还能顺手写下自己的想法一起存；<a href="https://tonylin231011.github.io/buffett-letters/notes.html">我的划线</a> 页按年份归拢，可回原文、可导出 Markdown。**只存在本机浏览器里**，不上传 |
 | 全文检索 | `⌘K`，覆盖 132 万字正文，支持多关键词 |
 | 每年一句话 | 86 条一句话索引，纯静态 HTML，可筛选、可被搜索引擎抓取 |
 | 已读奖章 | 读完点「标记读完」，收起一枚金箔奖章：信头压章、归档页卡片带小章、首页显示 `已读 X / 86` 与「下一封未读」，归档页可只看未读。**记录只存在你自己的浏览器里**，不上传、不共享 |
@@ -147,6 +147,17 @@
 | 别人打开同一个链接 | 各自独立，互不影响 |
 
 之所以不做账号，是因为不想为了记一枚章就让读者交出邮箱。代价就是上面那张表——先把话说在前面。
+
+## 划线，和写在旁边的话
+
+读到认账的一句，划下来；想说什么，写在旁边。
+
+- 用鼠标选中正文里的任意一段（手机上长按拖选），松手的地方浮出 **「✎ 划线收藏」**。
+- 弹层里上半是原文，下半是留给你的：为什么记这句话、它让你想到什么。可以不写，只划一条线也算收藏。
+- 收下之后，原句在正文里留一道淡金色的划线；点它随时能改批注或删掉。
+- **「我的划线」** 页把全部划线按年份归拢，能跳回原文，也能 **导出 Markdown** 带走。
+
+和已读奖章一样，这些只写进你自己的浏览器（`localStorage`），不上传、不注册、没有 cookie，作者看不到任何人的批注。不做账号是为了不让你为了留一句话先交出邮箱——代价同样是换设备就从零开始，所以留了「导出 Markdown」这条退路。
 
 ## 认领一封来精校
 
@@ -201,10 +212,11 @@ index.html            档案馆首页
 read.html             阅读器（?k=1989 指定信件）
 quotes.html           每年一句话（86 条静态索引，给人和爬虫）
 routes.html           五条选读路线
+notes.html            我的划线（本机批注汇总，可导出 Markdown）
 docs/                 README 用的截图
 assets/
   site.css            设计系统（三色纸张、报纸刊头、衬线排版）
-  app.js              渲染与交互（视图切换、气泡、金句卡绘制）
+  app.js              渲染与交互（视图切换、气泡、划线批注、已读奖章）
   glossary.js         32 条术语释义
   fonts/              Playfair Display + Newsreader（自托管 woff2，255KB）
 data/
@@ -249,7 +261,7 @@ _data/
 
 No framework, no build step, no network. Open `index.html` and read.
 
-Every letter gets a 150-word Chinese introduction, the year's actual performance figures pulled from the letter's own tables, 32 annotated finance terms, and a one-click quote card. Three paper tones, four reading modes, full-text search across 1.3 million characters.
+Every letter gets a 150-word Chinese introduction, the year's actual performance figures pulled from the letter's own tables, 32 annotated finance terms, and a highlight-and-annotate layer: select any passage to underline it, attach a note, and collect them on one page. Three paper tones, four reading modes, full-text search across 1.3 million characters. Highlights and notes live in your browser's `localStorage` only.
 
 Finish a letter and you collect a medal: a gold foil seal is stamped on the letterhead, a small one appears on its card in the archive, and the homepage counts `X / 86` with a link straight to the next unread letter. That tally lives in your browser's `localStorage` only — nothing is uploaded, no account, no cookies. It also does not follow you across devices, and clearing site data resets it.
 

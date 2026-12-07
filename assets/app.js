@@ -629,229 +629,140 @@
     }
   }
 
-  /* ============================================================ 金句卡片 */
-  var CARD = {
-    W: 900, H: 1125,
-    paper: '#f7f2e4', paper2: '#fdfaf1',
-    ink: '#1b1813', ink2: '#4a4133', ink3: '#8a7d66',
-    accent: '#8c2f1b', gold: '#9a7b46'
+  /* ============================================================ 划线收藏
+     读到值得记的一句，划下来，再顺手写两句自己的想法。
+     存 localStorage：wb.notes = [{id, k, blk, off, text, note, ts}]。
+     划线会重新标回原文里；notes.html 按信列出全部批注。
+     不联网、不要账号，换设备就各自一份。 */
+
+  var SITE = 'https://tonylin231011.github.io/buffett-letters/';
+
+  function notesAll() {
+    var a = store.get('notes', []);
+    if (!Array.isArray(a)) return [];
+    return a.filter(function (n) { return n && typeof n.text === 'string' && n.text; });
+  }
+  function notesOf(k) {
+    return notesAll().filter(function (n) { return n.k === k; });
+  }
+  function noteAdd(o) {
+    var a = notesAll();
+    var n = {
+      id: 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      k: o.k,
+      blk: (o.blk === undefined || o.blk === null) ? null : o.blk,
+      off: (typeof o.off === 'number' ? o.off : -1),
+      text: o.text,
+      note: o.note || '',
+      ts: Date.now()
+    };
+    a.unshift(n);
+    store.set('notes', a);
+    return n;
+  }
+  function noteUpdate(id, note) {
+    var a = notesAll();
+    a.forEach(function (n) {
+      if (n.id === id) { n.note = note; n.ed = Date.now(); }
+    });
+    store.set('notes', a);
+  }
+  function noteDrop(id) {
+    store.set('notes', notesAll().filter(function (n) { return n.id !== id; }));
+  }
+  function noteTitle(k) {
+    var r = (WB.INDEX || []).filter(function (x) { return x.k === k; })[0];
+    return r ? r.title : k;
+  }
+  function noteHref(n) {
+    return 'read.html?k=' + encodeURIComponent(n.k) + (n.blk === null || n.blk === undefined ? '' : '#b' + n.blk);
+  }
+  function dstr(ts) {
+    var d = new Date(ts || Date.now());
+    var m = d.getMonth() + 1, day = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (day < 10 ? '0' : '') + day;
+  }
+  /* 导出成 Markdown：按信归拢，划线在上、想法在下 */
+  function notesMarkdown() {
+    var all = notesAll();
+    if (!all.length) return '';
+    var order = [], groups = {};
+    all.forEach(function (n) {
+      if (!groups[n.k]) { groups[n.k] = []; order.push(n.k); }
+      groups[n.k].push(n);
+    });
+    var out = ['# 我的划线 · 巴菲特致股东的信', '',
+      '共 ' + all.length + ' 条，导出于 ' + dstr(Date.now()) + '。', ''];
+    order.forEach(function (k) {
+      out.push('## ' + noteTitle(k), '');
+      groups[k].forEach(function (n) {
+        out.push('> ' + n.text.replace(/\n+/g, ' '), '');
+        if (n.note) out.push(n.note, '');
+        out.push('— ' + dstr(n.ts) + ' · ' + SITE + noteHref(n), '');
+      });
+    });
+    return out.join('\n');
+  }
+
+  WB.NOTES = {
+    all: notesAll,
+    of: notesOf,
+    add: noteAdd,
+    update: noteUpdate,
+    drop: noteDrop,
+    title: noteTitle,
+    href: noteHref,
+    date: dstr,
+    count: function () { return notesAll().length; },
+    markdown: notesMarkdown
   };
 
-  function wrapCJK(ctx, text, maxW) {
-    /* 连续的数字/拉丁串打包成不可拆的 token，避免 "19.46" 被拆成两行 */
-    var tokens = [], buf = '';
-    for (var i = 0; i < text.length; i++) {
-      var ch = text[i];
-      if (ch === '\n') { if (buf) { tokens.push(buf); buf = ''; } tokens.push('\n'); continue; }
-      if (/[0-9A-Za-z.,%$+\-\/]/.test(ch)) { buf += ch; }
-      else { if (buf) { tokens.push(buf); buf = ''; } tokens.push(ch); }
-    }
-    if (buf) tokens.push(buf);
-
-    var NO_HEAD = '\uFF0C\u3002\u3001\uFF1B\uFF1A\uFF1F\uFF01\uFF09\u300D\u300F\u3011\u201D\u2019%';
-    var lines = [], cur = '';
-    for (var j = 0; j < tokens.length; j++) {
-      var tk = tokens[j];
-      if (tk === '\n') { lines.push(cur); cur = ''; continue; }
-      var test = cur + tk;
-      if (ctx.measureText(test).width > maxW && cur) {
-        if (tk.length === 1 && NO_HEAD.indexOf(tk) >= 0) { lines.push(test); cur = ''; }
-        else { lines.push(cur); cur = tk; }
-      } else cur = test;
-    }
-    if (cur) lines.push(cur);
-    return lines;
-  }
-
-  function drawGrain(ctx, w, h) {
-    ctx.save();
-    ctx.globalAlpha = .035;
-    for (var i = 0; i < 2600; i++) {
-      var x = Math.random() * w, y = Math.random() * h;
-      ctx.fillStyle = Math.random() > .5 ? '#5a4a2a' : '#ffffff';
-      ctx.fillRect(x, y, 1.4, 1.4);
-    }
-    ctx.restore();
-  }
-
-  function drawSeal(ctx, cx, cy) {
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(-0.07);
-    ctx.globalAlpha = .86;
-    ctx.strokeStyle = CARD.accent;
-    ctx.lineWidth = 5;
-    var w = 92, h = 146;
-    ctx.strokeRect(-w / 2, -h / 2, w, h);
-    ctx.lineWidth = 1.6;
-    ctx.strokeRect(-w / 2 + 9, -h / 2 + 9, w - 18, h - 18);
-    ctx.fillStyle = CARD.accent;
-    ctx.font = '600 40px "Noto Serif SC", "Songti SC", "SimSun", serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    var chars = ['信', '达', '雅'];
-    for (var i = 0; i < 3; i++) {
-      ctx.fillText(chars[i], 0, -42 + i * 44);
-    }
-    ctx.restore();
-  }
-
-  function pickQuote(t) {
-    t = String(t).trim().replace(/\s+/g, ' ');
-    if (t.length <= 92) return t;
-    for (var i = 28; i < Math.min(t.length, 100); i++) {
-      if ('\u3002\uFF01\uFF1F\uFF1B'.indexOf(t[i]) >= 0) return t.slice(0, i + 1);
-    }
-    return t.slice(0, 84) + '\u2026';
-  }
-
-  function buildCard(sentence, meta, cb) {
-    var c = document.createElement('canvas');
-    var dpr = 2;
-    c.width = CARD.W * dpr; c.height = CARD.H * dpr;
-    var ctx = c.getContext('2d');
-    ctx.scale(dpr, dpr);
-
-    var W = CARD.W, H = CARD.H;
-
-    /* 纸底 + 极轻的边角晕染 */
-    ctx.fillStyle = CARD.paper;
-    ctx.fillRect(0, 0, W, H);
-    var g = ctx.createRadialGradient(W / 2, H / 2, H * .2, W / 2, H / 2, H * .78);
-    g.addColorStop(0, 'rgba(255,255,255,.35)');
-    g.addColorStop(1, 'rgba(120,95,50,.1)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-    drawGrain(ctx, W, H);
-
-    /* 双线边框 */
-    ctx.strokeStyle = CARD.ink;
-    ctx.lineWidth = 3;
-    ctx.strokeRect(38, 38, W - 76, H - 76);
-    ctx.lineWidth = 1;
-    ctx.strokeRect(50, 50, W - 100, H - 100);
-
-    /* 顶栏 */
-    ctx.fillStyle = CARD.ink3;
-    ctx.font = '600 15px "Playfair Display", Georgia, serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'alphabetic';
-    ctx.letterSpacing = '4px';
-    ctx.fillText('BERKSHIRE HATHAWAY', W / 2, 108);
-
-    ctx.fillStyle = CARD.accent;
-    ctx.font = '600 13px "Playfair Display", Georgia, serif';
-    ctx.letterSpacing = '3px';
-    ctx.fillText('LETTERS TO SHAREHOLDERS', W / 2, 132);
-    ctx.letterSpacing = '0px';
-
-    ctx.strokeStyle = 'rgba(140,47,27,.5)';
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(W / 2 - 42, 146); ctx.lineTo(W / 2 + 42, 146); ctx.stroke();
-
-    /* 引言：按长度自适应字号，垂直居中于刊头与出处之间 */
-    var text = sentence.trim().replace(/\s+/g, ' ');
-    var maxW = W - 200;
-    var size = text.length > 150 ? 33 : text.length > 115 ? 38 :
-               text.length > 85 ? 44 : text.length > 55 ? 50 : 56;
-    var lines;
-    for (;;) {
-      ctx.font = '400 ' + size + 'px "Noto Serif SC", "Songti SC", "SimSun", serif';
-      lines = wrapCJK(ctx, text, maxW);
-      if (lines.length * size * 1.72 < H - 560 || size <= 25) break;
-      size -= 2;
-    }
-    var lh = size * 1.72;
-    var blockH = lines.length * lh;
-    var top = 210, bottom = H - 300;
-    var startY = top + Math.max(0, (bottom - top - blockH) / 2) + size * .78;
-
-    ctx.fillStyle = CARD.ink;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'alphabetic';
-    ctx.font = '400 ' + size + 'px "Noto Serif SC", "Songti SC", "SimSun", serif';
-    lines.forEach(function (ln, i) {
-      ctx.fillText(ln, 100, startY + i * lh);
+  /* 把某段文字从 start..end 包进 <mark class="hl">，可跨行内标签 */
+  function wrapRange(root, start, end, id) {
+    if (!root || start < 0 || end <= start) return null;
+    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    var acc = 0, segs = [];
+    nodes.forEach(function (node) {
+      var len = node.nodeValue.length;
+      var s = Math.max(start, acc), e = Math.min(end, acc + len);
+      if (e > s) segs.push([node, s - acc, e - acc]);
+      acc += len;
     });
-
-    /* 大引号装饰 */
-    ctx.save();
-    ctx.globalAlpha = .1;
-    ctx.fillStyle = CARD.accent;
-    ctx.font = '400 340px "Playfair Display", Georgia, serif';
-    ctx.fillText('\u201C', 68, 372);
-    ctx.restore();
-
-    /* 出处 */
-    var y = H - 232;
-    ctx.strokeStyle = 'rgba(140,47,27,.55)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(100, y - 40); ctx.lineTo(100 + 46, y - 40); ctx.stroke();
-
-    ctx.fillStyle = CARD.ink2;
-    ctx.font = '500 22px "Noto Serif SC", "Songti SC", "SimSun", serif';
-    ctx.fillText(meta.zh, 100, y);
-
-    ctx.fillStyle = CARD.ink3;
-    ctx.font = '400 14px "Playfair Display", Georgia, serif';
-    ctx.letterSpacing = '1.6px';
-    ctx.fillText(meta.en, 100, y + 30);
-    ctx.letterSpacing = '0px';
-
-    /* 印章 */
-    drawSeal(ctx, W - 148, H - 210);
-
-    /* 页脚 */
-    ctx.fillStyle = 'rgba(140,47,27,.75)';
-    ctx.font = '400 13px "Playfair Display", Georgia, serif';
-    ctx.letterSpacing = '2px';
-    ctx.textAlign = 'left';
-    ctx.fillText('BUFFETT LETTERS \u00B7 1957\u20142024', 95, H - 74);
-    ctx.letterSpacing = '0px';
-
-    cb(c);
-  }
-
-  function openCard(sentence, meta) {
-    if (!sentence || sentence.length < 8) return;
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(function () { paint(); });
-    } else paint();
-
-    function paint() {
-      buildCard(sentence, meta, function (canvas) {
-        var box = document.getElementById('qcard');
-        var view = document.getElementById('qview');
-        var img = canvas.toDataURL('image/png');
-        view.innerHTML = '<img alt="金句卡片" src="' + img + '">';
-        box.classList.add('is-open');
-        document.body.style.overflow = 'hidden';
-
-        var dl = document.getElementById('qdown');
-        dl.onclick = function () {
-          var a = document.createElement('a');
-          a.download = 'buffett-' + meta.k + '.png';
-          a.href = img;
-          a.click();
-        };
-      });
-    }
-  }
-
-  function bindCard() {
-    var box = document.getElementById('qcard');
-    if (!box) return;
-    box.addEventListener('click', function (e) {
-      if (e.target === box || e.target.dataset.act === 'close') {
-        box.classList.remove('is-open');
-        document.body.style.overflow = '';
-      }
+    if (!segs.length) return null;
+    var first = null;
+    segs.forEach(function (sg) {
+      var node = sg[0], t0 = sg[1], t1 = sg[2];
+      node.splitText(t1);
+      var mid = t0 === 0 ? node : node.splitText(t0);
+      if (!mid || !mid.parentNode) return;
+      var m = document.createElement('mark');
+      m.className = 'hl';
+      m.dataset.n = id;
+      mid.parentNode.insertBefore(m, mid);
+      m.appendChild(mid);
+      if (!first) first = m;
     });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && box.classList.contains('is-open')) {
-        box.classList.remove('is-open');
-        document.body.style.overflow = '';
-      }
+    return first;
+  }
+
+  function unwrapMark(id) {
+    var list = document.querySelectorAll('mark.hl[data-n="' + id + '"]');
+    Array.prototype.forEach.call(list, function (m) {
+      var p = m.parentNode;
+      if (!p) return;
+      while (m.firstChild) p.insertBefore(m.firstChild, m);
+      p.removeChild(m);
+      p.normalize();
+    });
+  }
+
+  /* 导航上的计数 */
+  function initNoteBadges() {
+    var n = notesAll().length;
+    document.querySelectorAll('[data-notecount]').forEach(function (el) {
+      el.textContent = n ? String(n) : '';
     });
   }
 
@@ -892,7 +803,6 @@
     render();
     bindTools();
     bindMark();
-    bindCard();
     bindKeys();
     progressTrack();
 
@@ -1137,12 +1047,7 @@
           } else {
             inner = esc(text);
           }
-          /* 金句按钮：只在中文正文段落上出现 */
-          var q = '';
-          if (lang === 'zh' && text.length >= 24 && !/dateline|addr|greet/.test(cls)) {
-            q = '<button class="qbtn" type="button" data-q="' + i + '" aria-label="生成金句卡片" title="生成金句卡片">\u201D</button>';
-          }
-          out.push('<p id="b' + i + '"' + cls + '>' + inner + q + '</p>');
+          out.push('<p id="b' + i + '"' + cls + '>' + inner + '</p>');
           if (enQueue && enQueue.length) {
             var enTxt = enQueue.shift();
             if (enTxt) out.push('<p class="stack__en">' + esc(enTxt) + '</p>');
@@ -1228,23 +1133,249 @@
           '</div>';
       }
       syncSeg();
-      bindQuoteButtons();
+      paintMarks();
     }
 
-    function bindQuoteButtons() {
-      document.querySelectorAll('.qbtn').forEach(function (b) {
-        b.addEventListener('click', function (e) {
-          e.preventDefault();
-          var i = +b.dataset.q;
-          var blk = rec.zh[i];
-          if (!blk) return;
-          openCard(pickQuote(blk.c), {
-            k: key,
-            zh: rec.title,
-            en: 'Berkshire Hathaway \u00B7 Letter to Shareholders'
-          });
-        });
+    /* ---- 划线收藏：选中正文 → 浮动条 → 写下想法，一起收着 ---- */
+    var dlg = document.getElementById('notedlg');
+    var dlgState = null;
+
+    function srcLabel(blk) {
+      if (blk === null || blk === undefined || !rec.zh[blk]) return rec.title;
+      var n = 0;
+      for (var i = 0; i <= blk && i < rec.zh.length; i++) if (rec.zh[i].t === 'p') n++;
+      return rec.title + ' · 第 ' + n + ' 段';
+    }
+
+    /* 把已收藏的划线重新标回原文，刷新后、切视图后都还在 */
+    function paintMarks(fresh) {
+      var host = document.getElementById('article');
+      if (!host) return;
+      notesOf(key).forEach(function (n) {
+        if (host.querySelector('mark.hl[data-n="' + n.id + '"]')) return;
+        var blk = (n.blk === null || n.blk === undefined) ? null : document.getElementById('b' + n.blk);
+        if (!blk) return;
+        var t = blk.textContent;
+        var at = (typeof n.off === 'number' && n.off >= 0 && t.substr(n.off, n.text.length) === n.text)
+          ? n.off : t.indexOf(n.text);
+        if (at < 0) return;
+        var m = wrapRange(blk, at, at + n.text.length, n.id);
+        if (m && fresh && n.id === fresh) m.classList.add('hl--new');
       });
+    }
+
+    /* 这一封的末尾：收了几条，给一条去「我的划线」的路 */
+    function paintHint() {
+      var h = document.getElementById('notehint');
+      if (!h) return;
+      var n = notesOf(key).length;
+      h.hidden = !n;
+      if (n) {
+        h.innerHTML = '这一封你收了 <b>' + n + '</b> 条划线 · ' +
+          '<a href="notes.html">去看我的划线 →</a>';
+      }
+    }
+
+    var toastEl = null, toastT = 0;
+    function toast(msg, ms) {
+      if (!toastEl) {
+        toastEl = document.createElement('div');
+        toastEl.className = 'toast';
+        toastEl.setAttribute('role', 'status');
+        document.body.appendChild(toastEl);
+      }
+      toastEl.textContent = msg;
+      toastEl.classList.add('is-on');
+      clearTimeout(toastT);
+      toastT = setTimeout(function () { toastEl.classList.remove('is-on'); }, ms || 2000);
+    }
+
+    function openDlg(o) {
+      if (!dlg) return;
+      dlgState = o;
+      document.getElementById('nd-quote').textContent = o.text;
+      document.getElementById('nd-src').textContent = o.src || '';
+      var ta = document.getElementById('nd-note');
+      ta.value = o.note || '';
+      document.getElementById('nd-save').textContent = o.mode === 'edit' ? '保存' : '收下';
+      document.getElementById('nd-del').hidden = o.mode !== 'edit';
+      dlg.classList.add('is-open');
+      dlg.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      setTimeout(function () { ta.focus(); }, 70);
+    }
+    function closeDlg() {
+      if (!dlg) return;
+      dlg.classList.remove('is-open');
+      dlg.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      dlgState = null;
+    }
+
+    function bindNotes() {
+      dlg = dlg || document.getElementById('notedlg');
+      paintMarks();
+      paintHint();
+
+      if (dlg) {
+        dlg.addEventListener('click', function (e) {
+          if (e.target === dlg || (e.target.dataset && e.target.dataset.act === 'close')) closeDlg();
+        });
+        document.getElementById('nd-save').addEventListener('click', saveNote);
+        document.getElementById('nd-del').addEventListener('click', function () {
+          if (!dlgState || dlgState.mode !== 'edit') return;
+          var id = dlgState.id;
+          noteDrop(id);
+          unwrapMark(id);
+          closeDlg();
+          initNoteBadges();
+          paintHint();
+          toast('这条划线已删除');
+        });
+        document.getElementById('nd-note').addEventListener('keydown', function (e) {
+          if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); saveNote(); }
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && dlg && dlg.classList.contains('is-open')) closeDlg();
+      });
+
+      function saveNote() {
+        if (!dlgState) return;
+        var note = document.getElementById('nd-note').value.trim();
+
+        if (dlgState.mode === 'edit') {
+          noteUpdate(dlgState.id, note);
+          closeDlg();
+          toast(note ? '批注已保存' : '批注已清空');
+          return;
+        }
+
+        var blkEl = dlgState.blk === null ? null : document.getElementById('b' + dlgState.blk);
+        var off = blkEl ? blkEl.textContent.indexOf(dlgState.text) : -1;
+        var n = noteAdd({ k: key, blk: dlgState.blk, off: off, text: dlgState.text, note: note });
+        closeDlg();
+        paintMarks(n.id);
+        initNoteBadges();
+        paintHint();
+        toast(note ? '已收下 · 划线带批注' : '已收下这段划线');
+      }
+
+      /* 点已有的划线 → 打开批注，可改写或删除 */
+      document.addEventListener('click', function (e) {
+        var m = e.target.closest ? e.target.closest('mark.hl') : null;
+        if (!m) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var n = notesAll().filter(function (x) { return x.id === m.dataset.n; })[0];
+        if (!n) return;
+        openDlg({ mode: 'edit', id: n.id, text: n.text, note: n.note, src: srcLabel(n.blk) });
+      }, true);
+
+      /* 划完字，浮出一枚「划线收藏」 */
+      var bar = document.getElementById('selbar');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.className = 'selbar';
+        bar.id = 'selbar';
+        bar.innerHTML = '<button type="button"><b>\u270E</b><span>划线收藏</span></button>';
+        document.body.appendChild(bar);
+      }
+      var pending = null, lastSig = null;
+
+      function hideBar() { bar.classList.remove('is-on'); pending = null; lastSig = null; }
+
+      /* 贴着松手的地方浮出来，比按选区居心更跟手；上下要让开顶栏和手机底部工具条 */
+      function place(px, py, rect) {
+        var bw = bar.offsetWidth || 116, bh = bar.offsetHeight || 34;
+        var hd = document.querySelector('.readbar');
+        var tools = document.querySelector('.readbar__tools');
+        var top = (hd ? hd.getBoundingClientRect().height : 0) + 12;
+        var bottom = 10;
+        if (tools && getComputedStyle(tools).position === 'fixed') {
+          bottom = tools.getBoundingClientRect().height + 12;
+        }
+        var maxY = innerHeight - bh - bottom;
+        var x = Math.min(Math.max(8, px - bw / 2), innerWidth - bw - 8);
+        var y = py - bh - 14;
+        if (y < top) y = rect.bottom + 14;
+        y = Math.min(Math.max(top, y), Math.max(top, maxY));
+        bar.style.left = Math.round(x) + 'px';
+        bar.style.top = Math.round(y) + 'px';
+      }
+
+      function pick(ev) {
+        var host = document.getElementById('article');
+        var sel = window.getSelection();
+        if (!host || !sel || sel.isCollapsed || !sel.rangeCount) { hideBar(); return; }
+        var range = sel.getRangeAt(0);
+        if (!host.contains(range.startContainer) && host !== range.startContainer) { hideBar(); return; }
+        var text = sel.toString().replace(/\s+/g, ' ').trim();
+        if (text.length < 6) { hideBar(); return; }
+        var el = range.startContainer.nodeType === 1
+          ? range.startContainer : range.startContainer.parentElement;
+        var box = el && el.closest ? el.closest('[id^="b"]') : null;
+        var blk = box && /^b\d+$/.test(box.id) ? +box.id.slice(1) : null;
+        var rect = range.getBoundingClientRect();
+        if (!rect || (!rect.width && !rect.height)) { hideBar(); return; }
+        /* 选区滚出屏幕时不弹，免得浮条贴在边上看不见 */
+        if (rect.bottom < 0 || rect.top > innerHeight) { hideBar(); return; }
+
+        var px = rect.left + rect.width / 2, py = rect.bottom;
+        if (ev) {
+          var tp = ev.changedTouches && ev.changedTouches[0];
+          if (tp && tp.clientY) { px = tp.clientX; py = tp.clientY; }
+          else if (ev.clientY) { px = ev.clientX; py = ev.clientY; }
+        }
+        /* 同一段选区不要重摆：selectionchange 会晚一步再来一次，位置会被拽偏 */
+        var sig = text.length + '|' + Math.round(rect.left) + '|' + Math.round(rect.top) + '|' + Math.round(rect.width);
+        pending = { text: text, blk: blk };
+        if (sig === lastSig && bar.classList.contains('is-on')) return;
+        lastSig = sig;
+        bar.classList.add('is-on');
+        place(px, py, rect);
+      }
+
+      function later(ev) {
+        if (ev && ev.target && ev.target.closest && ev.target.closest('.selbar')) return;
+        if (dlg && ev && ev.target && dlg.contains(ev.target)) return;
+        setTimeout(function () { pick(ev); }, 10);
+      }
+      document.addEventListener('mouseup', later);
+      document.addEventListener('touchend', later, { passive: true });
+      /* 手机上拖选句柄时不会有 mouseup，靠 selectionchange 兜底 */
+      var selT = 0;
+      document.addEventListener('selectionchange', function () {
+        clearTimeout(selT);
+        selT = setTimeout(function () { pick(null); }, 280);
+      });
+
+      /* 按下浮动条时别把选区清掉 */
+      bar.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      bar.addEventListener('touchstart', function (e) { e.preventDefault(); }, { passive: false });
+      bar.addEventListener('click', function (e) {
+        e.preventDefault();
+        var p = pending;
+        if (!p) {
+          var sel = window.getSelection();
+          var t = sel ? sel.toString().replace(/\s+/g, ' ').trim() : '';
+          if (!t) return;
+          p = { text: t, blk: null };
+        }
+        hideBar();
+        openDlg({ mode: 'new', text: p.text, blk: p.blk, src: srcLabel(p.blk) });
+        var s = window.getSelection();
+        if (s) s.removeAllRanges();
+      });
+
+      addEventListener('scroll', hideBar, { passive: true });
+      addEventListener('resize', hideBar);
+
+      /* 第一次来：这里没有按钮，入口是「选中一段」——先说一句，之后不再打扰 */
+      if (!store.get('hlhint', false)) {
+        store.set('hlhint', true);
+        setTimeout(function () { toast('选中正文里的任意一段，就能划线收藏', 4200); }, 1700);
+      }
     }
 
     function syncSeg() {
@@ -1311,6 +1442,8 @@
       }, { passive: true });
       calc();
     }
+
+    bindNotes();
   }
 
   WB.initRead = initRead;
@@ -1319,6 +1452,7 @@
     initPaper();
     initTypo();
     initNavToggle();
+    initNoteBadges();
     if (document.body.dataset.page === 'index') initIndex();
   });
 })();

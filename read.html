@@ -38,6 +38,7 @@
   <div class="lhead" id="lhead"></div>
   <div class="body-col" id="article"></div>
   <div class="pager" id="pager"></div>
+  <p class="notehint" id="notehint" hidden></p>
 </main>
 
 <footer class="foot">
@@ -49,23 +50,30 @@
     </div>
     <div class="foot__col">
       <h4>标记与快捷键</h4>
-      <p>带虚线 <span class="gl" style="cursor:default">术语</span> 点一下有解释；段落右侧 ❞ 可生成金句卡片；
-         ← / → 切换前后一封 · A− / A+ 调字号 · 「Aa 排版」可换字体、行距、栏宽与纸张。
-         读完点「标记读完」收起一枚奖章，归档页会记着，首页能看到进度和下一封未读。<b>记录只存在这台设备的浏览器里，不上传。</b></p>
+      <p>带虚线 <span class="gl" style="cursor:default">术语</span> 点一下有解释；
+         <b>选中正文里的任意一段</b>，浮出「划线收藏」，可以顺手写下自己的想法，一起收着；
+         <a href="notes.html" style="color:var(--accent)">我的划线 →</a>
+         ← / → 切换前后一封 · A− / A+ 调字号 · 「Aa 排版」可换字体、行距、栏宽与纸张。</p>
+      <p>读完点「标记读完」收起一枚奖章，归档页会记着，首页能看到进度和下一封未读。<b>奖章与划线都只存在这台设备的浏览器里，不上传。</b></p>
     </div>
   </div>
 </footer>
 
-<!-- 金句卡片弹层 -->
-<div class="qcard" id="qcard">
-  <div class="qcard__in">
-    <div class="qcard__view" id="qview"></div>
-    <div class="qcard__bar">
-      <span class="qcard__l">Quote Card · 1080×1350</span>
-      <div class="qcard__acts">
-        <button data-act="close">关闭</button>
-        <button class="pri" id="qdown">保存图片</button>
-      </div>
+<!-- 划线收藏弹层 -->
+<div class="notedlg" id="notedlg" aria-hidden="true">
+  <div class="notedlg__in" role="dialog" aria-modal="true" aria-label="划线收藏">
+    <div class="notedlg__h">
+      <span class="notedlg__k">划线 · Highlight</span>
+      <span class="notedlg__src" id="nd-src"></span>
+    </div>
+    <blockquote class="notedlg__q" id="nd-quote"></blockquote>
+    <label class="notedlg__l" for="nd-note">你的想法 <em>可以不写</em></label>
+    <textarea class="notedlg__t" id="nd-note" rows="4" placeholder="为什么这句值得记下来？当时的判断、经验、疑问，都可以写在这里。"></textarea>
+    <div class="notedlg__bar">
+      <button class="del" id="nd-del" type="button" hidden>删除这条</button>
+      <span class="notedlg__sp"></span>
+      <button type="button" data-act="close">取消</button>
+      <button class="pri" type="button" id="nd-save">收下</button>
     </div>
   </div>
 </div>

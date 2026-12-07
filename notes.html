@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN" data-paper="warm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的划线 · 巴菲特致股东的信</title>
+<meta name="description" content="在阅读页划下的句子与写下的批注，按信归拢，可回原文、可导出 Markdown。记录只存在本机浏览器里。">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .nhead { padding: 3.2rem 0 1.6rem; border-bottom: 2px solid var(--ink); }
+  .nhead__kick { font-family: var(--sans); font-size: 9.5px; letter-spacing: .26em; text-transform: uppercase; color: var(--ink-4); }
+  .nhead__t { font-family: var(--serif); font-size: clamp(1.7rem, 4.4vw, 2.4rem); font-weight: 600; letter-spacing: .14em; margin: .7rem 0 .85rem; }
+  .nhead__lead { max-width: 40rem; font-family: var(--serif); font-size: .93rem; line-height: 2.05; color: var(--ink-2); }
+  .nhead__lead b { color: var(--ink); font-weight: 600; }
+
+  .nbar { display: flex; align-items: center; gap: 1rem; padding: 1.15rem 0 .2rem; }
+  .nbar__n { font-family: var(--sans); font-size: 10.5px; letter-spacing: .12em; color: var(--ink-4); font-variant-numeric: tabular-nums; }
+  .nbar__sp { flex: 1; }
+  .nbtn {
+    padding: .42rem .9rem; font-size: 11.5px; letter-spacing: .08em;
+    border: 1px solid var(--line); border-radius: 2px; color: var(--ink-2);
+    transition: background .15s, border-color .15s, color .15s;
+  }
+  .nbtn:hover { border-color: var(--ink); color: var(--ink); background: var(--paper-2); }
+  .nbtn[disabled] { opacity: .4; pointer-events: none; }
+
+  .ngroup { padding: 2.1rem 0 .4rem; }
+  .ngroup__h {
+    display: flex; align-items: baseline; gap: .8rem;
+    padding-bottom: .55rem; border-bottom: 1px solid var(--line);
+  }
+  .ngroup__t { font-family: var(--serif); font-size: 1.02rem; font-weight: 600; letter-spacing: .1em; color: var(--ink); }
+  .ngroup__t:hover { color: var(--accent); }
+  .ngroup__n { font-family: var(--sans); font-size: 9.5px; letter-spacing: .16em; color: var(--ink-4); }
+
+  .nitem { padding: 1.5rem 0 1.4rem; border-bottom: 1px dashed var(--line-soft); }
+  .nitem__q {
+    margin: 0; padding: .1rem 0 .1rem 1rem;
+    border-left: 2px solid var(--gold);
+    font-family: var(--serif); font-size: .97rem; line-height: 2;
+    color: var(--ink); text-align: justify; text-justify: inter-ideograph;
+  }
+  .nitem__n {
+    margin: 1rem 0 0; padding-left: 1rem;
+    font-family: var(--serif); font-size: .89rem; line-height: 1.95;
+    color: var(--ink-2); white-space: pre-wrap;
+  }
+  .nitem__n::before {
+    content: "我的想法"; display: block;
+    font-family: var(--sans); font-size: 9px; letter-spacing: .2em;
+    color: var(--accent); margin-bottom: .35rem;
+  }
+  .nitem__n.is-empty { color: var(--ink-4); font-size: .84rem; }
+  .nitem__n.is-empty::before { content: "还没有想法"; color: var(--ink-4); }
+
+  .nitem__ta {
+    display: block; width: 100%; margin-top: 1rem; padding: .65rem .75rem;
+    min-height: 5rem; resize: vertical;
+    font-family: var(--serif); font-size: .89rem; line-height: 1.95;
+    color: var(--ink); background: var(--paper-2);
+    border: 1px solid var(--line); border-radius: 2px; outline: none;
+  }
+  .nitem__ta:focus { border-color: var(--accent); }
+  .nitem__ed { display: flex; gap: .4rem; margin-top: .55rem; }
+
+  .nitem__f {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: .8rem;
+    margin-top: .95rem; padding-left: 1rem;
+    font-family: var(--sans); font-size: 10.5px; letter-spacing: .06em; color: var(--ink-4);
+  }
+  .nitem__f time { font-variant-numeric: tabular-nums; }
+  .nitem__sp { flex: 1; }
+  .nitem__f button {
+    font-size: 10.5px; letter-spacing: .06em; color: var(--ink-3);
+    border-bottom: 1px solid transparent; padding: 0;
+  }
+  .nitem__f button:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .nitem__f button[data-confirm] { color: var(--accent); }
+  .nitem__f a { color: var(--ink-3); }
+  .nitem__f a:hover { color: var(--accent); }
+
+  .nempty {
+    max-width: 44rem;
+    margin: 2.4rem 0 3rem; padding: 1.8rem 1.6rem;
+    background: var(--paper-2); border: 1px solid var(--line);
+    border-left: 2px solid var(--accent);
+  }
+  .nempty__t { font-family: var(--serif); font-size: 1rem; letter-spacing: .1em; margin-bottom: .9rem; }
+  .nempty ol { margin: 0; padding-left: 1.15rem; font-family: var(--serif); font-size: .89rem; line-height: 2.1; color: var(--ink-2); }
+  .nempty li { list-style: decimal; }
+  .nempty a { color: var(--accent); }
+
+  @media (max-width: 720px) {
+    .nhead { padding: 2.2rem 0 1.2rem; }
+    .nitem__q { font-size: .93rem; line-height: 1.95; }
+    .nitem__f { gap: .6rem; }
+    .nbtn { min-height: 38px; }
+  }
+</style>
+</head>
+<body data-page="notes">
+
+<header class="topbar">
+  <div class="topbar__in">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">B</span>
+      <span class="brand__name">巴菲特致股东的信<small>Letters 1957—2026</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">档案馆</a>
+      <a href="routes.html">选读路线</a>
+      <a href="quotes.html">每年一句话</a>
+      <a href="notes.html" class="is-on">我的划线<i data-notecount></i></a>
+      <div class="papers" role="group" aria-label="纸张">
+        <button data-paper-btn="warm"  title="暖白纸" aria-label="暖白纸"></button>
+        <button data-paper-btn="sepia" title="护眼羊皮纸" aria-label="护眼羊皮纸"></button>
+        <button data-paper-btn="night" title="夜间深炭" aria-label="夜间深炭"></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="nhead">
+    <div class="nhead__kick">Highlights &amp; Notes</div>
+    <h1 class="nhead__t">我的划线</h1>
+    <p class="nhead__lead">
+      在阅读页选中一句，点「划线收藏」，可以顺手写下当时的想法——为什么这句值得记，
+      它让你想到什么。划线和批注会一起收在这里，按信归拢，随时能回原文。
+      <b>记录只存在这台设备的浏览器里</b>，不上传、不需要注册；换个设备就是另一本。
+    </p>
+  </div>
+
+  <div class="nbar">
+    <span class="nbar__n" id="nstat">—</span>
+    <span class="nbar__sp"></span>
+    <button class="nbtn" id="nexport" type="button">导出 Markdown</button>
+  </div>
+
+  <div id="nlist"></div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__col">
+      <div class="foot__mark">Buffett Letters<small>1957 — 2026 · 86 Letters</small></div>
+    </div>
+    <div class="foot__col">
+      <h4>关于这一页</h4>
+      <p>划线与批注保存在你本机的 <code>localStorage</code> 里，作者看不到，也不会上传。
+        换浏览器、换设备、清缓存或开无痕窗口，都会从零开始——「导出 Markdown」可以把它们带走。
+        回 <a href="index.html" style="border-bottom:1px solid var(--line);">档案馆</a> 继续读。</p>
+    </div>
+  </div>
+</footer>
+
+<script>window.WB = { DATA: {}, INDEX: [], add: function (r) { WB.DATA[r.k] = r; } };</script>
+<script src="data/index.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  var list = document.getElementById('nlist');
+  var stat = document.getElementById('nstat');
+  var exp = document.getElementById('nexport');
+  var editing = null;
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  /* 分组按年代排，像一本摘抄本；组内新的在前 */
+  function groups() {
+    var all = WB.NOTES.all(), map = {};
+    all.forEach(function (n) { (map[n.k] = map[n.k] || []).push(n); });
+    var order = WB.INDEX.map(function (x) { return x.k; }).filter(function (k) { return map[k]; });
+    Object.keys(map).forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
+    return order.map(function (k) { return { k: k, items: map[k] }; });
+  }
+
+  function itemHTML(n) {
+    var href = WB.NOTES.href(n);
+    return '<article class="nitem" data-id="' + n.id + '">' +
+      '<blockquote class="nitem__q">' + esc(n.text) + '</blockquote>' +
+      '<div class="nitem__n' + (n.note ? '' : ' is-empty') + '" data-slot="note">' +
+        (n.note ? esc(n.note) : '点右边「写批注」补一句') + '</div>' +
+      '<div class="nitem__f">' +
+        '<time datetime="' + WB.NOTES.date(n.ts) + '">' + WB.NOTES.date(n.ts) + ' 收下</time>' +
+        '<span class="nitem__sp"></span>' +
+        '<button type="button" data-act="edit">' + (n.note ? '改批注' : '写批注') + '</button>' +
+        '<button type="button" data-act="del">删除</button>' +
+        '<a href="' + href + '">回到原文 →</a>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function render() {
+    var gs = groups();
+    var total = WB.NOTES.count();
+    stat.textContent = total ? total + ' 条 · ' + gs.length + ' 封' : '还没有划线';
+    exp.disabled = !total;
+
+    if (!total) {
+      list.innerHTML =
+        '<div class="nempty">' +
+          '<div class="nempty__t">这本册子还是空的</div>' +
+          '<ol>' +
+            '<li>打开任意一封，读到你认账的那一句；</li>' +
+            '<li>用鼠标划住它（手机上长按拖选），浮出「划线收藏」；</li>' +
+            '<li>写下为什么记它——一句也行，然后「收下」。</li>' +
+          '</ol>' +
+          '<p style="margin:.9rem 0 0;font-size:.84rem;color:var(--ink-3);line-height:1.9">' +
+            '想先试试手感？从 <a href="read.html?k=1989">1989 年那封</a> 读起，导语里正说着「后视镜是一回事，挡风玻璃是另一回事」。' +
+          '</p>' +
+        '</div>';
+      return;
+    }
+
+    list.innerHTML = gs.map(function (g) {
+      return '<section class="ngroup">' +
+        '<div class="ngroup__h">' +
+          '<a class="ngroup__t" href="read.html?k=' + encodeURIComponent(g.k) + '">' +
+            esc(WB.NOTES.title(g.k)) + '</a>' +
+          '<span class="ngroup__n">' + g.items.length + ' 条</span>' +
+        '</div>' +
+        g.items.map(itemHTML).join('') +
+      '</section>';
+    }).join('');
+  }
+
+  function find(id) {
+    return WB.NOTES.all().filter(function (n) { return n.id === id; })[0];
+  }
+
+  function startEdit(art, n) {
+    closeEdit();
+    editing = art;
+    var slot = art.querySelector('[data-slot="note"]');
+    slot.hidden = true;
+    var ta = document.createElement('textarea');
+    ta.className = 'nitem__ta';
+    ta.value = n.note || '';
+    ta.placeholder = '为什么这句值得记下来？';
+    var bar = document.createElement('div');
+    bar.className = 'nitem__ed';
+    bar.innerHTML = '<button type="button" class="nbtn" data-act="save">保存</button>' +
+                    '<button type="button" class="nbtn" data-act="cancel">取消</button>';
+    slot.parentNode.insertBefore(ta, slot.nextSibling);
+    ta.parentNode.insertBefore(bar, ta.nextSibling);
+    ta.focus();
+    ta.setSelectionRange(ta.value.length, ta.value.length);
+  }
+
+  function closeEdit() {
+    if (!editing) return;
+    var art = editing;
+    editing = null;
+    var ta = art.querySelector('.nitem__ta');
+    var bar = art.querySelector('.nitem__ed');
+    var slot = art.querySelector('[data-slot="note"]');
+    if (ta) ta.remove();
+    if (bar) bar.remove();
+    if (slot) slot.hidden = false;
+  }
+
+  list.addEventListener('click', function (e) {
+    var btn = e.target.closest('button');
+    if (!btn) return;
+    var art = btn.closest('.nitem');
+    if (!art) return;
+    var n = find(art.dataset.id);
+    if (!n) return;
+    var act = btn.dataset.act;
+
+    if (act === 'edit') { startEdit(art, n); return; }
+    if (act === 'cancel') { closeEdit(); return; }
+
+    if (act === 'save') {
+      var ta = art.querySelector('.nitem__ta');
+      var v = ta ? ta.value.trim() : '';
+      WB.NOTES.update(n.id, v);
+      closeEdit();
+      var slot = art.querySelector('[data-slot="note"]');
+      slot.textContent = v || '点右边「写批注」补一句';
+      slot.classList.toggle('is-empty', !v);
+      art.querySelector('[data-act="edit"]').textContent = v ? '改批注' : '写批注';
+      return;
+    }
+
+    if (act === 'del') {
+      if (!btn.hasAttribute('data-confirm')) {
+        btn.setAttribute('data-confirm', '1');
+        btn.textContent = '确认删除？';
+        setTimeout(function () {
+          if (btn.isConnected) {
+            btn.removeAttribute('data-confirm');
+            btn.textContent = '删除';
+          }
+        }, 3000);
+        return;
+      }
+      WB.NOTES.drop(n.id);
+      render();
+    }
+  });
+
+  exp.addEventListener('click', function () {
+    var md = WB.NOTES.markdown();
+    if (!md) return;
+    var blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = '我的划线.md';
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && editing) { e.preventDefault(); closeEdit(); }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
